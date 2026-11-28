@@ -2,12 +2,9 @@
 
 ## Status
 
-`running` (rules frozen 2026-11-28 before any training run). Prompts, parent samples (train+dev 8 each, held-out 4) and 4,012 train pairs exist;
-nothing has been trained yet. Frozen choices: all 4,012 pairs are used (the 2,500 target is dropped); 700 held-out prompts, 2 seeds; the sweep is
-6 DPO runs (beta 0.05/0.1/0.3 x 1/2 epochs) plus 2 SFT controls (the control does not depend on beta); the sweep's dev guard is the anti-hack flags
-(mean words within 0.8-1.25 of the matching control, skeleton share <= 5%, not-ended share <= control + 2 points); the full guard suite (rule 4)
-runs on the picked configuration in the confirmatory run. Power simulation on dev (300 prompts, 4 samples at T 0.7, parent pass rate 42%):
-smallest gain seen with 80% power is 2.7 points at 700 prompts (sampling noise only).
+`finished 2026-11-28`. Rules 1, 2 and 5 pass; rule 3 and the literal wording of rule 4 do not (see Results). DPO clearly beat the SFT control on the
+registered metric in both seeds, and nothing important broke, but by the frozen rules this is not a clean win. The owner decided to release the
+model anyway as an explicitly experimental model (decision 2026-11-28, after seeing the results). The rules were not changed.
 
 ## Goal
 
@@ -100,8 +97,79 @@ measures it. Simulate on dev before freezing the held-out size.
 
 ## Results
 
-Pending.
+Frozen setup (parent exp-021; `sft-control` = same trainer with DPO weight 0; picked config beta 0.05, 1 epoch; 4,012 train pairs; 700 held-out
+prompts, 4 samples each at T 0.7; seeds 101 and 102; primary metric per-prompt all-checks pass rate; paired bootstrap over prompts, 10,000 resamples).
+
+| | parent | sft-control | dpo | dpo - control (95% interval) | dpo - parent (95% interval) |
+|---|---|---|---|---|---|
+| seed 101 | 43.9 | 50.7 | 77.0 | **+26.2** [+23.9, +28.6] | **+33.0** [+30.5, +35.6] |
+| seed 102 | 43.9 | 52.4 | 75.4 | **+23.1** [+20.6, +25.5] | **+31.5** [+29.0, +34.1] |
+
+Prompts where dpo is better / worse than the control: 428 / 48 (seed 101), 412 / 68 (seed 102). The control alone adds +6.8 and +8.4 over the parent, so
+most of the gain comes from DPO. Pass rate per constraint type (seed 101, dpo / control / parent): exact sentences .81 / .48 / .35, max sentences
+.97 / .64 / .58, max words .81 / .61 / .59, must-not-include .81 / .64 / .57, bullets .96 / .77 / .62; the others were already high.
+
+| Rule | Result |
+|---|---|
+| 1 dpo - control >= +3, lower bound > 0, both seeds | **pass** |
+| 2 dpo - parent >= +3, lower bound > 0, both seeds | **pass** |
+| 3 length and style | **fail** |
+| 4 guards non-inferior (lower bound of paired difference > -2 points) | **fail as written**, point estimates fine (below) |
+| 5 blind read of 40 answers, no hacking | pass on the AI-made read; the owner has not read the sheet, see caveats |
+| 6 run integrity | pass (finite loss on every step, adapter reload exact, re-merged weights match the trainer hash for all four arms) |
+
+**Rule 3.** Mean words of dpo / control are 72.3 / 92.9 (ratio 0.778) and 73.1 / 93.1 (0.785), below the 0.8 limit in both seeds. Skeleton share
+(answers below 40% of the parent's median length) is 5.6% in seed 101 (limit 5%) and 4.9% in seed 102. Source copy is +3.2 and +3.4 points above the
+control (limit 5), invented numbers 1.6% and 1.9% against 3.3% and 4.2% for the control (lower, not higher). Not ended answers fall from 2.7% to
+0.9%. The shortening is partly the constraint itself: many prompts ask for a maximum number of words or sentences, and the control often ignores it.
+On the exploratory subset of prompts without any length constraint (not registered) the gain over the control is still +16 to +22 points.
 
 ## Regressions
 
-Pending.
+Guards against the parent exp-021, same decoding in one session (points; paired where item level data exists):
+
+| Guard | dpo s101 | sft s101 | dpo s102 | sft s102 |
+|---|---|---|---|---|
+| IFEval strict, thinking off (541) | -1.3 | -2.6 | -2.2 | -1.7 |
+| IFEval strict, thinking on (270) | +2.2 | +0.7 | +0.7 | +1.5 |
+| HumanEval, thinking off (164) | +3.0 | +3.0 | +1.2 | +1.8 |
+| HumanEval, thinking on (164) | +0.6 | -1.2 | -1.8 | +0.0 |
+| Belebele English / Turkish (restricted) | +0.2 / +0.2 | +0.3 / +0.3 | +0.9 / +0.6 | +0.1 / +0.0 |
+| TurBLiMP macro | +0.6 | +0.4 | +0.7 | +0.7 |
+| exp-021 final math test (group rate, thinking on) | +1.0 | +1.5 | +2.0 | +1.5 |
+| eval v2 math English / Turkish | +2.6 / +3.9 | +2.6 / +3.3 | +2.0 / +3.9 | -0.6 / +3.3 |
+| eval v2 symbolic English / Turkish | -1.7 / 0.0 | -3.3 / 0.0 | -1.7 / 0.0 | -1.7 / 0.0 |
+| eval v2 tool calling English / Turkish | +1.3 / +2.5 | 0.0 / +5.0 | 0.0 / +3.7 | +1.3 / +1.2 |
+
+Why rule 4 fails as written: IFEval (541 prompts) and HumanEval (164) give paired 95% intervals 6 to 11 points wide, so the lower bound sits below -2
+points even where the point difference is +3.0, and for the SFT controls too (script `scripts/evaluation/tr_dpo6_guards_table.py`, which checks
+the other guards, which only have summary scores, by point difference >= -2, a weaker test). No point estimate is lower than -3.3, none of the
+paired intervals excludes zero, and the controls move the same way as DPO, so the small IFEval and symbolic drops come from the shared SFT on the
+chosen answers, not from DPO. Math and tool calling, the capabilities that had to stay unchanged, stay the same or improve. We read this as no sign
+of catastrophic forgetting, but the registered test could not show non-inferiority at this sample size.
+
+## Overfit and Leak Checks
+
+- Training prompts vs held-out: the DPO gain over the control on 300 training prompts is +26.4 (seed 101) and +27.5 (seed 102), against +26.2 and
+  +23.1 held-out. Training prompts that had pairs (149) and those that had none (151) show the same gain (+26.0 / +26.8 and +26.5 / +28.5). Seed 102 is
+  about 4 points higher on training prompts, which is within what we expect at this size. No sign of memorising the training prompts.
+- Memorization: 8-gram overlap with the training chosen answers is 0.02 to 0.03% of answer 8-grams (parent 0.02%).
+- Held-out prompts never entered training or sweep selection (they were frozen and untouched until the confirmatory run; the sweep used 300 separate dev prompts).
+
+## Caveats
+
+- **In distribution.** The checks that score the answers are the same nine constraint types and checkers that built the pairs, so part of the gain
+  is learning these checkers. The out-of-distribution evidence is only the IFEval guard (no gain, no loss beyond noise: it did not improve either) and
+  the blind read. We do not claim a general instruction-following gain, only "Turkish instruction-following with verifiable constraints" of this form.
+- **Blind read (rule 5) is AI-made.** 40 answer pairs were read blind (dpo vs control, shuffled sides) by an AI assistant: no empty or skeleton answers,
+  no copied prompt text, no number stuffing found. The owner has not read the sheet yet. It is not an independent human check.
+- Answers are shorter than the control's. Whether people prefer them was not measured (no human preference test).
+- One sampling temperature (0.7) in the held-out test; other temperatures were not tested.
+- Two seeds of one configuration picked on a 300-prompt dev sweep.
+
+## Decision
+
+By the frozen rules (pass on 1-5 required) the DPO model does not qualify for the headline release. Because the rest of the evidence is good (large
+gain over a matched SFT control, no regressions beyond noise, no hacking found, no overfit signal) the owner chose to publish seed 101 as
+`cbarkinozer/LFM3-1.7B-Turkish-SFT-DPO-Experimental` with this table on the model card, rules 3 and 4 shown as not met. Seed 102 is not published
+(its adapter is kept). The pairs and prompts are released as a dataset after the model.
