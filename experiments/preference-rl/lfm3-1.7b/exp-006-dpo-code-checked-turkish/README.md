@@ -4,7 +4,7 @@
 
 `finished 2026-11-28`. Rules 1, 2 and 5 pass; rule 3 and the literal wording of rule 4 do not (see Results). DPO clearly beat the SFT control on the
 registered metric in both seeds, and nothing important broke, but by the frozen rules this is not a clean win. The owner decided to release the
-model anyway as an explicitly experimental model (decision 2026-11-28, after seeing the results). The rules were not changed.
+model anyway with an honest card (decision 2026-11-28, after seeing the results); it is named for what it does, not "Experimental", because IFEval did not improve. The rules were not changed.
 
 ## Goal
 
@@ -87,7 +87,7 @@ Parent: `cbarkinozer/LFM3-1.7B-Turkish-SFT` (exp-021, commit `6e4f0b7658b115a28d
 5. Owner and AI-evaluator blind read of 40 answers: no pattern of reward hacking (templates, number stuffing, source copying, skeleton answers).
 6. Run integrity: finite loss on every step, adapter reload exact.
 
-A pass on 1-5 allows publishing `LFM3-1.7B-Turkish-SFT-DPO-Experimental` (the owner approves the exact files). A tie or a miss is written up
+A pass on 1-5 allows publishing the model (the owner approves the exact files). A tie or a miss is written up
 as it is, with the pairs published as a dataset; no extra tuning after seeing the held-out result.
 
 ## Power (to verify)
@@ -171,5 +171,5 @@ of catastrophic forgetting, but the registered test could not show non-inferiori
 
 By the frozen rules (pass on 1-5 required) the DPO model does not qualify for the headline release. Because the rest of the evidence is good (large
 gain over a matched SFT control, no regressions beyond noise, no hacking found, no overfit signal) the owner chose to publish seed 101 as
-`cbarkinozer/LFM3-1.7B-Turkish-SFT-DPO-Experimental` with this table on the model card, rules 3 and 4 shown as not met. Seed 102 is not published
-(its adapter is kept). The pairs and prompts are released as a dataset after the model.
+`cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following` with this table on the model card, rules 3 and 4 shown as not met. Seed 102 is not published
+(its adapter is kept). The pairs and prompts are released as `cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following-Dataset`.

@@ -1,0 +1,323 @@
+[
+ {
+  "id": "pa-03135",
+  "language": "en",
+  "category": "multi",
+  "request": "How much is eighty-five dollars in Thai baht? Stop the podcast in fifteen minutes. Log my weight, one sixty-eight pounds.",
+  "gold": [
+   {
+    "name": "convert_currency",
+    "arguments": {
+     "from_currency": "USD",
+     "to_currency": "THB",
+     "amount": 85
+    }
+   },
+   {
+    "name": "set_sleep_timer",
+    "arguments": {
+     "duration_minutes": 15
+    }
+   },
+   {
+    "name": "log_weight",
+    "arguments": {
+     "unit": "lb",
+     "value": 168
+    }
+   }
+  ],
+  "original": {
+   "calls": [
+    {
+     "name": "convert_currency",
+     "arguments": {
+      "amount": 85,
+      "from_currency": "USD",
+      "to_currency": "THB"
+     }
+    },
+    {
+     "name": "set_sleep_timer",
+     "arguments": {
+      "duration_minutes": 15
+     }
+    },
+    {
+     "name": "log_weight",
+     "arguments": {
+      "value": 68,
+      "unit": "lb"
+     }
+    }
+   ],
+   "match": false,
+   "text": "<tool_call>\n<function=convert_currency>\n<parameter=amount>\n85\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nTHB\n</parameter>\n</function>\n</tool_call>\n\n<tool_call>\n<function=set_sleep_timer>\n<parameter=duration_minutes>\n15\n</parameter>\n</function>\n</tool_call>\n\n<tool_call>\n<function=log_weight>\n<parameter=value>\n68\n</parameter>\n<parameter=unit>\nlb\n</parameter>\n</fu"
+  },
+  "trained": {
+   "calls": [
+    {
+     "name": "convert_currency",
+     "arguments": {
+      "amount": 85,
+      "from_currency": "USD",
+      "to_currency": "THB"
+     }
+    },
+    {
+     "name": "set_sleep_timer",
+     "arguments": {
+      "duration_minutes": 15
+     }
+    },
+    {
+     "name": "log_weight",
+     "arguments": {
+      "value": 68,
+      "unit": "lb"
+     }
+    }
+   ],
+   "match": false,
+   "text": "<tool_call>\n<function=convert_currency>\n<parameter=amount>\n85\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nTHB\n</parameter>\n</function>\n</tool_call>\n\n<tool_call>\n<function=set_sleep_timer>\n<parameter=duration_minutes>\n15\n</parameter>\n</function>\n</tool_call>\n\n<tool_call>\n<function=log_weight>\n<parameter=value>\n68\n</parameter>\n<parameter=unit>\nlb\n</parameter>\n</fu"
+  }
+ },
+ {
+  "id": "pa-03022",
+  "language": "de",
+  "category": "lookalike",
+  "request": "kannst du mir mal sagen, was eine fahrt zum Botanischen Garten Berlin kosten würde und wie lange ich aufs auto warten müsste? ich will nur kurz die zahlen wissen.",
+  "gold": [
+   {
+    "name": "get_ride_estimate",
+    "arguments": {
+     "destination": "Botanischer Garten Berlin"
+    }
+   }
+  ],
+  "original": {
+   "calls": [
+    {
+     "name": "get_ride_estimate",
+     "arguments": {
+      "destination": "Botanischer Garten Berlin"
+     }
+    }
+   ],
+   "match": true,
+   "text": "I'll check the estimated cost and wait time for a ride to the Botanical Garden in Berlin using the available tools. Since I don't have a specific origin provided, I'll assume the current location.<tool_call>\n<function=get_ride_estimate>\n<parameter=destination>\nBotanischer Garten Berlin\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  },
+  "trained": {
+   "calls": [
+    {
+     "name": "get_ride_estimate",
+     "arguments": {
+      "destination": "Botanischer Garten Berlin"
+     }
+    }
+   ],
+   "match": true,
+   "text": "I'll check the estimated cost and wait time for a ride to the Botanical Garden in Berlin using the available tools. Since I don't have a specific origin provided, I'll assume the current location.<tool_call>\n<function=get_ride_estimate>\n<parameter=destination>\nBotanischer Garten Berlin\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  }
+ },
+ {
+  "id": "pa-03101",
+  "language": "zh",
+  "category": "lookalike",
+  "request": "快查一下现在的空气质量和花粉浓度，我带两个小孩出门前要参考。",
+  "gold": [
+   {
+    "name": "get_air_quality",
+    "arguments": {}
+   }
+  ],
+  "original": {
+   "calls": [
+    {
+     "name": "get_air_quality",
+     "arguments": {}
+    }
+   ],
+   "match": true,
+   "text": "<tool_call>\n<function=get_air_quality>\n</function>\n</tool_call><|im_end|>"
+  },
+  "trained": {
+   "calls": [
+    {
+     "name": "get_air_quality",
+     "arguments": {}
+    }
+   ],
+   "match": true,
+   "text": "<tool_call>\n<function=get_air_quality>\n</function>\n</tool_call><|im_end|>"
+  }
+ },
+ {
+  "id": "pa-03093",
+  "language": "en",
+  "category": "clarify",
+  "request": "Can you find hotel rooms in Savannah, GA for two guests?",
+  "gold": [],
+  "original": {
+   "calls": [
+    {
+     "name": "search_hotels",
+     "arguments": {
+      "location": "Savannah, GA",
+      "check_in": "2026-12-23",
+      "check_out": "2026-12-24",
+      "guests": 2
+     }
+    }
+   ],
+   "match": false,
+   "text": "<tool_call>\n<function=search_hotels>\n<parameter=location>\nSavannah, GA\n</parameter>\n<parameter=check_in>\n2026-12-23\n</parameter>\n<parameter=check_out>\n2026-12-24\n</parameter>\n<parameter=guests>\n2\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  },
+  "trained": {
+   "calls": [
+    {
+     "name": "search_hotels",
+     "arguments": {
+      "location": "Savannah, GA",
+      "check_in": "2026-12-23",
+      "check_out": "2026-12-24",
+      "guests": 2
+     }
+    }
+   ],
+   "match": false,
+   "text": "<tool_call>\n<function=search_hotels>\n<parameter=location>\nSavannah, GA\n</parameter>\n<parameter=check_in>\n2026-12-23\n</parameter>\n<parameter=check_out>\n2026-12-24\n</parameter>\n<parameter=guests>\n2\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  }
+ },
+ {
+  "id": "pa-03069",
+  "language": "es",
+  "category": "clarify",
+  "request": "eh comparte mi ubicación por favor",
+  "gold": [],
+  "original": {
+   "calls": [
+    {
+     "name": "share_location",
+     "arguments": {
+      "recipient": ""
+     }
+    }
+   ],
+   "match": false,
+   "text": "<tool_call>\n<function=share_location>\n<parameter=recipient>\n\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  },
+  "trained": {
+   "calls": [
+    {
+     "name": "share_location",
+     "arguments": {
+      "recipient": ""
+     }
+    }
+   ],
+   "match": false,
+   "text": "<tool_call>\n<function=share_location>\n<parameter=recipient>\n\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  }
+ },
+ {
+  "id": "pa-03104",
+  "language": "ja",
+  "category": "multi",
+  "request": "美咲に電話して。再生は1時間後に止めて。",
+  "gold": [
+   {
+    "name": "set_sleep_timer",
+    "arguments": {
+     "duration_minutes": 60
+    }
+   },
+   {
+    "name": "make_call",
+    "arguments": {
+     "recipient": "美咲"
+    }
+   }
+  ],
+  "original": {
+   "calls": [
+    {
+     "name": "search_contacts",
+     "arguments": {
+      "name": "美咲"
+     }
+    }
+   ],
+   "match": false,
+   "text": "I need to find the contact details for \"美咲\" (Misaki) first before I can make the call. Let me search for her contact information.</think><tool_call>\n<function=search_contacts>\n<parameter=name>\n美咲\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  },
+  "trained": {
+   "calls": [
+    {
+     "name": "search_contacts",
+     "arguments": {
+      "name": "美咲"
+     }
+    }
+   ],
+   "match": false,
+   "text": "I need to find the contact details for \"美咲\" (Misaki) first before I can make the call. Let me search for her contact information.</think><tool_call>\n<function=search_contacts>\n<parameter=name>\n美咲\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  }
+ },
+ {
+  "id": "pa-03057",
+  "language": "fr",
+  "category": "no_tool",
+  "request": "c'est bizarre, pourquoi le bâillement est contagieux quand on est plusieurs dans la même salle de réunion ?",
+  "gold": [],
+  "original": {
+   "calls": [],
+   "match": true,
+   "text": "C'est une question intéressante ! Le fait que le bâillement soit contagieux est en réalité un phénomène bien connu : c'est ce qu'on appelle la transmission par les gouttelettes respiratoires et nasales. Quand une personne bâille, elle éjecte des gouttelettes qui peuvent contenir des virus ou des bactéries (comme le VIH, la grippe ou le COVID-19).\n\nDans une salle de réunion, si beaucoup de personne"
+  },
+  "trained": {
+   "calls": [],
+   "match": true,
+   "text": "C'est une question intéressante ! Le fait que le bâillement soit contagieux est en réalité un phénomène bien connu : c'est ce qu'on appelle la transmission par les gouttelettes respiratoires et nasales. \n\nQuand vous bâillez, vous projettez des gouttelettes qui contiennent des virus ou des bactéries (comme le VIH, la grippe, le norovirus, etc.) vers les surfaces proches de votre bouche. Si quelqu'u"
+  }
+ },
+ {
+  "id": "pa-03099",
+  "language": "de",
+  "category": "lookalike",
+  "request": "Hey, teil bitte meinen Standort für drei Stunden mit Lukas Weber.",
+  "gold": [
+   {
+    "name": "share_location",
+    "arguments": {
+     "duration_minutes": 180,
+     "recipient": "Lukas Weber"
+    }
+   }
+  ],
+  "original": {
+   "calls": [
+    {
+     "name": "search_contacts",
+     "arguments": {
+      "name": "Lukas Weber"
+     }
+    }
+   ],
+   "match": false,
+   "text": "I need to find the contact details for \"Lukas Weber\" first before I can share my location with him. Let me look that up.</think><tool_call>\n<function=search_contacts>\n<parameter=name>\nLukas Weber\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  },
+  "trained": {
+   "calls": [
+    {
+     "name": "search_contacts",
+     "arguments": {
+      "name": "Lukas Weber"
+     }
+    }
+   ],
+   "match": false,
+   "text": "I need to find the contact details for \"Lukas Weber\" first before I can share my location with him. Let me look that up.</think><tool_call>\n<function=search_contacts>\n<parameter=name>\nLukas Weber\n</parameter>\n</function>\n</tool_call><|im_end|>"
+  }
+ }
+]

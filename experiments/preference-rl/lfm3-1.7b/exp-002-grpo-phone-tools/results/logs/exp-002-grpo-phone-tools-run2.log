@@ -1,0 +1,110 @@
+W1128 18:13:12.438000 12894 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1128 18:13:12.455000 12894 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/286 [00:00<?, ?it/s]Loading weights: 100%|██████████| 286/286 [00:00<00:00, 19779.89it/s]
+  original test: 8/499
+  original test: 16/499
+  original test: 24/499
+  original test: 32/499
+  original test: 40/499
+  original test: 48/499
+  original test: 56/499
+  original test: 64/499
+  original test: 72/499
+  original test: 80/499
+  original test: 88/499
+  original test: 96/499
+  original test: 104/499
+  original test: 112/499
+  original test: 120/499
+  original test: 128/499
+  original test: 136/499
+  original test: 144/499
+  original test: 152/499
+  original test: 160/499
+  original test: 168/499
+  original test: 176/499
+  original test: 184/499
+  original test: 192/499
+  original test: 200/499
+  original test: 208/499
+  original test: 216/499
+  original test: 224/499
+  original test: 232/499
+  original test: 240/499
+  original test: 248/499
+  original test: 256/499
+  original test: 264/499
+  original test: 272/499
+  original test: 280/499
+  original test: 288/499
+  original test: 296/499
+  original test: 304/499
+  original test: 312/499
+  original test: 320/499
+  original test: 328/499
+  original test: 336/499
+  original test: 344/499
+  original test: 352/499
+  original test: 360/499
+  original test: 368/499
+  original test: 376/499
+  original test: 384/499
+  original test: 392/499
+  original test: 400/499
+  original test: 408/499
+  original test: 416/499
+  original test: 424/499
+  original test: 432/499
+  original test: 440/499
+  original test: 448/499
+  original test: 456/499
+  original test: 464/499
+  original test: 472/499
+  original test: 480/499
+  original test: 488/499
+  original test: 496/499
+  original test: 499/499
+original test 0.6793587174348698 {'clarify': 0.34, 'lookalike': 0.69, 'multi': 0.76, 'no_tool': 0.88, 'partial': 0.12, 'single': 0.72}
+  original test_unseen: 8/300
+  original test_unseen: 16/300
+  original test_unseen: 24/300
+  original test_unseen: 32/300
+  original test_unseen: 40/300
+  original test_unseen: 48/300
+  original test_unseen: 56/300
+  original test_unseen: 64/300
+  original test_unseen: 72/300
+  original test_unseen: 80/300
+  original test_unseen: 88/300
+  original test_unseen: 96/300
+  original test_unseen: 104/300
+  original test_unseen: 112/300
+  original test_unseen: 120/300
+  original test_unseen: 128/300
+  original test_unseen: 136/300
+  original test_unseen: 144/300
+  original test_unseen: 152/300
+  original test_unseen: 160/300
+  original test_unseen: 168/300
+  original test_unseen: 176/300
+  original test_unseen: 184/300
+  original test_unseen: 192/300
+  original test_unseen: 200/300
+  original test_unseen: 208/300
+  original test_unseen: 216/300
+  original test_unseen: 224/300
+  original test_unseen: 232/300
+  original test_unseen: 240/300
+  original test_unseen: 248/300
+  original test_unseen: 256/300
+  original test_unseen: 264/300
+  original test_unseen: 272/300
+  original test_unseen: 280/300
+  original test_unseen: 288/300
+  original test_unseen: 296/300
+  original test_unseen: 300/300
+original test_unseen 0.61 {'clarify': 0.46, 'lookalike': 0.65, 'multi': 0.52, 'no_tool': 0.92, 'partial': 0.0, 'single': 0.69}
+  0%|          | 0/150 [00:00<?, ?it/s]  1%|          | 1/150 [01:25<3:32:27, 85.55s/it]  1%|▏         | 2/150 [02:50<3:29:55, 85.10s/it]  2%|▏         | 3/150 [04:10<3:22:54, 82.82s/it]  3%|▎         | 4/150 [05:36<3:24:12, 83.92s/it]  3%|▎         | 5/150 [06:59<3:22:44, 83.89s/it]                                                 {'loss': '0.02811', 'grad_norm': '0.01345', 'learning_rate': '8e-06', 'num_tokens': '1.347e+06', 'completions/mean_length': '49.16', 'completions/min_length': '35.85', 'completions/max_length': '61.05', 'completions/clipped_ratio': '0.09375', 'completions/mean_terminated_length': '27.88', 'completions/min_terminated_length': '23.05', 'completions/max_terminated_length': '38.55', 'rewards/tool_call_reward/mean': '0.8713', 'rewards/tool_call_reward/std': '0.111', 'reward': '0.8713', 'reward_std': '0.111', 'frac_reward_zero_std': '0.7', 'kl': '0.0002786', 'entropy': '0.3111', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '79.11', 'epoch': '0.006957'}
+  3%|▎         | 5/150 [06:59<3:22:44, 83.89s/it]  4%|▍         | 6/150 [08:20<3:18:31, 82.72s/it]  5%|▍         | 7/150 [09:50<3:22:49, 85.10s/it]  5%|▌         | 8/150 [11:18<3:23:39, 86.05s/it]  6%|▌         | 9/150 [12:43<3:21:21, 85.69s/it]  7%|▋         | 10/150 [14:08<3:19:16, 85.41s/it]                                                  {'loss': '-0.02241', 'grad_norm': '0.585', 'learning_rate': '1e-05', 'num_tokens': '2.699e+06', 'completions/mean_length': '74.44', 'completions/min_length': '46.6', 'completions/max_length': '86.6', 'completions/clipped_ratio': '0.1313', 'completions/mean_terminated_length': '63.59', 'completions/min_terminated_length': '46.6', 'completions/max_terminated_length': '80.8', 'rewards/tool_call_reward/mean': '0.6596', 'rewards/tool_call_reward/std': '0.1052', 'reward': '0.6596', 'reward_std': '0.1052', 'frac_reward_zero_std': '0.65', 'kl': '0.0003757', 'entropy': '0.4', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '80.8', 'epoch': '0.01391'}
+  7%|▋         | 10/150 [14:08<3:19:16, 85.41s/it]  7%|▋         | 11/150 [15:40<3:23:01, 87.63s/it]  8%|▊         | 12/150 [17:03<3:17:46, 85.99s/it]  9%|▊         | 13/150 [18:30<3:17:22, 86.44s/it]  9%|▉         | 14/150 [19:59<3:17:25, 87.10s/it]

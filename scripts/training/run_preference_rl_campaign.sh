@@ -6,6 +6,7 @@
 #   dpo         exp-001: DPO on grounded QA (eval, train, eval)
 #   grpo-overfit tiny RL overfit: the same 4 requests for 12 steps, LR 5e-5; the mean reward must rise (learning_check)
 #   grpo-smoke  exp-002 pipeline check: 5 GRPO steps on the real model (speed and memory, no evaluation)
+#   grpo-run2   exp-002: the same full run under a new directory (the first attempt was interrupted at step 5)
 #   grpo        exp-002: the full GRPO run (150 steps, eval, train, eval); start it only after reading the smoke test's speed
 #   package     tar + sha256 of runs/ for download
 set -uo pipefail
@@ -38,10 +39,15 @@ for stage in $STAGES; do
       require_learning exp-002-grpo-overfit ;;
     dpo)
       run exp-001-dpo-grounded-qa $PY scripts/training/run_pref_dpo_grounded_qa.py --out $R/runs/exp-001-dpo-grounded-qa ;;
+    grpo-overfit2)  # redo: the first check drew 4 requests of which 3 were already always solved (zero-variance groups, no signal); 8 requests, other seed, same pass rule
+      run exp-002-grpo-overfit2 $PY scripts/training/run_pref_grpo_phone_tools.py --out $R/runs/exp-002-grpo-overfit2 --limit-train 8 --seed 43 --max-steps 12 --lr 5e-5 --n 8
+      require_learning exp-002-grpo-overfit2 ;;
     grpo-smoke)
       run exp-002-grpo-smoke $PY scripts/training/run_pref_grpo_phone_tools.py --out $R/runs/exp-002-grpo-smoke --n 16 --max-steps 5 --limit-train 160 ;;
     grpo)
       run exp-002-grpo-phone-tools $PY scripts/training/run_pref_grpo_phone_tools.py --out $R/runs/exp-002-grpo-phone-tools ;;
+    grpo-run2)  # second full attempt: exp-002-grpo-phone-tools holds the interrupted first attempt (5 steps), kept as it is
+      run exp-002-grpo-phone-tools-run2 $PY scripts/training/run_pref_grpo_phone_tools.py --out $R/runs/exp-002-grpo-phone-tools-run2 ;;
     package)
       (cd $R && tar czf pref-rl-results.tar.gz runs logs bootstrap-status.txt campaign-status.txt && sha256sum pref-rl-results.tar.gz > pref-rl-results.tar.gz.sha256 && log "PACKAGED $(du -h pref-rl-results.tar.gz | cut -f1)") ;;
     *) log "unknown stage $stage" ;;

@@ -1,7 +1,7 @@
 experiment:
   id: exp-002-grpo-phone-tools
   parent: exp-000-baseline
-  status: planned   # becomes ready after the 5-step smoke test on the real model has given speed and memory
+  status: ready   # pre-run checks done 2026-11-28 (overfit check redesigned once); full run stopped at step 13, no training result yet
   domain: preference-rl
   purpose: first GRPO run (learning experiment): reinforce exact tool calls with a rule-based reward, no preference pairs and no judge
 

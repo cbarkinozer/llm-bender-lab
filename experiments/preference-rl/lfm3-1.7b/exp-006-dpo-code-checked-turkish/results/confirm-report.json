@@ -1,0 +1,245 @@
+{
+ "prompts": 700,
+ "prompts_sha256": "9ce082962a4fd1612f459e18e7ca918e1a07b961283cb37b650f0b7f3198e2b5",
+ "temperature": 0.7,
+ "boot": 10000,
+ "parent": {
+  "pass_rate": 0.4392857142857143,
+  "answers": 2800,
+  "mean_words": 96.06178571428572,
+  "median_words": 73.0,
+  "skeleton_share": 0.05857142857142857,
+  "distinct_2gram": 0.6780777915115357,
+  "source_copy_rate": 0.06809081465187536,
+  "invented_share": 0.037383177570093455,
+  "not_ended_share": 0.03857142857142857,
+  "pass_rate_by_type": {
+   "bullets": 0.624113475177305,
+   "exact_sentences": 0.3526490066225166,
+   "max_sentences": 0.5833333333333334,
+   "max_words": 0.5868725868725869,
+   "min_words": 0.9646840148698885,
+   "must_include": 0.7868589743589743,
+   "must_not_include": 0.5655893536121673,
+   "no_closing_question": 0.9604779411764706,
+   "no_greeting": 0.9552631578947368
+  },
+  "memorization": {
+   "mean_ngram_share": 0.0002376348124854854,
+   "answers_with_any": 0.011789924973204717,
+   "answers": 2799
+  }
+ },
+ "seeds": {
+  "101": {
+   "arms": {
+    "dpo": {
+     "answers_file": "C:/Temp/dpo6-confirm/x/eval/dpo-s101/answers.jsonl",
+     "answers_sha256": "297337a6959519436ff6a0a15f7df8d86b4a7e3eee178b469f29ff9d496efe6f",
+     "pass_rate": 0.7696428571428572,
+     "answers": 2800,
+     "mean_words": 72.31035714285714,
+     "median_words": 60.0,
+     "skeleton_share": 0.05607142857142857,
+     "distinct_2gram": 0.6827148931481603,
+     "source_copy_rate": 0.05475539630356575,
+     "invented_share": 0.016355140186915886,
+     "not_ended_share": 0.008571428571428572,
+     "pass_rate_by_type": {
+      "bullets": 0.9556737588652482,
+      "exact_sentences": 0.8145695364238411,
+      "max_sentences": 0.9681818181818181,
+      "max_words": 0.8146718146718147,
+      "min_words": 0.9451672862453532,
+      "must_include": 0.8173076923076923,
+      "must_not_include": 0.8127376425855514,
+      "no_closing_question": 0.9908088235294118,
+      "no_greeting": 0.9921052631578947
+     },
+     "memorization": {
+      "mean_ngram_share": 0.0002772084106003349,
+      "answers_with_any": 0.010360843158270811,
+      "answers": 2799
+     }
+    },
+    "control": {
+     "answers_file": "C:/Temp/dpo6-confirm/x/eval/sft-s101/answers.jsonl",
+     "answers_sha256": "ec7e187189579ce95e41347aef4d1c79aaf6724dafcf00e49b21828bb6ab4816",
+     "pass_rate": 0.5075,
+     "answers": 2800,
+     "mean_words": 92.91071428571429,
+     "median_words": 72.0,
+     "skeleton_share": 0.038214285714285715,
+     "distinct_2gram": 0.6777346026811735,
+     "source_copy_rate": 0.02295145857506818,
+     "invented_share": 0.03271028037383177,
+     "not_ended_share": 0.027142857142857142,
+     "pass_rate_by_type": {
+      "bullets": 0.7677304964539007,
+      "exact_sentences": 0.47516556291390727,
+      "max_sentences": 0.6363636363636364,
+      "max_words": 0.612934362934363,
+      "min_words": 0.9758364312267658,
+      "must_include": 0.782051282051282,
+      "must_not_include": 0.6359315589353612,
+      "no_closing_question": 0.9742647058823529,
+      "no_greeting": 0.9675438596491228
+     },
+     "memorization": {
+      "mean_ngram_share": 9.114121048308124e-05,
+      "answers_with_any": 0.004642857142857143,
+      "answers": 2800
+     }
+    }
+   },
+   "dpo_minus_control": {
+    "prompts": 700,
+    "difference": 0.2621428571428571,
+    "ci95": [
+     0.23892857142857143,
+     0.2857142857142857
+    ],
+    "prompts_better": 428,
+    "prompts_worse": 48
+   },
+   "dpo_minus_parent": {
+    "prompts": 700,
+    "difference": 0.33035714285714285,
+    "ci95": [
+     0.305,
+     0.3557142857142857
+    ],
+    "prompts_better": 493,
+    "prompts_worse": 50
+   },
+   "control_minus_parent": {
+    "prompts": 700,
+    "difference": 0.06821428571428571,
+    "ci95": [
+     0.047142857142857146,
+     0.08928571428571429
+    ],
+    "prompts_better": 279,
+    "prompts_worse": 156
+   },
+   "rule1": true,
+   "rule2": true,
+   "rule3": {
+    "words_ratio": 0.7782779165865846,
+    "words_ok": false,
+    "skeleton_share": 0.05607142857142857,
+    "skeleton_ok": false,
+    "source_copy_delta": 0.031803937728497565,
+    "copy_ok": true,
+    "invented_delta": -0.016355140186915886,
+    "invented_ok": true,
+    "pass": false
+   }
+  },
+  "102": {
+   "arms": {
+    "dpo": {
+     "answers_file": "C:/Temp/dpo6-confirm/x/eval/dpo-s102/answers.jsonl",
+     "answers_sha256": "4837851ed8469aebc6d407c287304ba37b8c984a0652a9c4093be64e0374afe7",
+     "pass_rate": 0.7542857142857143,
+     "answers": 2800,
+     "mean_words": 73.06071428571428,
+     "median_words": 61.0,
+     "skeleton_share": 0.04857142857142857,
+     "distinct_2gram": 0.684576497992764,
+     "source_copy_rate": 0.055785786686489466,
+     "invented_share": 0.018691588785046728,
+     "not_ended_share": 0.0064285714285714285,
+     "pass_rate_by_type": {
+      "bullets": 0.9556737588652482,
+      "exact_sentences": 0.7632450331125827,
+      "max_sentences": 0.9666666666666667,
+      "max_words": 0.8127413127413128,
+      "min_words": 0.9414498141263941,
+      "must_include": 0.8108974358974359,
+      "must_not_include": 0.7927756653992395,
+      "no_closing_question": 0.9898897058823529,
+      "no_greeting": 0.9903508771929824
+     },
+     "memorization": {
+      "mean_ngram_share": 0.0002163154014714986,
+      "answers_with_any": 0.008217220435869954,
+      "answers": 2799
+     }
+    },
+    "control": {
+     "answers_file": "C:/Temp/dpo6-confirm/x/eval/sft-s102/answers.jsonl",
+     "answers_sha256": "cdf5358f8ecd5beb7531494ba5f555bf6bb8e429ab7b65e255b24660552262f6",
+     "pass_rate": 0.5235714285714286,
+     "answers": 2800,
+     "mean_words": 93.07071428571429,
+     "median_words": 73.0,
+     "skeleton_share": 0.04071428571428572,
+     "distinct_2gram": 0.6786165912846492,
+     "source_copy_rate": 0.02223409744170365,
+     "invented_share": 0.04205607476635514,
+     "not_ended_share": 0.023214285714285715,
+     "pass_rate_by_type": {
+      "bullets": 0.7624113475177305,
+      "exact_sentences": 0.5049668874172185,
+      "max_sentences": 0.6909090909090909,
+      "max_words": 0.6003861003861004,
+      "min_words": 0.9711895910780669,
+      "must_include": 0.7948717948717948,
+      "must_not_include": 0.6131178707224335,
+      "no_closing_question": 0.9733455882352942,
+      "no_greeting": 0.9771929824561404
+     },
+     "memorization": {
+      "mean_ngram_share": 9.02848361634752e-05,
+      "answers_with_any": 0.0035727045373347625,
+      "answers": 2799
+     }
+    }
+   },
+   "dpo_minus_control": {
+    "prompts": 700,
+    "difference": 0.2307142857142857,
+    "ci95": [
+     0.2057142857142857,
+     0.25535714285714284
+    ],
+    "prompts_better": 412,
+    "prompts_worse": 68
+   },
+   "dpo_minus_parent": {
+    "prompts": 700,
+    "difference": 0.315,
+    "ci95": [
+     0.29,
+     0.3407142857142857
+    ],
+    "prompts_better": 471,
+    "prompts_worse": 50
+   },
+   "control_minus_parent": {
+    "prompts": 700,
+    "difference": 0.08428571428571428,
+    "ci95": [
+     0.06321428571428571,
+     0.105
+    ],
+    "prompts_better": 280,
+    "prompts_worse": 144
+   },
+   "rule1": true,
+   "rule2": true,
+   "rule3": {
+    "words_ratio": 0.7850021872769553,
+    "words_ok": false,
+    "skeleton_share": 0.04857142857142857,
+    "skeleton_ok": true,
+    "source_copy_delta": 0.03355168924478581,
+    "copy_ok": true,
+    "invented_delta": -0.02336448598130841,
+    "invented_ok": true,
+    "pass": false
+   }
+  }
+ }
+}

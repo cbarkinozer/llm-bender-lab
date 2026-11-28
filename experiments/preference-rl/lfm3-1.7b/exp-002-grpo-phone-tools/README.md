@@ -2,9 +2,10 @@
 
 ## Status
 
-`planned`. Design written 2026-11-24, before any result of this run existed. The runner passes its CPU pipeline test with a tiny
-random model. It becomes `ready` after a 5-step smoke test on the real model has measured seconds per step and peak GPU memory, which
-decides whether the full 150-step run fits an affordable session on a 24 GB GPU.
+`ready, full run not finished` (2026-11-28). Design written 2026-11-24, before any result of this run existed. Pre-run checks are done (see the
+table below; the tiny overfit check needed a second, redesigned attempt). The full 150-step run was started once (`...-run2`, about 85 s per step,
+about 3.5 hours) and stopped at step 13 on 2026-11-28 because the pod was closed for the night, so there is **no training result yet**. The baseline
+(untouched model, whole `test` and `test_unseen`) was measured and is saved in `results/baseline/`. Start the run again with the commands in "How to resume".
 
 ## Goal
 
@@ -65,9 +66,10 @@ measurement before we spend it.
 |---|---|---|
 | Pipeline with a random miniature model on CPU (prompts, parser, reward function, trainer, eval, adapter save) | `run_pref_grpo_phone_tools.py --tiny-test` (short tool list) | passed 2026-11-24 |
 | Scorer correct on all gold rows and on the chat template round trip | `scripts/evaluation/check_phone_tools_scoring.py` | passed (3,307 gold rows, 2,786 round trips, 28 comparator cases) |
-| Smoke test on the real model: 5 steps, speed and peak memory | pod stage `grpo-smoke` | pending (pod) |
-| Tiny RL overfit: the same 4 requests for 12 steps, the mean reward must rise by at least .05 | pod stage `grpo-overfit` | pending (pod) |
-| Baseline | exp-000 | pending (pod) |
+| Smoke test on the real model: 5 steps, speed and peak memory | pod stage `grpo-smoke` | trained and evaluated (about 85 s per step, about 24 GB peak); stopped by the adapter-reload probe, which had too small an effect after only 5 steps (`noise_over_effect` 1.56 against the 0.2 limit); not a pipeline fault |
+| Tiny RL overfit, first attempt: 4 requests for 12 steps, the mean reward must rise by at least .05 | pod stage `grpo-overfit` | **failed** (reward .784 to .800): 3 of the 4 requests were already always solved (all 8 answers 1.0, a zero-variance group has no advantage, no gradient) and the 4th stayed at partial credit; the check had no headroom, it did not show that the pipeline cannot learn |
+| Tiny RL overfit, redesigned: 8 requests, seed 43, same pass rule | pod stage `grpo-overfit2` | **passed** 2026-11-28 (reward .745 to .841, last step 1.0). Changed after seeing the first failure: more requests so that mixed-outcome groups exist; the rule itself was not changed |
+| Baseline on the whole test splits | stage `grpo-run2` evaluates the untouched model first | done: `test` 67.9%, `test_unseen` 61.0% (`results/baseline/`; identical to the interrupted first attempt, sha256 equal) |
 
 ## Evaluation
 
@@ -88,7 +90,20 @@ answers all get the same reward teaches nothing, so the zero-std share should no
 
 ## Results
 
-Pending.
+Training result: **pending** (the run was stopped at step 13, see Status). Measured so far: the untouched model, greedy decoding, exact match.
+
+| Category | `test` (499) | `test_unseen` (300) |
+|---|---|---|
+| all | 67.9% | 61.0% |
+| single | 72.4% (250) | 68.5% (127) |
+| multi | 75.7% (74) | 51.9% (52) |
+| lookalike | 69.3% (75) | 65.1% (43) |
+| no_tool | 87.5% (40) | 92.3% (26) |
+| clarify | 34.3% (35) | 45.9% (37) |
+| partial | 12.0% (25) | 0.0% (15) |
+
+Success rule 1 needs at least 77.9% on `test`. Early training signal (first steps): mean reward about .66 to .88 depending on the batch, and about 75% of the groups
+had identical rewards (no learning signal from them), so progress is expected to be slow, as in the Liquid notebook.
 
 ## Regressions
 
@@ -97,6 +112,21 @@ Pending.
 ## Conclusion
 
 Pending.
+
+## How to resume (new pod or the same one)
+
+The pod address is never stored in Git. On a Vast RTX 4090 (24 GB) pod with an SSH key at `~/.ssh/id_ed25519_lfm3_bilingual`:
+
+```bash
+export LFM3_POD_HOST=<host> LFM3_POD_PORT=<port>
+bash scripts/training/pod_preference_rl.sh up "grpo-run2"      # uploads the scripts, bootstraps the venv if needed, runs the full 150-step run
+bash scripts/training/pod_preference_rl.sh status               # step, ETA, GPU memory
+bash scripts/training/pod_preference_rl.sh fetch results-dir    # packages and downloads the runs, sha256 verified
+```
+
+`grpo-run2` writes to `runs/exp-002-grpo-phone-tools-run2` and is skipped if that folder exists. If the pod disk still holds the stopped attempt it was renamed
+`...-run2-stopped-step13` (and on a new pod there is nothing to rename). The launcher may hang on its last `nohup ssh` line although the job started: check with `status`.
+Then score the result against the four rules above, write the Results/Regressions/Conclusion sections, and keep the stopped attempt's log.
 
 ## Next Step
 
