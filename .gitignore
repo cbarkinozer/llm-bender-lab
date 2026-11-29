@@ -10,6 +10,9 @@
 /dataset-share/
 # GPU demo outputs include adapters/checkpoints; transfer their results separately.
 /experiments/unit-test-generation/qwen3.5-4b/exp-002-task-test-sft/gpu-runs/
+# Raw fetch-and-extract scratch from pod_preference_rl.sh fetch (full adapter weights + trainer state); small eval/manifest
+# files worth keeping are copied into the experiment's results/ directory instead.
+/results-dir/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

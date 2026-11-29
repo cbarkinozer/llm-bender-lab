@@ -2,10 +2,15 @@
 
 ## Status
 
-`ready, full run not finished` (2026-11-28). Design written 2026-11-24, before any result of this run existed. Pre-run checks are done (see the
-table below; the tiny overfit check needed a second, redesigned attempt). The full 150-step run was started once (`...-run2`, about 85 s per step,
-about 3.5 hours) and stopped at step 13 on 2026-11-28 because the pod was closed for the night, so there is **no training result yet**. The baseline
-(untouched model, whole `test` and `test_unseen`) was measured and is saved in `results/baseline/`. Start the run again with the commands in "How to resume".
+`done` (2026-11-29). Design written 2026-11-24, before any result of this run existed. Pre-run checks passed (see the table below; the
+tiny overfit check needed a second, redesigned attempt). The full 150-step run was resumed (`...-run2`) and completed in 4h02m wall clock
+(14511 s training + eval before/after), all four pre-registered success rules pass. See Results, Regressions and Conclusion below.
+
+**Caveat found after the fact:** this run trains GRPO directly on the plain base model (`LiquidAI/LFM3-1.7B`), not on the lab's
+post-trained pipeline (CPT, then SFT, then RL). That is a deviation from the lab's usual post-training order (RL belongs after SFT, not
+instead of starting from base). exp-007 repeats this exact recipe on top of `cbarkinozer/LFM3-1.7B-Turkish-SFT` to get the apples-to-apples
+comparison; treat exp-002's numbers below as a GRPO-on-base reference point, not as the final answer on whether this reward/recipe helps
+the lab's actual deployed model lineage.
 
 ## Goal
 
@@ -90,28 +95,64 @@ answers all get the same reward teaches nothing, so the zero-std share should no
 
 ## Results
 
-Training result: **pending** (the run was stopped at step 13, see Status). Measured so far: the untouched model, greedy decoding, exact match.
+Exact match, greedy decoding, Wilson 95% intervals (the pre-registered rule: differences smaller than the intervals are not claimed).
 
-| Category | `test` (499) | `test_unseen` (300) |
-|---|---|---|
-| all | 67.9% | 61.0% |
-| single | 72.4% (250) | 68.5% (127) |
-| multi | 75.7% (74) | 51.9% (52) |
-| lookalike | 69.3% (75) | 65.1% (43) |
-| no_tool | 87.5% (40) | 92.3% (26) |
-| clarify | 34.3% (35) | 45.9% (37) |
-| partial | 12.0% (25) | 0.0% (15) |
+| Category | `test` (499) original | `test` trained | `test_unseen` (300) original | `test_unseen` trained |
+|---|---|---|---|---|
+| all | 67.9% [63.7, 71.9] | **83.4% [79.9, 86.4]** | 61.0% [55.4, 66.4] | **78.3% [73.3, 82.6]** |
+| single | 72.4% (250) | 82.0% | 68.5% (127) | 84.3% |
+| multi | 75.7% (74) | 87.8% | 51.9% (52) | 65.4% |
+| lookalike | 69.3% (75) | 96.0% | 65.1% (43) | 81.4% |
+| no_tool | 87.5% (40) | 95.0% | 92.3% (26) | 92.3% |
+| clarify | 34.3% (35) | 68.6% | 45.9% (37) | 64.9% |
+| partial | 12.0% (25) | 48.0% | 0.0% (15) | 73.3% |
 
-Success rule 1 needs at least 77.9% on `test`. Early training signal (first steps): mean reward about .66 to .88 depending on the batch, and about 75% of the groups
-had identical rewards (no learning signal from them), so progress is expected to be slow, as in the Liquid notebook.
+Overall `test` and `test_unseen` gains have non-overlapping Wilson intervals (a real effect, not sampling noise). At category level, `single`
+and `partial` are solid on both splits; `clarify`/`lookalike` are solid on `test` but, at n=37/43 on `test_unseen`, the CI still overlaps the
+baseline even though the point estimate rose a lot — directionally consistent, just not individually significant at that sample size. No
+category's interval moved down.
+
+**Run integrity (rule 4):** finite gradients on all 150/150 steps (the `FiniteGradients` callback never fired its assertion). Reload parity
+`{'tokens': 295, 'effect': 0.0676, 'noise': 0.0101, 'noise_over_effect': 0.150, 'max_noise': 0.2}` — the adapter reloaded from disk behaves
+like the trained model, well inside tolerance. `learning_check`: mean reward of the last third of logged steps (0.809) exceeds the first
+third (0.751) by the required 0.05, `passed: true`. Two transient CUDA OOM warnings (one around step 15-16, one during the post-training
+eval) self-recovered with no crash; `parse_errors` were `{}` (zero) both before and after training. Training took 14511 s (4h02m) for 150
+steps, total wall clock including both evals 16928 s (4h42m); peak GPU memory 24.36 GB of 24.56 GB available, LoRA added 32.2M trainable
+parameters, `sdpa` attention.
+
+**Showcase (8 hand-checked requests):** original matched 3/8, trained matched 5/8. Both clarify fixes are genuine: "Can you find hotel
+rooms in Savannah, GA for two guests?" (gold: no call, a hotel search needs dates first) went from calling `search_hotels` with an invented
+check-in/out date to correctly asking nothing be called; "comparte mi ubicación" (share my location — to whom?) went from calling
+`share_location` with an empty `recipient` to correctly making no call. One multi-call item stayed wrong in both the original and the
+trained model for an unrelated reason: "one sixty-eight pounds" was parsed as `68` instead of `168` by both, a number-parsing issue
+unaffected by this training.
+
+**Qualitative sample (id-matched original vs. trained predictions, `test`):** 84 fixed, 7 regressed, 76 still wrong, 332 still right (net
++77, matching the exact k delta 339→416). The 7 regressions are minor and non-systemic, not a collapse of any category: 3 cases where the
+trained model now makes no call when it should have (en/ja/en — possibly a small side-effect of showing `no_tool`/`clarify` rows twice in
+training), 1 hallucinated extra call alongside a correct one, 1 transliteration drift (Chinese place names rendered in Pinyin instead of
+Hanzi), and 2 small argument-value slips (a dropped decimal point, a wrong unit). The 84 fixes look like genuine tool-selection learning
+rather than reward hacking, e.g. `list_reminders`→`delete_reminder`, `play_podcast`→`play_radio`, and one schema-correct argument-name fix
+(`app: speakerphone` → `speakerphone: true`, matching the tool's actual parameter name).
 
 ## Regressions
 
-Pending.
+None against the four pre-registered rules: `no_tool` and `clarify` rose on both splits instead of dropping (rule 3), and every other
+category's interval moved up or stayed flat. The only regressions found are the 7/499 (1.4%) item-level slips described above under
+Showcase/qualitative sample — argument-level noise, not a systemic failure mode, and too small a count to read a pattern into beyond "the
+model occasionally goes silent on a request it used to call a tool for."
 
 ## Conclusion
 
-Pending.
+The hypothesis holds on this base model: 150 GRPO steps produced a large, statistically robust gain on `test` (+15.4 points, exceeding the
++10 point bar) and an even larger relative gain on `test_unseen` (+17.3 points, well outside the baseline's interval) — more transfer to
+held-out tools than the hypothesis required. `no_tool` and `clarify` did not collapse; they improved substantially, which was the main risk
+being watched. Run integrity is clean (finite grads, exact adapter reload, zero parse errors). All four pre-registered success rules pass.
+
+The open question, found only after this run finished, is the one flagged in Status: GRPO was applied to the plain base model, skipping the
+lab's usual CPT → SFT → RL order. These numbers show GRPO-on-base works well in isolation, but they are not yet evidence about what this
+recipe does on top of the lab's actual SFT checkpoint, which is the version that matters for deployment. exp-007 reruns the identical
+recipe on `cbarkinozer/LFM3-1.7B-Turkish-SFT` to answer that.
 
 ## How to resume (new pod or the same one)
 

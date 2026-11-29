@@ -16,6 +16,7 @@ Pipeline test on CPU with a tiny random model (numbers meaningless): add --tiny-
 import argparse
 import contextlib
 import gc
+import hashlib
 import json
 import random
 import sys
@@ -48,6 +49,8 @@ Rules:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--base-model', default=C.MODEL, help='Base checkpoint to load (default: the pinned LiquidAI/LFM3-1.7B)')
+    ap.add_argument('--base-revision', default=C.MODEL_REVISION, help='Revision of --base-model')
     ap.add_argument('--eval-only', action='store_true', help='exp-000: evaluate the untouched model, no training')
     ap.add_argument('--device', default='auto')
     ap.add_argument('--n', type=int, default=0, help='Requests per test split (0 = the whole split), drawn with a fixed seed')
@@ -76,7 +79,7 @@ def main():
     args.out.mkdir(parents=True)
     device, dtype = C.pick_device(args.device)
     set_seed(args.seed)
-    tok = C.load_tokenizer()
+    tok = C.load_tokenizer(args.base_model, args.base_revision)
     tools = json.loads(Path(hf_hub_download(DATASET, 'tools.json', repo_type='dataset', revision=DATASET_REVISION)).read_text(encoding='utf-8'))
     kinds = json.loads(Path(hf_hub_download(DATASET, 'scoring.json', repo_type='dataset', revision=DATASET_REVISION)).read_text(encoding='utf-8'))
     scorer = S.Scorer(tools, kinds)
@@ -132,12 +135,13 @@ def main():
         if args.n:
             rows = random.Random(args.seed).sample(rows, min(args.n, len(rows)))
         split_rows[split] = rows
-    manifest: dict = dict(dataset=DATASET, dataset_revision=DATASET_REVISION, model=C.MODEL, model_revision=C.MODEL_REVISION,
+    manifest: dict = dict(dataset=DATASET, dataset_revision=DATASET_REVISION, model=args.base_model, model_revision=args.base_revision,
                           args={k: str(v) for k, v in vars(args).items()}, eval_rows={s: len(r) for s, r in split_rows.items()},
                           runner_sha256=C.sha256_file(__file__), scorer_sha256=C.sha256_file(S.__file__), environment=C.environment(device),
+                          chat_template_sha256=hashlib.sha256(tok.chat_template.encode()).hexdigest(),
                           prompt_tokens_example=len(tok(build_prompt(ds['train'][0]), add_special_tokens=False).input_ids))
     start = time.monotonic()
-    model = C.load_model(device, dtype, tiny=args.tiny_test)
+    model = C.load_model(device, dtype, tiny=args.tiny_test, model=args.base_model, revision=args.base_revision)
     manifest['attn_implementation'] = getattr(model.config, '_attn_implementation', None)
     manifest['original'] = evaluate(model, 'original', split_rows)
     manifest['parse_errors_original'] = dict(parse_errors)
@@ -223,7 +227,8 @@ def main():
     gc.collect()
     if device == 'cuda':
         torch.cuda.empty_cache()
-    reloaded = PeftModel.from_pretrained(C.load_model(device, dtype, tiny=args.tiny_test), str(args.out / 'adapter')).eval() if not args.tiny_test else None
+    reloaded = PeftModel.from_pretrained(C.load_model(device, dtype, tiny=args.tiny_test, model=args.base_model, revision=args.base_revision),
+                                         str(args.out / 'adapter')).eval() if not args.tiny_test else None
     if reloaded is not None:
         manifest['reload_parity'] = C.reload_parity(on, off, C.generated_logprobs(reloaded, parity_items, device))
     manifest['adapter_files'] = {p.name: C.sha256_file(p) for p in (args.out / 'adapter').iterdir() if p.is_file()}
