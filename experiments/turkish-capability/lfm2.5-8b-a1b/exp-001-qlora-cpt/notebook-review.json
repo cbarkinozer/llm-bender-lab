@@ -1,0 +1,45 @@
+{
+  "reviewed_on": "2026-12-01",
+  "notebooks": [
+    {
+      "filename": "💧_LFM2_5_CPT_with_Unsloth_(Text_completion) (1).ipynb",
+      "sha256": "be4ce8956b2168169aec6fe33892c9fb28198ad85eb721e719464cdb1f828563",
+      "code_cells": 11,
+      "checkpoint": "LiquidAI/LFM2.5-1.2B-Base",
+      "load_in_4bit": false,
+      "transformers": "4.57.3",
+      "trl": "0.22.2",
+      "r": 128,
+      "lora_alpha": 32,
+      "use_rslora": true,
+      "adaptations": [
+        "Use owner-selected instructed 8B MoE checkpoint",
+        "Pinned newer fused NF4 expert support",
+        "Explicit expert adapters; frozen embeddings/head/router",
+        "rank32/alpha16 RSLoRA, preserving notebook scaling 2.828; LR5e-5, seq2048, batch1/accum16, 10% warmup, one epoch",
+        "Raw Turkish corpus with EOS, wrapped packing and explicit labels; record raw/packed/token exposure",
+        "No Korean formatting or automatic SFT stage"
+      ]
+    },
+    {
+      "filename": "💧_LFM2_5_CPT_with_Unsloth_(Translation) (1).ipynb",
+      "sha256": "459ca90aa5eaa02d7271fd86f24be170e9964e219e49bc523c0b18d4fff4c429",
+      "code_cells": 22,
+      "checkpoint": "LiquidAI/LFM2.5-1.2B-Base",
+      "load_in_4bit": false,
+      "transformers": "4.57.3",
+      "trl": "0.22.2",
+      "r": 128,
+      "lora_alpha": 32,
+      "use_rslora": true,
+      "adaptations": [
+        "Use owner-selected instructed 8B MoE checkpoint",
+        "Pinned newer fused NF4 expert support",
+        "Explicit expert adapters; frozen embeddings/head/router",
+        "rank32/alpha16 RSLoRA, preserving notebook scaling 2.828; LR5e-5, seq2048, batch1/accum16, 10% warmup, one epoch",
+        "Raw Turkish corpus with EOS, wrapped packing and explicit labels; record raw/packed/token exposure",
+        "No Korean formatting or automatic SFT stage"
+      ]
+    }
+  ]
+}

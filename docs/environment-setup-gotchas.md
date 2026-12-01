@@ -526,6 +526,24 @@ Consequences for training:
 
 Sources: Axolotl "MoE Expert Quantization" docs, Unsloth "faster MoE" docs.
 
+### 2026-12-01 update: pinned Unsloth fused expert NF4 support
+
+The earlier warning above describes the older plain bitsandbytes path. Source
+inspection for the instructed LFM2.5-8B-A1B QLoRA learning experiment found newer
+Unsloth Zoo support: commit `fc41a2466be324eb86b866dd4d04b2f8960a5024` includes
+`temporary_patches/moe_utils_bnb4bit.py` (fused expert Params4bit loading and
+PEFT shape handling) and `temporary_patches/lfm2_moe.py` (LFM2-MoE Split-LoRA
+backward support). Unsloth is pinned separately at
+`119d89cdacdde2d515b5dbad19a309c38e624f1c`. This is source evidence only; no
+actual CUDA validation was possible on the preparation machine (CPU PyTorch).
+
+Do not reuse the supplied dense1.2B CPT notebooks' Transformers4.57.3 pins.
+The new experiment's runner must verify all44 expert tensors have NF4 quant
+state on CUDA, all44 expert parameter adapters exist, and expert gradients are
+finite/nonzero. No silent BF16 or attention-only fallback is allowed. A successful
+load is not enough; smoke, tiny overfit and throughput checks precede training.
+See `experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/README.md`.
+
 ## 18. TRL DPO silently drops pairs whose prompt does not fit `max_length`
 
 A CPU smoke test of the grounded-QA DPO run with `max_length=512` printed "Dropping fully truncated examples from train dataset: 4/4"

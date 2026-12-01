@@ -1,0 +1,57 @@
+{
+  "status": "cpu_controls_passed_not_gpu_validated",
+  "model": {
+    "repo": "LiquidAI/LFM2.5-8B-A1B",
+    "revision": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3",
+    "architecture": "Lfm2MoeForCausalLM",
+    "expected_expert_tensors": 44,
+    "quantization": "bitsandbytes NF4 including fused experts",
+    "compute_dtype": "bfloat16"
+  },
+  "actual_tokenizer_class": "TokenizersBackend",
+  "eos_token_id": 124900,
+  "pad_token_id": 124893,
+  "real_documents_checked": 8,
+  "packed_blocks_checked": 2,
+  "every_token_preserved": true,
+  "every_block_has_shifted_targets": true,
+  "chat_template_sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+  "quality_generation_prompts": 540,
+  "max_quality_input_tokens": 3488,
+  "quality_context_overflows": 0,
+  "cetvel_scorer_controls": {
+    "gecturk": {
+      "metric": "exact_match_rate",
+      "oracle": 1.0,
+      "invalid": 0.0,
+      "count": 100
+    },
+    "tquad": {
+      "metric": "exact_match",
+      "oracle": 1.0,
+      "invalid": 0.0,
+      "count": 100
+    },
+    "xquad_tr": {
+      "metric": "exact_match",
+      "oracle": 1.0,
+      "invalid": 0.0,
+      "count": 100
+    },
+    "wmt_en_tr": {
+      "metric": "corpus_chrf",
+      "oracle": 100.0,
+      "invalid": 2.8774143755515835,
+      "count": 100
+    },
+    "mlsum_tr": {
+      "metric": "mean_rougeL",
+      "oracle": 1.0,
+      "invalid": 0.0,
+      "count": 100
+    }
+  },
+  "rslora_scaling": 2.82842712474619,
+  "notebook_rslora_scaling": 2.82842712474619,
+  "reasoning_extraction_controls": true
+}

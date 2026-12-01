@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "packed_rows": 48876,
+  "nonpadding_input_tokens": 100097921,
+  "shifted_supervised_tokens": 100049045,
+  "padding_tokens": 127,
+  "every_row_has_targets": true,
+  "all_document_token_counts_verified": true,
+  "actual_labels_audited": true,
+  "wall_seconds": 183.10901939999894,
+  "model": {
+    "repo": "LiquidAI/LFM2.5-8B-A1B",
+    "revision": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3",
+    "architecture": "Lfm2MoeForCausalLM",
+    "expected_expert_tensors": 44,
+    "quantization": "bitsandbytes NF4 including fused experts",
+    "compute_dtype": "bfloat16"
+  },
+  "corpus_manifest_sha256": "fb22b8486ad87fd86637453bd7a6dcdd78f99371398da68d79f25164fe293179"
+}

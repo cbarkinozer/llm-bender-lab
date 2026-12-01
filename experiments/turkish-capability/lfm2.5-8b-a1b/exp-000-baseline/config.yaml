@@ -1,0 +1,139 @@
+{
+  "experiment": {
+    "id": "exp-000-baseline",
+    "status": "planned",
+    "parent": null,
+    "goal": "Untouched instructed checkpoint under matched NF4 quantization",
+    "execution_mode": "baseline",
+    "training_enabled": false
+  },
+  "model": {
+    "repo": "LiquidAI/LFM2.5-8B-A1B",
+    "revision": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3",
+    "architecture": "Lfm2MoeForCausalLM",
+    "expected_expert_tensors": 44,
+    "quantization": "bitsandbytes NF4 including fused experts",
+    "compute_dtype": "bfloat16"
+  },
+  "upstream_commits": {
+    "unsloth": "119d89cdacdde2d515b5dbad19a309c38e624f1c",
+    "unsloth_zoo": "fc41a2466be324eb86b866dd4d04b2f8960a5024"
+  },
+  "data": {
+    "original_baseline": "experiments/turkish-capability/lfm3-1.7b/exp-000-baseline",
+    "target_raw_tokens": 100000000,
+    "budget_tolerance_tokens": 10000,
+    "web_scan_limit": 1000000,
+    "max_host_fraction": 0.01,
+    "wikipedia": "Exact original 3000 training IDs plus disjoint original 100 dev / 100 eval IDs",
+    "fineweb": "Fresh screened prose from pinned tur_Latn TRAIN shards; original TEST cohort evaluation only",
+    "format": "Raw text; no chat template; one EOS per document; all nonpadding shifted targets",
+    "packing": "Wrapped fixed blocks; EOS does not isolate attention or convolution state",
+    "corpus": "data-local/corpus-v02",
+    "sample_review": "data-local/sample-review.json",
+    "raw_corpus": "data-local/corpus-v01",
+    "raw_budget_tolerance_tokens": 2000
+  },
+  "training": {
+    "framework": "Unsloth + Transformers Trainer",
+    "method": "qlora-cpt",
+    "initialization": "Fresh adapter on original instructed/reasoning-tuned checkpoint",
+    "epochs": 1,
+    "max_length": 2048,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 5e-05,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.1,
+    "optimizer": "adamw_8bit",
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "lora_rank": 32,
+    "lora_alpha": 16,
+    "lora_dropout": 0,
+    "use_rslora": true,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "out_proj",
+      "in_proj",
+      "w1",
+      "w2",
+      "w3"
+    ],
+    "target_parameters": [
+      "feed_forward.experts.gate_up_proj",
+      "feed_forward.experts.down_proj"
+    ],
+    "router_trainable": false,
+    "embeddings_trainable": false,
+    "lm_head_trainable": false,
+    "gradient_checkpointing": "unsloth",
+    "attention": "sdpa",
+    "seed": 3407,
+    "save_steps": 200,
+    "save_total_limit": 2,
+    "checkpoint_selection": "Last completed epoch; no benchmark-driven checkpoint selection",
+    "hard_wall_time_limit": null
+  },
+  "evaluation": {
+    "primary": "Matched NF4 before/after CETVEL500 task metrics, cleaned TurBLiMP1600 and blind Turkish writing review; separate held-out source NLL",
+    "baseline": "--mode baseline records pretraining held-out NLL and frozen chat probes",
+    "supporting": "Same five Turkish/English chat probes; no model-card benchmark suite",
+    "regression": "Frozen Turkish/English instruction, arithmetic and structured-output probes; qualitative only",
+    "max_new_tokens": 4096,
+    "do_sample": true,
+    "chat_probes": [
+      "YalnÃ„Â±zca cevabÃ„Â± yaz: TÃƒÂ¼rkiye'nin baÃ…Å¸kenti neresidir?",
+      "Bir arkadaÃ…Å¸Ã„Â±na toplantÃ„Â±nÃ„Â±n yarÃ„Â±na ertelendiÃ„Å¸ini anlatan iki cÃƒÂ¼mlelik bir mesaj yaz.",
+      "Return only valid JSON with keys language and greeting, using Turkish values.",
+      "What is 17 multiplied by 23? Explain briefly.",
+      "Summarize this in one sentence: A library opened a free coding club. Students meet every Saturday and build small games."
+    ],
+    "limitations": [
+      "Single-seed learning experiment",
+      "MoE, size, tokenizer and quantization all change versus LFM3; not a causal comparison",
+      "Raw-text CPT can degrade assistant/reasoning behavior",
+      "No claim of BF16 export quality until a separate export validation"
+    ],
+    "generation": {
+      "do_sample": true,
+      "temperature": 0.2,
+      "top_k": 80,
+      "top_p": 1.0,
+      "repetition_penalty": 1.05,
+      "max_new_tokens": 4096,
+      "seed": 3407
+    },
+    "context_length": 12288,
+    "packets": {
+      "cetvel": {
+        "path": "experiments/turkish-capability/lfm3-1.7b/exp-000-baseline/data-local/questions-500.jsonl",
+        "sha256": "2ccd068e8f95259083f0f5c30853d414801b9e06e9790bcf936b471467c46b93",
+        "rows": 500
+      },
+      "turblimp": {
+        "path": "experiments/turkish-capability/lfm3-1.7b/exp-000-baseline/data-local/turblimp-1600.jsonl",
+        "sha256": "59b083e817ddafafe15b42bb3a31fc99d2abff3876f41370c44f47d390b918d0",
+        "rows": 1600
+      },
+      "writing": {
+        "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/writing-prompts-tr.jsonl",
+        "sha256": "5bbe6f58c38f018fc3b779a572de844289e41de27474452acd1c02beb4a425e4",
+        "rows": 40
+      }
+    },
+    "execution": "Eager dynamic-cache generation; Unsloth static generation and compilation disabled for evaluation only"
+  },
+  "tracking": {
+    "provider": "wandb",
+    "project": "lfm25-moe-turkish-cpt",
+    "group": "exp001-instruct-nf4-cpt-100m-corpusv02",
+    "run_name": "lfm25-8b-a1b-cpt-nf4-r32-rs-lr5e-5-seq2048-100m-s3407"
+  },
+  "diagnostics": {
+    "benchmark_steps": 20,
+    "benchmark_discard_steps": 5
+  }
+}

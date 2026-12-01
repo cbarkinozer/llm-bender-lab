@@ -1,0 +1,56 @@
+{
+  "source": "data-local/corpus-v01",
+  "target": "data-local/corpus-v02",
+  "reviewer": "Codex",
+  "date": "2026-12-01",
+  "scope": "AI-assisted inspection of start/middle/end excerpts from 50 frozen random rows, plus separate longer random samples; not a full corpus audit",
+  "excluded_rows": [
+    {
+      "id": "fineweb-train-<urn:uuid:341782f1-b541-4158-9241-9a55420830f1>",
+      "url": "http://www.dukkanacmak.com/forex-islemleri-nasil-yapilir/",
+      "reason": "Forex get-rich/robot promotional prose"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:5e0a619c-5af9-4457-9cdf-ac2d6f2b0ec6>",
+      "url": "http://kurtkoynakliye.com/sehirler-arasi-nakliyat",
+      "reason": "Repetitive moving-service SEO and corrupted Turkish"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:975f0c99-98bc-42a8-a3f8-1164c91ee1e4>",
+      "url": "http://www.soma.gen.tr/yazarlar/",
+      "reason": "Article index made of clipped headlines"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:b333221a-2931-4237-bd14-49b1960b2112>",
+      "url": "http://www.analizmerkezi.com/suriye-vatandaslarina-santaj-yapiyor-27963h.htm",
+      "reason": "Large sidebar/headline/navigation contamination"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:5baf33c6-6671-48da-a0a0-3342245d8b27>",
+      "url": "http://www.canliyayinradyolar.com/canli-yayin/642/sec-fm-manisa-dinle.html",
+      "reason": "Radio keyword stuffing and tuning/advertising boilerplate"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:b4215975-2add-4aa3-b8d4-71fb985f243b>",
+      "url": "http://www.sukacagicekmekoy.com/tasdelen-su-kacagi-tespiti/",
+      "reason": "Local plumbing-service SEO/lead-generation copy"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:24d65fdd-3172-470c-88ee-9e3a1049004f>",
+      "url": "http://www.nded.net/mars-setleri/manikuer-setleri/",
+      "reason": "Clearly garbled machine-translated product copy"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:355c7deb-01c5-41c4-ab10-2431628b6004>",
+      "url": "http://www.sonhaberler.com/gundem/suriyeli-cocuga-zorla-mendil-sattirdi-h93590.html",
+      "reason": "News text with systematic unnatural synonym substitution"
+    },
+    {
+      "id": "fineweb-train-<urn:uuid:b889c17d-12fb-4b23-b575-6da7d1119fed>",
+      "url": "http://www.trgundem.com/kullanim-sozlesmesi-s4.html",
+      "reason": "Generic site terms-of-use boilerplate"
+    }
+  ],
+  "decision": "Remove the nine observed low-quality rows; preserve source corpus; accept a small explicit nominal-100M undershoot rather than duplicate text to fill it",
+  "limitations": "Unreviewed text may contain similar defects; news-heavy convenience sample, not uniformly editorial/factual prose"
+}

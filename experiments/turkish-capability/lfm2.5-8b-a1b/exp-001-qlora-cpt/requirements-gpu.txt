@@ -1,0 +1,16 @@
+# Candidate Linux/WSL2 CUDA stack. Not GPU validated yet.
+# Install torch first using setup.sh. Source commits include fused NF4 expert support.
+torch==2.9.1
+torchvision==0.24.1
+unsloth[huggingfacenotorch] @ git+https://github.com/unslothai/unsloth.git@119d89cdacdde2d515b5dbad19a309c38e624f1c
+unsloth_zoo[core] @ git+https://github.com/unslothai/unsloth-zoo.git@fc41a2466be324eb86b866dd4d04b2f8960a5024
+transformers==5.18.0
+peft==0.21.3
+trl==1.18.1
+bitsandbytes==0.49.2
+datasets==4.7.0
+wandb
+pyarrow
+jinja2
+sacrebleu==2.6.0
+rouge-score==0.1.2
