@@ -1,5 +1,13 @@
 # exp-001-qlora-cpt
 
+Private Hugging Face release:
+[`cbarkinozer/LFM2.5-8B-A1B-Turkish-CPT`](https://huggingface.co/cbarkinozer/LFM2.5-8B-A1B-Turkish-CPT),
+revision `23b124a5f797739b680fd428659000b8512ea288`.
+`private-release.json` records verified visibility and adapter integrity.
+The adapter-only release includes the [model card](model-card.md), tokenizer,
+upstream license, aggregate evaluation and reproducibility metadata. Base weights,
+optimizer states, corpora and benchmark transcripts are excluded.
+
 ## Status and goal
 
 GPU smoke, tiny-overfit, throughput and full untouched baseline checks passed.
