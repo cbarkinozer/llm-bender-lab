@@ -77,12 +77,20 @@ def raw_text_scores(model, tok, corpus, context=2048):
     return results
 
 
-def run_quality_suite(model, tok, cfg, output):
+def run_quality_suite(model, tok, cfg, output, selected_ids=None, reuse=None, grammar_summary=None):
     import torch
     from transformers import set_seed
     from score_cetvel_generation import SCORERS
     from score_lfm3_writing_probe import check
     rows = packets(cfg)
+    original_indices = {r['id']: i for i, r in enumerate(rows['cetvel'])}
+    if selected_ids is not None:
+        selected_ids = list(selected_ids)
+        lookup = {r['id']: r for r in rows['cetvel']}
+        if len(set(selected_ids)) != len(selected_ids) or not set(selected_ids) <= lookup.keys():
+            raise ValueError('Invalid screening IDs')
+        rows['cetvel'] = [lookup[k] for k in selected_ids]
+    reuse = reuse or {}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     settings = cfg['evaluation']['generation']
@@ -96,6 +104,9 @@ def run_quality_suite(model, tok, cfg, output):
         eos_ids=eos, native_template=True, thinking='Native checkpoint behavior; no LFM3 thinking switch assumptions',
         count=0, expected_count=len(rows['cetvel']) + len(rows['writing']))
     write(output / 'manifest.json', manifest)
+    if selected_ids is not None:
+        manifest['selected_cetvel_ids'] = selected_ids
+        manifest['seed_policy'] = 'Original CETVEL500 index retained for exact partial-output reuse'
     summaries = {}
     for family in ('cetvel', 'writing'):
         target = output / family
@@ -103,13 +114,25 @@ def run_quality_suite(model, tok, cfg, output):
         answers = []
         with (target / 'answers.jsonl').open('w', encoding='utf-8') as stream:
             for i, row in enumerate(rows[family]):
+                seed_index = original_indices[row['id']] if family == 'cetvel' else i
+                previous = reuse.get(row['id'])
+                if previous is not None:
+                    if previous['seed'] != settings['seed'] + seed_index or any(previous.get(k) != v for k, v in row.items()):
+                        raise ValueError('Reused output identity differs: ' + row['id'])
+                    answers.append(previous)
+                    stream.write(json.dumps(previous, ensure_ascii=False) + '\n')
+                    stream.flush()
+                    manifest['count'] += 1
+                    write(output / 'manifest.json', manifest)
+                    print(f'quality {family} {i+1}/{len(rows[family])} {row["id"]} reused', flush=True)
+                    continue
                 messages = row['messages'] if family == 'cetvel' else [{'role': 'user', 'content': row['prompt']}]
                 rendered = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
                 inputs = tok(rendered, add_special_tokens=False, return_tensors='pt').to('cuda')
                 size = inputs['input_ids'].shape[1]
                 if size + max_new > context:
                     raise ValueError('Evaluation context overflow; no truncation allowed: ' + row['id'])
-                set_seed(settings['seed'] + i)
+                set_seed(settings['seed'] + seed_index)
                 started = time.perf_counter()
                 with torch.inference_mode():
                     generated = model.generate(**inputs, do_sample=True, temperature=settings['temperature'],
@@ -120,7 +143,7 @@ def run_quality_suite(model, tok, cfg, output):
                 raw = tok.decode(ids, skip_special_tokens=False)
                 answer, closed = final_answer(raw)
                 record = dict(row, raw_generation=raw, raw_output=answer, prediction=answer,
-                    thinking_closed=closed, seed=settings['seed'] + i, prompt_tokens=size,
+                    thinking_closed=closed, seed=settings['seed'] + seed_index, prompt_tokens=size,
                     rendered_prompt=rendered, generated_token_ids=ids, generated_tokens=len(ids),
                     generation_seconds=time.perf_counter() - started,
                     hit_max_new_tokens=len(ids) >= max_new,
@@ -146,6 +169,12 @@ def run_quality_suite(model, tok, cfg, output):
         write(target / 'scores.json', summary)
         (target / 'scored-samples.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in answers), encoding='utf-8')
         summaries[family] = summary
+    if grammar_summary is not None:
+        summaries['turblimp'] = grammar_summary
+        manifest.update(status='completed', turblimp_count=grammar_summary['count'])
+        write(output / 'manifest.json', manifest)
+        write(output / 'summary.json', summaries)
+        return dict(completed=True, count=manifest['count'], turblimp_count=grammar_summary['count'], output=str(output))
     # Matched LFM3 policy: BOS + raw sentence, no EOS, summed log probability.
     if tok.bos_token_id is None:
         raise ValueError('BOS is needed for matched TurBLiMP scoring')
@@ -189,6 +218,8 @@ def compare(base, candidate, output):
     b = json.loads((candidate / 'manifest.json').read_text(encoding='utf-8'))
     if any(a[k] != b[k] for k in ('model', 'packets', 'generation', 'eos_ids', 'native_template')):
         raise ValueError('Before/after evaluation conditions differ')
+    if a.get('selected_cetvel_ids') != b.get('selected_cetvel_ids') or a.get('seed_policy') != b.get('seed_policy'):
+        raise ValueError('Before/after screening cohorts or seed policies differ')
     if a['status'] != 'completed' or b['status'] != 'completed':
         raise ValueError('Both evaluation suites must be complete')
     scores_a = json.loads((base / 'summary.json').read_text(encoding='utf-8'))

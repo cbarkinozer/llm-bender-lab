@@ -3,8 +3,11 @@
 ## Status and goal
 
 GPU smoke, tiny-overfit, throughput and full untouched baseline checks passed.
-**Full CPT launched 2026-12-01 14:30 UTC**, with post-training evaluation and
-paired comparison queued on successful completion. Goal: practical larger-model MoE QLoRA CPT on
+**Full CPT completed successfully: 3,055 updates, 196.16 minutes.** Post-training
+evaluation started automatically at17:47 UTC. The owner subsequently imposed a
+two-hour remaining evaluation budget: preserve the partial500 outputs and run
+the exact historical LFM3 stratified100 IDs, grammar1600, held-out Wiki/Web and
+writing40. See `EVALUATION-BUDGET-20261201.md`. Goal: practical larger-model MoE QLoRA CPT on
 **LiquidAI/LFM2.5-8B-A1B**, the instructed/reasoning-tuned checkpoint. Its Base
 variant is not used. Parent/comparator: exp-000-baseline on this exact model.
 

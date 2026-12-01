@@ -8,5 +8,7 @@ Measure Turkish adaptation, but this is primarily a method-learning experiment.
 - `exp-001-qlora-cpt`: nominal 100M new-tokenizer raw tokens, fresh QLoRA adapter.
 
 The corpus is rebuilt and reviewed. CPU controls, CUDA smoke, tiny-overfit,
-throughput and full baseline checks passed. Full CPT launched 2026-12-01
-14:30 UTC; post-training evaluation and comparison follow successful training.
+throughput and full baseline checks passed. Full CPT completed successfully on
+2026-12-01:3,055 updates in196.16 minutes. The owner-budgeted post-training
+evaluation uses the historical LFM3 stratified100, grammar1600 and held-out
+Wiki/Web cohorts; the interrupted candidate500 outputs remain preserved.
