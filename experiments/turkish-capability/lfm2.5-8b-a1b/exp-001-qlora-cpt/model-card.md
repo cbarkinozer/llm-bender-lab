@@ -136,11 +136,11 @@ Reference: [cbarkinozer/LFM3-1.7B-Turkish-CPT](https://huggingface.co/cbarkinoze
 
 LFM2.5 gains more from a lower starting point; **LFM3 has the higher final grammar
 score**. Both studies observed severe assistant regressions after raw-text CPT.
-The LFM3 generation preset differs (temperature0.1/top_k50/rp1.1, BF16 vLLM,
-thinking disabled, batch4, loop guard and timeout). Cross-model generation is
+The LFM3 generation preset differs (temperature 0.1, top_k 50, repetition penalty 1.1, BF16 vLLM,
+thinking disabled, batch size 4, loop guard and timeout). Cross-model generation is
 context, not a controlled ranking. Model architecture, tokenizer, precision,
 adapter rank, schedules and filtering also differ. LFM3 used a cumulative
-10M→50M→100M trajectory; LFM2.5 used a fresh single100M run. Do not rank models
+10M→50M→100M trajectory; LFM2.5 used a fresh single 100M run. Do not rank models
 by raw token NLL across different tokenizers or interpret this as a causal MoE,
 quantization or model-size ablation.
 
@@ -172,17 +172,17 @@ reconstruct the corpus. Source text is not redistributed or relicensed here.
 |---|---|
 | Method | QLoRA raw-text CPT; one epoch |
 | Base precision | NF4 double quantization, including all fused experts; BF16 compute |
-| Adapter | Rank32, alpha16, RSLoRA, dropout0, no bias training |
+| Adapter | Rank 32, alpha 16, RSLoRA, dropout 0, no bias training |
 | Targets | q/k/v/out projections, convolution in/out, dense w1/w2/w3; fused expert gate_up/down parameters |
 | Frozen | Routers, embeddings, output head |
 | Context / packing | 2048; wrapped EOS-delimited blocks, masked tail padding |
-| Microbatch / accumulation | 1 /16; effective16 sequences |
-| Optimizer | AdamW8bit; weight decay0; max grad norm1 |
-| Schedule | Cosine; peak LR5e-5; 306 warmup updates (10%) |
+| Microbatch / accumulation | 1 / 16; effective batch 16 sequences |
+| Optimizer | AdamW8bit; weight decay 0; max grad norm 1 |
+| Schedule | Cosine; peak LR 5e-5; 306 warmup updates (10%) |
 | Seed | 3407 |
 | Selection | Last completed epoch; no benchmark-driven checkpoint selection |
-| Hardware / runtime | One RTX4090 24GB; 196.16 minutes training |
-| Peak allocated / reserved | 14,218,506,752 /14,738,784,256 bytes |
+| Hardware / runtime | One RTX 4090 24GB; 196.16 minutes training |
+| Peak allocated / reserved | 14,218,506,752 / 14,738,784,256 bytes |
 
 Wrapped documents share causal attention and convolution state across EOS; EOS
 is a separator, not an attention reset. Training runtime excludes setup,
@@ -194,7 +194,7 @@ throughput checks passed, including fused expert coverage and finite gradients.
 **Use the pinned Unsloth/Zoo MoE runtime in `reproducibility/requirements-gpu.txt`.**
 This fused-parameter adapter is not a claim of compatibility with every generic
 PEFT loader, converter or inference engine. Training/evaluation used PyTorch
-2.9.1+cu128, Transformers5.18.0, PEFT0.21.3, bitsandbytes0.49.2, and the exact
+2.9.1+cu128, Transformers 5.18.0, PEFT 0.21.3, bitsandbytes 0.49.2, and the exact
 Unsloth/Zoo commits in the recipe. See `runtime.json` for package versions.
 The reference PyTorch causal-convolution fallback was used. BF16 merged export
 and other quantization formats were not evaluated.
@@ -244,7 +244,7 @@ with torch.inference_mode():
 print(tokenizer.decode(output[0, inputs.input_ids.shape[1]:], skip_special_tokens=False))
 ```
 
-The example's256-token cap is a bounded inspection example, not the4096-token
+The example's 256-token cap is a bounded inspection example, not the 4096-token
 benchmark protocol. Expect poor assistant behavior and repetitive output.
 
 ## Limitations, provenance and license
@@ -270,9 +270,13 @@ retain their upstream terms; they are not redistributed here.
 `evaluation/` contains aggregate scores and protocol identities, without raw
 benchmark prompts or answers. `reproducibility/` contains the recipe, revisions,
 environment and training summary. `SHA256SUMS` covers all payload files except
-itself. Source: [llm-bender-lab](https://github.com/cbarkinozer/llm-bender-lab).
-Training dashboard: [100M MoE QLoRA CPT](https://forge.coreweave.com/wandb/c-barkinozer/lfm25-moe-turkish-cpt/runs/5vdd0mro)
-(may require access).
+itself.
+
+Source: [llm-bender-lab](https://github.com/cbarkinozer/llm-bender-lab).
+
+## Citation
+
+If you use this adapter or study in your work, please cite:
 
 ```bibtex
 @misc{cbarkinozer2026lfm25cpt,
