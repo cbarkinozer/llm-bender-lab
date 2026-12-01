@@ -12,3 +12,6 @@ throughput and full baseline checks passed. Full CPT completed successfully on
 2026-12-01:3,055 updates in196.16 minutes. The owner-budgeted post-training
 evaluation uses the historical LFM3 stratified100, grammar1600 and held-out
 Wiki/Web cohorts; the interrupted candidate500 outputs remain preserved.
+Evaluation completed at23:11 Istanbul. Grammar improves64.13%→82.38%, while
+task following and generation termination deteriorate severely. See
+[the completed comparison](exp-001-qlora-cpt/SCREEN100-RESULTS.md).

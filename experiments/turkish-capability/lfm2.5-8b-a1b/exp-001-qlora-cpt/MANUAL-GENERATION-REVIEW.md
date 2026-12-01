@@ -23,3 +23,14 @@ the untouched NF4 model has strong Turkish writing.
 The observed output drift resembles the raw web/news training distribution.
 This is a qualitative association, not proof of a specific forgetting mechanism
 or proof that quantization, MoE architecture or any single hyperparameter caused it.
+
+After writing40 completed, the first three fixed writing prompts were also
+inspected. wr-tr-01 requests a school-level explanation of photosynthesis but
+receives repetitive family-communication prose. wr-tr-02 requests an everyday
+inflation explanation but receives circular, repeated energy-price claims.
+wr-tr-03 requests a plain explanation of visiting a website but receives a
+repeated telephone/job-application anecdote. No numerical naturalness grade is
+assigned from this inspection. Across all40, automatic constraints pass0/12
+(baseline10/12), normal EOS occurs5/40 (baseline40/40), and mean final-answer
+length rises from103.95 to1549.65 words. These support the observed task drift
+and stopping regression; they do not measure all aspects of Turkish ability.

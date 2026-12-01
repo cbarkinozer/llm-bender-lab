@@ -1,0 +1,577 @@
+{
+  "status": "completed_screen100",
+  "language": {
+    "LFM3-1.7B BF16 LoRA": {
+      "grammar_before": 0.7175,
+      "grammar_after": 0.868125,
+      "grammar_delta_pp": 15.0625,
+      "text": {
+        "wiki_eval": {
+          "before": 3.2619493737977985,
+          "after": 2.3366253662028065,
+          "relative_nll_reduction_pct": 28.367209345056832
+        },
+        "web_eval": {
+          "before": 3.8894260118410133,
+          "after": 2.617838271765576,
+          "relative_nll_reduction_pct": 32.69345492636191
+        }
+      }
+    },
+    "LFM2.5-8B-A1B NF4 QLoRA": {
+      "grammar_before": 0.64125,
+      "grammar_after": 0.82375,
+      "grammar_delta_pp": 18.25,
+      "text": {
+        "wiki_eval": {
+          "before": 6.879439223487648,
+          "after": 2.358376772954913,
+          "relative_nll_reduction_pct": 65.71847360896817
+        },
+        "web_eval": {
+          "before": 7.5185826833205756,
+          "after": 2.682508711297648,
+          "relative_nll_reduction_pct": 64.32161719457316
+        }
+      }
+    }
+  },
+  "generation": {
+    "LFM3 starting": {
+      "tquad_f1": 0.1306355266577693,
+      "xquad_f1": 0.0890692766210429,
+      "translation_chrf": 32.26539547894637,
+      "summary_rougeL": 0.1431339539667768,
+      "gecturk_em": 0.0,
+      "termination": {
+        "eos": 100
+      }
+    },
+    "LFM3 100M CPT": {
+      "tquad_f1": 0.005258817375254494,
+      "xquad_f1": 0.0034472086374304476,
+      "translation_chrf": 2.688441194851171,
+      "summary_rougeL": 0.01306925005910349,
+      "gecturk_em": 0.0,
+      "termination": {
+        "exact_loop": 9,
+        "eos": 26,
+        "length": 65
+      }
+    },
+    "LFM2.5 starting": {
+      "tquad_f1": 0.2047784649048896,
+      "xquad_f1": 0.16420013368065317,
+      "translation_chrf": 33.51128671392162,
+      "summary_rougeL": 0.0985719942780452,
+      "gecturk_em": 0.0,
+      "termination": {
+        "eos": 100
+      }
+    },
+    "LFM2.5 100M CPT": {
+      "tquad_f1": 0.007002036956205442,
+      "xquad_f1": 0.00011615959891821961,
+      "translation_chrf": 0.9741773857414547,
+      "summary_rougeL": 0.009159479023640029,
+      "gecturk_em": 0.0,
+      "termination": {
+        "length_or_other": 82,
+        "eos": 18
+      }
+    }
+  },
+  "lfm3_reference": {
+    "model_card": "https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-CPT",
+    "local_results": "experiments\\turkish-capability\\lfm3-1.7b\\continuation-screen-results-v01.json",
+    "sha256": "7aac194c16233f6eb72a419720572ec9ab6f390077ef81bf80356d63077b722e",
+    "protocol": {
+      "name": "continuation-screen-official-general-v01",
+      "models": [
+        "exp-000-baseline",
+        "exp-002-mixed-cpt",
+        "exp-003-cpt-cont-50m",
+        "exp-004-cpt-cont-100m"
+      ],
+      "temperature": 0.1,
+      "top_k": 50,
+      "top_p": 1.0,
+      "repetition_penalty": 1.1,
+      "max_new_tokens": 4096,
+      "context": 8192,
+      "batch_size": 4,
+      "seed": 3407,
+      "selected_ids": [
+        "gecturk-01174",
+        "tquad-00468",
+        "xquad_tr-01000",
+        "wmt_en_tr-00496",
+        "mlsum_tr-06904",
+        "gecturk-10521",
+        "tquad-00321",
+        "xquad_tr-00528",
+        "wmt_en_tr-00632",
+        "mlsum_tr-01909",
+        "gecturk-02629",
+        "tquad-00474",
+        "xquad_tr-00987",
+        "wmt_en_tr-00264",
+        "mlsum_tr-02420",
+        "gecturk-07729",
+        "tquad-00618",
+        "xquad_tr-00333",
+        "wmt_en_tr-00111",
+        "mlsum_tr-04583",
+        "gecturk-05401",
+        "tquad-00843",
+        "xquad_tr-00449",
+        "wmt_en_tr-00216",
+        "mlsum_tr-05675",
+        "gecturk-09650",
+        "tquad-00236",
+        "xquad_tr-00874",
+        "wmt_en_tr-00879",
+        "mlsum_tr-01629",
+        "gecturk-07409",
+        "tquad-00239",
+        "xquad_tr-01018",
+        "wmt_en_tr-00172",
+        "mlsum_tr-09934",
+        "gecturk-15444",
+        "tquad-00708",
+        "xquad_tr-01154",
+        "wmt_en_tr-00541",
+        "mlsum_tr-09742",
+        "gecturk-08042",
+        "tquad-00742",
+        "xquad_tr-01017",
+        "wmt_en_tr-00335",
+        "mlsum_tr-02034",
+        "gecturk-06434",
+        "tquad-00352",
+        "xquad_tr-01008",
+        "wmt_en_tr-00348",
+        "mlsum_tr-12163",
+        "gecturk-20740",
+        "tquad-00479",
+        "xquad_tr-00841",
+        "wmt_en_tr-00825",
+        "mlsum_tr-04626",
+        "gecturk-12900",
+        "tquad-00167",
+        "xquad_tr-01101",
+        "wmt_en_tr-00476",
+        "mlsum_tr-01096",
+        "gecturk-19307",
+        "tquad-00451",
+        "xquad_tr-00168",
+        "wmt_en_tr-00999",
+        "mlsum_tr-11939",
+        "gecturk-13950",
+        "tquad-00604",
+        "xquad_tr-00718",
+        "wmt_en_tr-00502",
+        "mlsum_tr-01311",
+        "gecturk-10517",
+        "tquad-00179",
+        "xquad_tr-00849",
+        "wmt_en_tr-00716",
+        "mlsum_tr-01484",
+        "gecturk-18195",
+        "tquad-00826",
+        "xquad_tr-00499",
+        "wmt_en_tr-00167",
+        "mlsum_tr-05408",
+        "gecturk-06881",
+        "tquad-00292",
+        "xquad_tr-01094",
+        "wmt_en_tr-00220",
+        "mlsum_tr-07289",
+        "gecturk-07023",
+        "tquad-00610",
+        "xquad_tr-01161",
+        "wmt_en_tr-00774",
+        "mlsum_tr-01074",
+        "gecturk-05750",
+        "tquad-00384",
+        "xquad_tr-00621",
+        "wmt_en_tr-00994",
+        "mlsum_tr-00239",
+        "gecturk-02501",
+        "tquad-00553",
+        "xquad_tr-00260",
+        "wmt_en_tr-00212",
+        "mlsum_tr-01295"
+      ],
+      "scope": "Exploratory development screening; fixed seed does not guarantee bitwise reproducibility. Historical greedy outputs are not matched comparators."
+    }
+  },
+  "report_script_sha256": "ff3b9a2247ee96cb9527a576c49e85ab5de3c0a908876de37cd534ba8bad4500",
+  "lfm25_grammar_before": {
+    "per_phenomenon": {
+      "anaphor_agreement": {
+        "count": 100,
+        "accuracy": 0.6,
+        "ties": 0
+      },
+      "argument_structure_ditransitive": {
+        "count": 100,
+        "accuracy": 0.64,
+        "ties": 0
+      },
+      "argument_structure_transitive": {
+        "count": 100,
+        "accuracy": 0.47,
+        "ties": 0
+      },
+      "binding": {
+        "count": 100,
+        "accuracy": 0.14,
+        "ties": 0
+      },
+      "determiners": {
+        "count": 100,
+        "accuracy": 0.59,
+        "ties": 0
+      },
+      "ellipsis": {
+        "count": 100,
+        "accuracy": 0.18,
+        "ties": 0
+      },
+      "irregular_forms": {
+        "count": 100,
+        "accuracy": 0.84,
+        "ties": 0
+      },
+      "island_effects": {
+        "count": 100,
+        "accuracy": 0.69,
+        "ties": 0
+      },
+      "nominalization": {
+        "count": 100,
+        "accuracy": 0.62,
+        "ties": 0
+      },
+      "npi_licensing": {
+        "count": 100,
+        "accuracy": 0.93,
+        "ties": 0
+      },
+      "passives": {
+        "count": 100,
+        "accuracy": 1.0,
+        "ties": 0
+      },
+      "quantifiers": {
+        "count": 100,
+        "accuracy": 0.99,
+        "ties": 0
+      },
+      "relative_clauses": {
+        "count": 100,
+        "accuracy": 0.59,
+        "ties": 0
+      },
+      "scrambling": {
+        "count": 100,
+        "accuracy": 0.89,
+        "ties": 0
+      },
+      "subject_agreement": {
+        "count": 100,
+        "accuracy": 0.56,
+        "ties": 0
+      },
+      "suspended_affixation": {
+        "count": 100,
+        "accuracy": 0.53,
+        "ties": 0
+      }
+    },
+    "macro_accuracy": 0.64125,
+    "count": 1600,
+    "policy": "BOS + raw sentence, no EOS; summed logprob; ties not wins"
+  },
+  "lfm25_grammar_after": {
+    "per_phenomenon": {
+      "anaphor_agreement": {
+        "count": 100,
+        "accuracy": 0.71,
+        "ties": 0
+      },
+      "argument_structure_ditransitive": {
+        "count": 100,
+        "accuracy": 0.9,
+        "ties": 0
+      },
+      "argument_structure_transitive": {
+        "count": 100,
+        "accuracy": 0.76,
+        "ties": 0
+      },
+      "binding": {
+        "count": 100,
+        "accuracy": 0.8,
+        "ties": 0
+      },
+      "determiners": {
+        "count": 100,
+        "accuracy": 0.72,
+        "ties": 0
+      },
+      "ellipsis": {
+        "count": 100,
+        "accuracy": 0.16,
+        "ties": 0
+      },
+      "irregular_forms": {
+        "count": 100,
+        "accuracy": 0.97,
+        "ties": 0
+      },
+      "island_effects": {
+        "count": 100,
+        "accuracy": 0.83,
+        "ties": 0
+      },
+      "nominalization": {
+        "count": 100,
+        "accuracy": 0.92,
+        "ties": 0
+      },
+      "npi_licensing": {
+        "count": 100,
+        "accuracy": 0.99,
+        "ties": 0
+      },
+      "passives": {
+        "count": 100,
+        "accuracy": 1.0,
+        "ties": 0
+      },
+      "quantifiers": {
+        "count": 100,
+        "accuracy": 1.0,
+        "ties": 0
+      },
+      "relative_clauses": {
+        "count": 100,
+        "accuracy": 0.65,
+        "ties": 0
+      },
+      "scrambling": {
+        "count": 100,
+        "accuracy": 1.0,
+        "ties": 0
+      },
+      "subject_agreement": {
+        "count": 100,
+        "accuracy": 0.82,
+        "ties": 0
+      },
+      "suspended_affixation": {
+        "count": 100,
+        "accuracy": 0.95,
+        "ties": 0
+      }
+    },
+    "macro_accuracy": 0.82375,
+    "count": 1600,
+    "policy": "BOS + raw sentence, no EOS; summed logprob; ties not wins"
+  },
+  "writing_before": {
+    "count": 40,
+    "constraint_n": 12,
+    "constraint_pass": 0.8333333333333334,
+    "mean_words": 103.95,
+    "note": "Constraint checks are not a naturalness score; use the blinded before/after sheet",
+    "termination": {
+      "eos": 40
+    },
+    "unclosed_thinking": 0
+  },
+  "writing_after": {
+    "count": 40,
+    "constraint_n": 12,
+    "constraint_pass": 0.0,
+    "mean_words": 1549.65,
+    "note": "Constraint checks are not a naturalness score; use the blinded before/after sheet",
+    "termination": {
+      "length_or_other": 35,
+      "eos": 5
+    },
+    "unclosed_thinking": 0
+  },
+  "limitations": [
+    "Same historical stratified100 IDs, 20/task; same 1600 grammar pairs and held-out source documents.",
+    "LFM2.5 before/after uses identical NF4 loading, native template, temperature0.2/top_k80/top_p1/repetition_penalty1.05/max_new4096; original500-index seeds retained.",
+    "LFM3 uses published BF16 vLLM settings: temperature0.1/top_k50/repetition_penalty1.1, thinking disabled, batch4, exact-loop guard and request timeout. Cross-model generation is contextual, not a controlled ranking.",
+    "Do not rank models by raw token NLL across tokenizers. Relative within-model changes have different starting points and are not causal size/MoE comparisons.",
+    "LFM2.5 is a fresh single100M QLoRA run; LFM3 is a cumulative10M→50M→100M LoRA trajectory with phase-specific schedules/optimizers. Rank, learning rate, precision and corpus filtering also differ.",
+    "Single seed; previously inspected development cohort. No statistical significance or pooled Turkish-ability score.",
+    "Full candidate CETVEL500 was interrupted for the owner time budget; partial outputs retained. The100 screen reuses identical completed rows, without selecting by observed score.",
+    "Writing constraints are automatic checks, not a human naturalness rating. Blind writing sheet is retained separately."
+  ],
+  "provenance": {
+    "started_unix": 1796152061.1488068,
+    "argv": [
+      "scripts/evaluation/run_lfm25_screen100.py",
+      "--experiment-dir",
+      "/workspace/lfm25-moe-launch/repo/experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt",
+      "--selection",
+      "/workspace/lfm25-moe/screen100-selection.json",
+      "--partial",
+      "/workspace/lfm25-moe-launch/repo/experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/results-local/evaluate/run-01/quality",
+      "--baseline",
+      "/workspace/lfm25-moe-launch/repo/experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/results-local/baseline/run-03/quality",
+      "--output",
+      "/workspace/lfm25-moe-launch/repo/experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/results-local/screen100/run-01"
+    ],
+    "model": {
+      "repo": "LiquidAI/LFM2.5-8B-A1B",
+      "revision": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3",
+      "architecture": "Lfm2MoeForCausalLM",
+      "expected_expert_tensors": 44,
+      "quantization": "bitsandbytes NF4 including fused experts",
+      "compute_dtype": "bfloat16"
+    },
+    "generation": {
+      "do_sample": true,
+      "temperature": 0.2,
+      "top_k": 80,
+      "top_p": 1.0,
+      "repetition_penalty": 1.05,
+      "max_new_tokens": 4096,
+      "seed": 3407
+    },
+    "selected_ids": [
+      "gecturk-01174",
+      "tquad-00468",
+      "xquad_tr-01000",
+      "wmt_en_tr-00496",
+      "mlsum_tr-06904",
+      "gecturk-10521",
+      "tquad-00321",
+      "xquad_tr-00528",
+      "wmt_en_tr-00632",
+      "mlsum_tr-01909",
+      "gecturk-02629",
+      "tquad-00474",
+      "xquad_tr-00987",
+      "wmt_en_tr-00264",
+      "mlsum_tr-02420",
+      "gecturk-07729",
+      "tquad-00618",
+      "xquad_tr-00333",
+      "wmt_en_tr-00111",
+      "mlsum_tr-04583",
+      "gecturk-05401",
+      "tquad-00843",
+      "xquad_tr-00449",
+      "wmt_en_tr-00216",
+      "mlsum_tr-05675",
+      "gecturk-09650",
+      "tquad-00236",
+      "xquad_tr-00874",
+      "wmt_en_tr-00879",
+      "mlsum_tr-01629",
+      "gecturk-07409",
+      "tquad-00239",
+      "xquad_tr-01018",
+      "wmt_en_tr-00172",
+      "mlsum_tr-09934",
+      "gecturk-15444",
+      "tquad-00708",
+      "xquad_tr-01154",
+      "wmt_en_tr-00541",
+      "mlsum_tr-09742",
+      "gecturk-08042",
+      "tquad-00742",
+      "xquad_tr-01017",
+      "wmt_en_tr-00335",
+      "mlsum_tr-02034",
+      "gecturk-06434",
+      "tquad-00352",
+      "xquad_tr-01008",
+      "wmt_en_tr-00348",
+      "mlsum_tr-12163",
+      "gecturk-20740",
+      "tquad-00479",
+      "xquad_tr-00841",
+      "wmt_en_tr-00825",
+      "mlsum_tr-04626",
+      "gecturk-12900",
+      "tquad-00167",
+      "xquad_tr-01101",
+      "wmt_en_tr-00476",
+      "mlsum_tr-01096",
+      "gecturk-19307",
+      "tquad-00451",
+      "xquad_tr-00168",
+      "wmt_en_tr-00999",
+      "mlsum_tr-11939",
+      "gecturk-13950",
+      "tquad-00604",
+      "xquad_tr-00718",
+      "wmt_en_tr-00502",
+      "mlsum_tr-01311",
+      "gecturk-10517",
+      "tquad-00179",
+      "xquad_tr-00849",
+      "wmt_en_tr-00716",
+      "mlsum_tr-01484",
+      "gecturk-18195",
+      "tquad-00826",
+      "xquad_tr-00499",
+      "wmt_en_tr-00167",
+      "mlsum_tr-05408",
+      "gecturk-06881",
+      "tquad-00292",
+      "xquad_tr-01094",
+      "wmt_en_tr-00220",
+      "mlsum_tr-07289",
+      "gecturk-07023",
+      "tquad-00610",
+      "xquad_tr-01161",
+      "wmt_en_tr-00774",
+      "mlsum_tr-01074",
+      "gecturk-05750",
+      "tquad-00384",
+      "xquad_tr-00621",
+      "wmt_en_tr-00994",
+      "mlsum_tr-00239",
+      "gecturk-02501",
+      "tquad-00553",
+      "xquad_tr-00260",
+      "wmt_en_tr-00212",
+      "mlsum_tr-01295"
+    ],
+    "adapter_sha256": "df3d79b5232b8ee8bf62d1754e0c22256297d2aac4c1e12325d86d91ffd734fe",
+    "selection_sha256": "1e7253198aa1761b3180014d7cc52275243fe9b8435ee796835eddc54518ee04",
+    "partial": "/workspace/lfm25-moe-launch/repo/experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/results-local/evaluate/run-01/quality",
+    "baseline": "/workspace/lfm25-moe-launch/repo/experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/results-local/baseline/run-03/quality",
+    "source_sha256": {
+      "run_lfm25_screen100.py": "012c588a03731f6f1752f71edeb1ad3d76bd0ab3b22eefbda27bee0302f9878d",
+      "lfm25_moe_quality.py": "71a1a1f0fab84327c193e57e73f5654d46534eb73036b8c7729de6a234b8cf81",
+      "config.yaml": "5ea3664194ea9db7924e2f1bdaaa6f5698a85246b9872dbb36ed4e8fade3be2b",
+      "screen100-selection.json": "1e7253198aa1761b3180014d7cc52275243fe9b8435ee796835eddc54518ee04"
+    },
+    "reason": "Owner imposed two-hour remaining budget; replace 500 with historical stratified100, unchanged decoding"
+  },
+  "completion": {
+    "completed": true,
+    "finished_unix": 1796155885.7657735,
+    "cetvel_count": 100,
+    "writing_count": 40,
+    "grammar_count": 1600
+  },
+  "result_sha256": {
+    "heldout.json": "43931143e07bab3b883110b6aaccb21f1443b1d5b1bf42446a01833f61a289e1",
+    "grammar-scores.json": "ebd94fe848fe87babc60bfa3e89a92137c22704858936b817509133dda6775a7",
+    "baseline100\\summary.json": "19192cd3ee26793eda4a3266de73f13c15c144db3cb729a2c5ed119e23a641f7",
+    "candidate100\\summary.json": "3dd88f0c0f651f5001ddc735ae3d5c32f1b6b4bfa0f4e784c68b7ea699fc81bd",
+    "comparison\\deltas.json": "03f56473e0a3ccd33c3b8597a490cbf01e8fb82242de9a253baa54507dbdfa54"
+  }
+}

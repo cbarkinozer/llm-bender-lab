@@ -7,7 +7,24 @@ GPU smoke, tiny-overfit, throughput and full untouched baseline checks passed.
 evaluation started automatically at17:47 UTC. The owner subsequently imposed a
 two-hour remaining evaluation budget: preserve the partial500 outputs and run
 the exact historical LFM3 stratified100 IDs, grammar1600, held-out Wiki/Web and
-writing40. See `EVALUATION-BUDGET-20261201.md`. Goal: practical larger-model MoE QLoRA CPT on
+writing40. **That evaluation completed at 20:11 UTC (23:11 Istanbul); all 29
+evaluation files and all 45 training files are hash-verified locally.**
+See [SCREEN100-RESULTS.md](SCREEN100-RESULTS.md), `screen100-results.json`,
+`training-results.json` and `evaluation-recovery.json`.
+
+Grammar improves64.13%→82.38% (+18.25pp), but the100-question screen has only
+18 normal EOS completions versus100 before CPT. All four QA/translation/summary
+overlap metrics decline. Writing constraints fall from10/12 to0/12; only5/40
+writing outputs end normally. This is a completed MoE QLoRA learning experiment,
+not an improved Turkish assistant. No additional SFT or publication was run.
+
+Recovered adapter: `results-local/cloud-final-train/adapter/`.
+Final resumable state: `results-local/cloud-final-train/checkpoint-3055/`.
+Evaluation answers, token IDs and blind writing sheet: `results-local/cloud-screen100/`.
+The interrupted500 outputs remain in `results-local/cloud-interrupted500/`.
+Weights and raw evaluation packets/answers are ignored local artifacts.
+
+See `EVALUATION-BUDGET-20261201.md` for the scope change. Goal: practical larger-model MoE QLoRA CPT on
 **LiquidAI/LFM2.5-8B-A1B**, the instructed/reasoning-tuned checkpoint. Its Base
 variant is not used. Parent/comparator: exp-000-baseline on this exact model.
 
