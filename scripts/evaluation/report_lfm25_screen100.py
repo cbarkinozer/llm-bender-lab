@@ -58,6 +58,7 @@ def main():
         'Writing constraints are automatic checks, not a human naturalness rating. Blind writing sheet is retained separately.'
     ]
     report = dict(status='completed_screen100', language=language, generation=generation,
+        lfm25_grammar_before=before['turblimp'], lfm25_grammar_after=after['turblimp'],
         writing_before=before['writing'], writing_after=after['writing'], limitations=notes,
         provenance=provenance, completion=completion,
         result_sha256={str(p.relative_to(a.screen)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -72,6 +73,9 @@ def main():
     for label, row in language.items():
         wiki, web = row['text']['wiki_eval'], row['text']['web_eval']
         lines.append(f"| {label} | {wiki['before']:.4f} → {wiki['after']:.4f} | {web['before']:.4f} → {web['after']:.4f} | {100*row['grammar_before']:.2f}% → {100*row['grammar_after']:.2f}% | {row['grammar_delta_pp']:+.2f} pp |")
+    lines += ['']
+    for label, row in language.items():
+        lines.append(f"{label}: within-model NLL reductions are {row['text']['wiki_eval']['relative_nll_reduction_pct']:.2f}% on Wikipedia and {row['text']['web_eval']['relative_nll_reduction_pct']:.2f}% on web text.")
     lines += ['', '| Model | TQuAD F1 | XQuAD F1 | Translation chrF | Summary ROUGE-L | EOS /100 |', '|---|---|---|---|---|---|']
     for label, row in generation.items():
         lines.append(f"| {label} | {row['tquad_f1']:.4f} | {row['xquad_f1']:.4f} | {row['translation_chrf']:.2f} | {row['summary_rougeL']:.4f} | {row['termination'].get('eos',0)} |")

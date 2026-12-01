@@ -1,0 +1,233 @@
+{
+  "status": "completed_and_hash_verified_local_recovery",
+  "training": {
+    "passed": true,
+    "identity": "85871327d80725a1224ce297d55e6c315415e8dd48f6a14100b40185b11fb59f",
+    "mode": "train",
+    "metrics": {
+      "initial": null,
+      "final": {
+        "eval_loss": 2.446880340576172,
+        "eval_runtime": 6.65,
+        "eval_samples_per_second": 4.962,
+        "eval_steps_per_second": 4.962,
+        "epoch": 1.0
+      },
+      "train": {
+        "train_runtime": 11769.5256,
+        "train_samples_per_second": 4.153,
+        "train_steps_per_second": 0.26,
+        "total_flos": 5.059009030505103e+18,
+        "train_loss": 2.8705868219978097,
+        "epoch": 1.0
+      }
+    },
+    "gradients": {
+      "all_finite": true,
+      "expert_nonzero": true,
+      "other_nonzero": true,
+      "audits": 3
+    },
+    "interrupted": false,
+    "peak_allocated_bytes": 14218506752,
+    "peak_reserved_bytes": 14738784256,
+    "measured_supervised_tokens_per_second": 8501.460109063082,
+    "eta_training_hours": 3.2690150906267896,
+    "eta_caveat": "Excludes setup, baseline, evaluation and periodic checkpoint overhead; benchmark discards first 5 updates",
+    "output": "/workspace/lfm25-moe-launch/repo/experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/results-local/train/run-01"
+  },
+  "actual_exposure": {
+    "optimizer_updates": 3055,
+    "microbatches": 48876,
+    "supervised_shifted_tokens": 100049045
+  },
+  "artifact_recovery": {
+    "verified": true,
+    "local_directory": "results-local/cloud-final-train",
+    "file_count": 45,
+    "total_bytes": 3554036391,
+    "files": {
+      "run-manifest.json": {
+        "bytes": 18982,
+        "sha256": "c38eec642ea0a07e103b102bae8989ed0d2693254907dcf6da31a1c833053ccb"
+      },
+      "requirements-freeze.txt": {
+        "bytes": 2574,
+        "sha256": "0b6b770bc9b23ba4ee0650bfb560a92df4b1d45bf685b04614887e8db727c659"
+      },
+      "quantization-audit.json": {
+        "bytes": 11266,
+        "sha256": "b48ee9b9ead6ded0de95929668e4318d8e572bffafc1d26c4c106a9019e21ada"
+      },
+      "tokenizer-audit.json": {
+        "bytes": 137,
+        "sha256": "1994d7813229d3faa090bc58a8df749fa5be0b47e786f1b4981e5ed90e41cb62"
+      },
+      "exposure-plan.json": {
+        "bytes": 270,
+        "sha256": "00ac682b1cfcf238fe7dbf72e6894b8fa7b8bb9e9752c84afcf72fd4ea3e4c4e"
+      },
+      "adapter-audit.json": {
+        "bytes": 15562,
+        "sha256": "b0705b010a0bf69d2892ada8d230475e2cfd1a3a4eb0d3732d8ad132f933add9"
+      },
+      "effective-training-args.json": {
+        "bytes": 3562,
+        "sha256": "678b0fe98e3f39171acfc9e5bb648887a0f2470e50b54f728c64663520dc40b9"
+      },
+      "label-audit.json": {
+        "bytes": 48452,
+        "sha256": "052c5923324d8beb9ca58c98e99bfc2d033bc58ed7797c966cb9ae98a94eb2b8"
+      },
+      "token-exposure.jsonl": {
+        "bytes": 2426040,
+        "sha256": "3d850ebdbac23666b277163bce0715e2a1ebc7e9c267cb7b55317746de9b526a"
+      },
+      "trainer_state.json": {
+        "bytes": 57615,
+        "sha256": "071e14ec131d3c8df2943adb1d72e79011d8fd022273ba40ad141c060993803e"
+      },
+      "completion.json": {
+        "bytes": 1172,
+        "sha256": "7712e5346ff08e1ee5b30eabbd293eff0363f7d2049726dc085a9056d28eb262"
+      },
+      "checkpoint-3000/README.md": {
+        "bytes": 5208,
+        "sha256": "5afbb2a9100e31edc81ba9472100c15c90b9db2e12479b75036fcdc302c01a0e"
+      },
+      "checkpoint-3000/adapter_model.safetensors": {
+        "bytes": 870863544,
+        "sha256": "5ce0e86f70a9b3b4f7ad72dca71c8658077f7cfe07f180d239f8fce8f6bd42e4"
+      },
+      "checkpoint-3000/adapter_config.json": {
+        "bytes": 2321,
+        "sha256": "969d7d163808432d777809542a0ae8de6c819999cd83f06d1a41c836a4b14cd0"
+      },
+      "checkpoint-3000/chat_template.jinja": {
+        "bytes": 4762,
+        "sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff"
+      },
+      "checkpoint-3000/tokenizer_config.json": {
+        "bytes": 23354,
+        "sha256": "c88ee540fdf37ce2493b5ae276214c0fb81eda7084a9805b1c66d6fc7a156792"
+      },
+      "checkpoint-3000/tokenizer.json": {
+        "bytes": 17905598,
+        "sha256": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41"
+      },
+      "checkpoint-3000/training_args.bin": {
+        "bytes": 5393,
+        "sha256": "acfa3905a3269191b6609b79bf07ec9bb1288d3f31b2541c966456da1dbc8dae"
+      },
+      "checkpoint-3000/optimizer.pt": {
+        "bytes": 442402379,
+        "sha256": "8c7a3bcf103f848d01b9fb6ec32a009b4bae1b01ab8d47e600042838fae57392"
+      },
+      "checkpoint-3000/scheduler.pt": {
+        "bytes": 1465,
+        "sha256": "75f8ae4007c43efc8becf10b087c58c8b2661cfeff9af644a15b316106e6386b"
+      },
+      "checkpoint-3000/rng_state.pth": {
+        "bytes": 14645,
+        "sha256": "7c800b778fa7e115e4c34de8529902de8b61c9a1b4bab3eb8295d06dafff030e"
+      },
+      "checkpoint-3000/trainer_state.json": {
+        "bytes": 56452,
+        "sha256": "c18137c090e5a50703f3fc0ae17698ab7dc68f55c9c3f6f00d2dc601ab71eb55"
+      },
+      "checkpoint-3055/README.md": {
+        "bytes": 5208,
+        "sha256": "5afbb2a9100e31edc81ba9472100c15c90b9db2e12479b75036fcdc302c01a0e"
+      },
+      "checkpoint-3055/adapter_model.safetensors": {
+        "bytes": 870863544,
+        "sha256": "df3d79b5232b8ee8bf62d1754e0c22256297d2aac4c1e12325d86d91ffd734fe"
+      },
+      "checkpoint-3055/adapter_config.json": {
+        "bytes": 2321,
+        "sha256": "969d7d163808432d777809542a0ae8de6c819999cd83f06d1a41c836a4b14cd0"
+      },
+      "checkpoint-3055/chat_template.jinja": {
+        "bytes": 4762,
+        "sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff"
+      },
+      "checkpoint-3055/tokenizer_config.json": {
+        "bytes": 23354,
+        "sha256": "c88ee540fdf37ce2493b5ae276214c0fb81eda7084a9805b1c66d6fc7a156792"
+      },
+      "checkpoint-3055/tokenizer.json": {
+        "bytes": 17905598,
+        "sha256": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41"
+      },
+      "checkpoint-3055/training_args.bin": {
+        "bytes": 5393,
+        "sha256": "acfa3905a3269191b6609b79bf07ec9bb1288d3f31b2541c966456da1dbc8dae"
+      },
+      "checkpoint-3055/optimizer.pt": {
+        "bytes": 442402379,
+        "sha256": "41768b8cd63feb9800c4911ea5d4c1d36eeca41a8661e589ac66ded538cded94"
+      },
+      "checkpoint-3055/scheduler.pt": {
+        "bytes": 1465,
+        "sha256": "714cb6508cebcf76ec735b65815f2fbc7b86b05d8d5807eec8c07729ef4a4a73"
+      },
+      "checkpoint-3055/rng_state.pth": {
+        "bytes": 14645,
+        "sha256": "7c800b778fa7e115e4c34de8529902de8b61c9a1b4bab3eb8295d06dafff030e"
+      },
+      "checkpoint-3055/trainer_state.json": {
+        "bytes": 57616,
+        "sha256": "8128783061c9b5fa7fe1d7ddb5ab975cc298817c69e81a1444da36179240c30f"
+      },
+      "adapter/README.md": {
+        "bytes": 5208,
+        "sha256": "5afbb2a9100e31edc81ba9472100c15c90b9db2e12479b75036fcdc302c01a0e"
+      },
+      "adapter/adapter_model.safetensors": {
+        "bytes": 870863544,
+        "sha256": "df3d79b5232b8ee8bf62d1754e0c22256297d2aac4c1e12325d86d91ffd734fe"
+      },
+      "adapter/adapter_config.json": {
+        "bytes": 2321,
+        "sha256": "969d7d163808432d777809542a0ae8de6c819999cd83f06d1a41c836a4b14cd0"
+      },
+      "adapter/chat_template.jinja": {
+        "bytes": 4762,
+        "sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff"
+      },
+      "adapter/tokenizer_config.json": {
+        "bytes": 23354,
+        "sha256": "c88ee540fdf37ce2493b5ae276214c0fb81eda7084a9805b1c66d6fc7a156792"
+      },
+      "adapter/tokenizer.json": {
+        "bytes": 17905598,
+        "sha256": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41"
+      },
+      "adapter/training_args.bin": {
+        "bytes": 5393,
+        "sha256": "acfa3905a3269191b6609b79bf07ec9bb1288d3f31b2541c966456da1dbc8dae"
+      },
+      "source-snapshot/scripts/training/run_lfm25_moe_cpt.py": {
+        "bytes": 25266,
+        "sha256": "7844cddf25950d3e88c2873512b6ab244434c8d6e8bc38ec2cdfb747031a115f"
+      },
+      "source-snapshot/scripts/evaluation/lfm25_moe_quality.py": {
+        "bytes": 12316,
+        "sha256": "fb014e3e5f5e374266c1ab409e2ca8374cbb10bad98c6d61c1918d27b66973d9"
+      },
+      "source-snapshot/scripts/evaluation/score_cetvel_generation.py": {
+        "bytes": 11529,
+        "sha256": "941abcb5c1fe403d31f8dd23657b970babeebac14444cd3df6af3f3a86df7e8a"
+      },
+      "source-snapshot/scripts/evaluation/score_lfm3_writing_probe.py": {
+        "bytes": 6038,
+        "sha256": "84fb0d2c08399f2e68f676165f3e54173691a71b53bfdb8ef139ec3f7734b602"
+      },
+      "source-snapshot/scripts/evaluation/lfm3_eval_v2_scoring.py": {
+        "bytes": 14024,
+        "sha256": "ea60c44d7cebce696e498f434ee619f0b49b3b3fc374c89388b765c8d7bd0c93"
+      }
+    }
+  },
+  "note": "Weights and optimizer states are ignored local artifacts, not committed. Training source snapshot is retained unchanged; revised budgeted evaluator has separate provenance."
+}

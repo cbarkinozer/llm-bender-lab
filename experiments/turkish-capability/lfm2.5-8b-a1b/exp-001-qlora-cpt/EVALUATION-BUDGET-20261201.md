@@ -48,3 +48,13 @@ controlled model-size/MoE ablation or general assistant improvement is claimed.
 Three CPU controls check seed identity, generation-free saved-row reuse and
 rejection of differing screening cohorts;
 the original seven CPU data/label controls also pass.
+
+## Supplemental probe encoding issue
+
+Review found mojibake in the two Turkish strings in config's five ad-hoc
+`chat_probes`. Those two probes are unsuitable for Turkish quality conclusions.
+They are separate from the hash-verified CETVEL500/100 and writing40 packets,
+which supply the report's generation evidence. Preserve the frozen historical
+config and outputs; the budgeted runner uses the clean benchmark/writing packets
+and does not rerun those ad-hoc probes. Correct and version the strings before
+any future use of that supplemental probe list.
