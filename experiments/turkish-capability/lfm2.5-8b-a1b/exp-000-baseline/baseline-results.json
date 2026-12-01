@@ -1,0 +1,365 @@
+{
+  "status": "complete",
+  "run": "exp-001/results-local/baseline/run-03",
+  "identity": "85871327d80725a1224ce297d55e6c315415e8dd48f6a14100b40185b11fb59f",
+  "quality": {
+    "cetvel": {
+      "gecturk": {
+        "n_items": 100,
+        "exact_match_rate": 0.0,
+        "unchanged_from_source_rate": 0.01,
+        "empty_output_rate": 0.0,
+        "verbose_output_rate": 0.13,
+        "format_failure_candidate_rate": 0.14,
+        "truncation_rate": 0.0,
+        "note": "exact_match alone understates valid alternative corrections -- every wrong-and-not-format-failure item needs the manual four-way taxonomy pass (correct-but-different / over-correction / under-correction / meaning-changed)",
+        "stratified_sample": {
+          "lowest_score": [
+            229,
+            305,
+            400,
+            784,
+            981
+          ],
+          "highest_score": [
+            20455,
+            20494,
+            20538,
+            20699,
+            20740
+          ],
+          "truncated": [],
+          "shortest_source": [
+            1720,
+            11783,
+            305,
+            15444,
+            6434
+          ],
+          "longest_source": [
+            19307,
+            3959,
+            11326,
+            3886,
+            14347
+          ]
+        }
+      },
+      "tquad": {
+        "n_items": 100,
+        "n_answerable": 100,
+        "n_unanswerable": 0,
+        "exact_match": 0.02,
+        "f1": 0.2049972374682733,
+        "answerability_accuracy": 1.0,
+        "exact_match_on_answerable": 0.02,
+        "f1_on_answerable": 0.2049972374682733,
+        "exact_match_on_unanswerable": null,
+        "truncation_rate": 0.0,
+        "low_em_high_f1_rate": 0.11,
+        "note": "low_em_high_f1 items usually indicate boundary/normalization mismatch (extra/missing words around a correct span), not a comprehension failure -- inspect these separately from genuine wrong answers",
+        "low_em_high_f1_indices": [
+          352,
+          410,
+          468,
+          516,
+          523,
+          531,
+          562,
+          695,
+          718,
+          795,
+          808
+        ],
+        "stratified_sample": {
+          "lowest_score": [
+            164,
+            180,
+            188,
+            194,
+            212
+          ],
+          "highest_score": [
+            808,
+            531,
+            695,
+            384,
+            544
+          ],
+          "truncated": [],
+          "shortest_source": [
+            325,
+            747,
+            460,
+            469,
+            484
+          ],
+          "longest_source": [
+            751,
+            439,
+            883,
+            212,
+            785
+          ]
+        }
+      },
+      "xquad_tr": {
+        "n_items": 100,
+        "n_answerable": 100,
+        "n_unanswerable": 0,
+        "exact_match": 0.04,
+        "f1": 0.15687422774854642,
+        "answerability_accuracy": 1.0,
+        "exact_match_on_answerable": 0.04,
+        "f1_on_answerable": 0.15687422774854642,
+        "exact_match_on_unanswerable": null,
+        "truncation_rate": 0.0,
+        "low_em_high_f1_rate": 0.08,
+        "note": "low_em_high_f1 items usually indicate boundary/normalization mismatch (extra/missing words around a correct span), not a comprehension failure -- inspect these separately from genuine wrong answers",
+        "low_em_high_f1_indices": [
+          499,
+          531,
+          713,
+          1004,
+          1037,
+          1046,
+          1137,
+          1184
+        ],
+        "stratified_sample": {
+          "lowest_score": [
+            167,
+            168,
+            187,
+            209,
+            328
+          ],
+          "highest_score": [
+            531,
+            172,
+            305,
+            987,
+            1000
+          ],
+          "truncated": [],
+          "shortest_source": [
+            168,
+            172,
+            1000,
+            1188,
+            788
+          ],
+          "longest_source": [
+            987,
+            528,
+            1174,
+            849,
+            403
+          ]
+        }
+      },
+      "wmt_en_tr": {
+        "n_items": 100,
+        "corpus_bleu": 4.869199646263288,
+        "corpus_chrf": 37.51162367424952,
+        "mean_sentence_bleu": 7.130009963198618,
+        "mean_sentence_chrf": 36.004626880940265,
+        "truncation_rate": 0.0,
+        "note": "this is the EN->TR direction (CETVEL's task is misleadingly named wmt-tr-en-prompt) -- a direct test of Turkish generation quality, not a TR comprehension check",
+        "stratified_sample": {
+          "lowest_score": [
+            581,
+            786,
+            348,
+            264,
+            111
+          ],
+          "highest_score": [
+            834,
+            571,
+            427,
+            915,
+            911
+          ],
+          "truncated": [],
+          "shortest_source": [
+            496,
+            617,
+            177,
+            555,
+            571
+          ],
+          "longest_source": [
+            813,
+            754,
+            397,
+            266,
+            834
+          ]
+        }
+      },
+      "mlsum_tr": {
+        "n_items": 100,
+        "mean_rouge1": 0.15873989256175355,
+        "mean_rouge2": 0.06096962866064597,
+        "mean_rougeL": 0.11205205570553821,
+        "mean_rougeLsum": 0.11345172319407373,
+        "truncation_rate": 0.01,
+        "note": "ROUGE is a reference-overlap signal, not a faithfulness measure -- manually inspect the stratified sample below (high/low ROUGE, truncations, longest/shortest source) before concluding anything about summary quality",
+        "stratified_sample": {
+          "lowest_score": [
+            1484,
+            5822,
+            6651,
+            10390,
+            6233
+          ],
+          "highest_score": [
+            5338,
+            1054,
+            12418,
+            7074,
+            5243
+          ],
+          "truncated": [
+            10390
+          ],
+          "shortest_source": [
+            5062,
+            2420,
+            11766,
+            1623,
+            2314
+          ],
+          "longest_source": [
+            12733,
+            11674,
+            8238,
+            4583,
+            12163
+          ]
+        }
+      },
+      "termination": {
+        "eos": 499,
+        "length_or_other": 1
+      },
+      "unclosed_thinking": 1
+    },
+    "writing": {
+      "count": 40,
+      "constraint_n": 12,
+      "constraint_pass": 0.8333333333333334,
+      "mean_words": 103.95,
+      "note": "Constraint checks are not a naturalness score; use the blinded before/after sheet",
+      "termination": {
+        "eos": 40
+      },
+      "unclosed_thinking": 0
+    },
+    "turblimp": {
+      "per_phenomenon": {
+        "anaphor_agreement": {
+          "count": 100,
+          "accuracy": 0.6,
+          "ties": 0
+        },
+        "argument_structure_ditransitive": {
+          "count": 100,
+          "accuracy": 0.64,
+          "ties": 0
+        },
+        "argument_structure_transitive": {
+          "count": 100,
+          "accuracy": 0.47,
+          "ties": 0
+        },
+        "binding": {
+          "count": 100,
+          "accuracy": 0.14,
+          "ties": 0
+        },
+        "determiners": {
+          "count": 100,
+          "accuracy": 0.59,
+          "ties": 0
+        },
+        "ellipsis": {
+          "count": 100,
+          "accuracy": 0.18,
+          "ties": 0
+        },
+        "irregular_forms": {
+          "count": 100,
+          "accuracy": 0.84,
+          "ties": 0
+        },
+        "island_effects": {
+          "count": 100,
+          "accuracy": 0.69,
+          "ties": 0
+        },
+        "nominalization": {
+          "count": 100,
+          "accuracy": 0.62,
+          "ties": 0
+        },
+        "npi_licensing": {
+          "count": 100,
+          "accuracy": 0.93,
+          "ties": 0
+        },
+        "passives": {
+          "count": 100,
+          "accuracy": 1.0,
+          "ties": 0
+        },
+        "quantifiers": {
+          "count": 100,
+          "accuracy": 0.99,
+          "ties": 0
+        },
+        "relative_clauses": {
+          "count": 100,
+          "accuracy": 0.59,
+          "ties": 0
+        },
+        "scrambling": {
+          "count": 100,
+          "accuracy": 0.89,
+          "ties": 0
+        },
+        "subject_agreement": {
+          "count": 100,
+          "accuracy": 0.56,
+          "ties": 0
+        },
+        "suspended_affixation": {
+          "count": 100,
+          "accuracy": 0.53,
+          "ties": 0
+        }
+      },
+      "macro_accuracy": 0.64125,
+      "count": 1600,
+      "policy": "BOS + raw sentence, no EOS; summed logprob; ties not wins"
+    }
+  },
+  "heldout": {
+    "wiki_eval": {
+      "nll": 6.879439223487648,
+      "perplexity": 972.0810866764855,
+      "scored_tokens": 59817,
+      "source_sha256": "cca05f9bcd6c718655e94d94a662fb5ddf26a32f0e0a92d20f492e7c3e073780",
+      "policy": "LFM3 raw text protocol: no BOS/EOS; first token/document not scored; one preceding context token/window"
+    },
+    "web_eval": {
+      "nll": 7.5185826833205756,
+      "perplexity": 1841.954809857144,
+      "scored_tokens": 73918,
+      "source_sha256": "27e4781a15b653c578455674689e7c24c7654a042d8676f7033d17634e28336c",
+      "policy": "LFM3 raw text protocol: no BOS/EOS; first token/document not scored; one preceding context token/window"
+    }
+  },
+  "note": "Single-seed previously inspected comparison cohort; matched NF4 instructed checkpoint. Not official full benchmark scores."
+}
