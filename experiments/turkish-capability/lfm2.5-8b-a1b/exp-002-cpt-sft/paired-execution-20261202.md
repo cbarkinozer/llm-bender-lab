@@ -113,3 +113,20 @@ actual artifact across the entire frozen suite. This changes export arithmetic,
 not training, protected tasks, scoring, or sampling. Preserve both original
 adapters as the authoritative training outputs. Apply the same export method
 to both arms. No final quality decision is based on these three probes.
+
+
+Export implementation follow-up: the verified FP32 model's GPU serialization
+hit a shard-allocation OOM, so serialization now uses host RAM. A subsequent
+reload gate rejected a naive whole-model BF16 cast. Inspection of the pinned
+native LFM2-MoE implementation shows nonpersistent FP32 RoPE frequency buffers
+and FP32 expert routing bias buffers. Preserve their precision during conversion
+rather than casting every buffer with model.to(dtype). Repeat the unchanged
+exact native BF16 reload gate; failed exports are not accepted artifacts.
+The failed derived v2 export's file hashes were recorded before reclaiming its
+16 GiB of regenerable weights. Training adapters were untouched.
+
+Both final training adapters, tokenizer files, configs and training arguments
+are now backed up locally in ignored `.cache/lfm25-trained-adapters-20261202/`.
+Every file matches its completed training receipt's SHA256. Resume optimizer
+checkpoints remain on the pod; do not destroy it before separately preserving
+anything required for continuation.
