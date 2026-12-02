@@ -1,0 +1,153 @@
+{
+  "wikitext": {
+    "repo": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "file": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "tokens": 8192,
+    "chunk": 2048
+  },
+  "gen_tokens": 80,
+  "arms": {
+    "E0": {
+      "spec": {
+        "start": 8,
+        "end": 11,
+        "passes": 1,
+        "damping": 1.0,
+        "mode": "branch",
+        "note": "original model (identity spec)"
+      },
+      "ppl_val_smoke": 12.1275323962439,
+      "ppl_seconds": 72.1,
+      "generations": [
+        {
+          "text": "The sky appears blue because sunlight scatters off the Earth's atmosphere, with shorter wavelengths of blue light being scattered more effectively than longer ones, making the sky look blue to our eyes.\n",
+          "rep4": 0.0,
+          "n_tokens": 40
+        },
+        {
+          "text": "17, 23, 29\n",
+          "rep4": 0.0,
+          "n_tokens": 13
+        },
+        {
+          "text": "Golden leaves fall,\nSoft mist hangs in air,\nSilent winter starts.\n",
+          "rep4": 0.0,
+          "n_tokens": 20
+        },
+        {
+          "text": "To find the average speed in km/h, use the formula:\n\n$$ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} $$\n\nGiven:\n*   Distance = 60 km\n*   Time = 45 minutes\n\nFirst, convert the time to hours:\n$$ 45 \\text{ minutes} = \\frac{45",
+          "rep4": 0.013,
+          "n_tokens": 80
+        }
+      ],
+      "mean_rep4": 0.003
+    },
+    "E1": {
+      "spec": {
+        "start": 8,
+        "end": 11,
+        "passes": 2,
+        "damping": 1.0,
+        "mode": "branch",
+        "note": "naive loop, no damping"
+      },
+      "ppl_val_smoke": 13.802401298083085,
+      "ppl_seconds": 81.5,
+      "generations": [
+        {
+          "text": "The sky appears blue because sunlight, which is composed of all colors of the visible spectrum, is scattered by the atmosphere in all directions. When the sun is low on the horizon, these shorter wavelengths (blue) are scattered more intensely than the longer wavelengths (red and orange), making the sky look blue.\n",
+          "rep4": 0.0,
+          "n_tokens": 64
+        },
+        {
+          "text": "13, 17, 19\n",
+          "rep4": 0.0,
+          "n_tokens": 13
+        },
+        {
+          "text": "Golden leaves fall,\nSoft mist hangs in the air,\nMoonlight glows above.\n",
+          "rep4": 0.0,
+          "n_tokens": 22
+        },
+        {
+          "text": "10 km/h\n",
+          "rep4": 0.0,
+          "n_tokens": 7
+        }
+      ],
+      "mean_rep4": 0.0
+    },
+    "E2": {
+      "spec": {
+        "start": 8,
+        "end": 11,
+        "passes": 2,
+        "damping": 0.5,
+        "mode": "branch",
+        "note": "damped loop, headline arm"
+      },
+      "ppl_val_smoke": 12.252109722852824,
+      "ppl_seconds": 79.2,
+      "generations": [
+        {
+          "text": "The sky appears blue because sunlight is scattered by the Earth's atmosphere, and shorter wavelengths of blue light are scattered more efficiently than longer wavelengths like red and orange light.\n",
+          "rep4": 0.0,
+          "n_tokens": 36
+        },
+        {
+          "text": "11, 13, 17\n",
+          "rep4": 0.0,
+          "n_tokens": 13
+        },
+        {
+          "text": "Droplets fall like gold,\nThe leaves turn crimson red,\nAnd silence falls.\n",
+          "rep4": 0.0,
+          "n_tokens": 22
+        },
+        {
+          "text": "To find the average speed, divide the total distance by the total time:\n\n$$ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{60 \\text{ km}}{45 \\text{ min}} $$\n\nFirst, convert minutes to hours:\n$$ 45 \\text{ min} = \\frac{45}{",
+          "rep4": 0.065,
+          "n_tokens": 80
+        }
+      ],
+      "mean_rep4": 0.016
+    },
+    "E2w": {
+      "spec": {
+        "start": 8,
+        "end": 11,
+        "passes": 2,
+        "damping": 0.5,
+        "mode": "window",
+        "note": "paper-exact window damping"
+      },
+      "ppl_val_smoke": 12.131429945898779,
+      "ppl_seconds": 78.3,
+      "generations": [
+        {
+          "text": "The sky appears blue because sunlight scatters off the tiny water droplets and dust particles in the Earth's atmosphere, which is why the sky looks blue to our eyes.\n",
+          "rep4": 0.0,
+          "n_tokens": 37
+        },
+        {
+          "text": "13, 17, 19\n",
+          "rep4": 0.0,
+          "n_tokens": 13
+        },
+        {
+          "text": "Golden leaves fall,\nSoft gray mist rises,\nAnd quiet streets begin to fade.\n",
+          "rep4": 0.0,
+          "n_tokens": 21
+        },
+        {
+          "text": "To find the average speed, divide the total distance by the total time:\n\n$$ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{60 \\text{ km}}{45 \\text{ min}} $$\n\nFirst, convert the time to hours:\n$$ 45 \\text{ min} = \\frac{45",
+          "rep4": 0.065,
+          "n_tokens": 80
+        }
+      ],
+      "mean_rep4": 0.016
+    }
+  }
+}

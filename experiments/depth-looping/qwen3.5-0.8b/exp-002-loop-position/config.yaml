@@ -1,0 +1,35 @@
+experiment:
+  id: exp-002-loop-position
+  parent: exp-001-damped-loop
+  status: planned
+  arms: [E3, E4, E5]  # arms.yaml; compared against E0 and E2
+
+model:
+  name: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+  tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+  class: AutoModelForCausalLM
+
+modification:
+  method: training-free layer looping, branch-level damping
+  windows: {E3: [4, 7], E4: [12, 15], E5: [16, 19]}
+  passes: 2
+  damping: 0.5
+  mode: branch
+  builder: experiments/depth-looping/qwen3.5-0.8b/build_looped.py
+  checkpoint_policy: build, validate, evaluate, then delete one arm at a time
+
+training: false
+seed: 1234
+
+evaluation:
+  config: configs/evaluation/depth-looping-v1.yaml
+
+environment:
+  python: 3.12.10
+  torch: 2.14.1+cu126
+  transformers: 5.25.0
+  safetensors: 0.8.0
+
+code:
+  git_commit: null

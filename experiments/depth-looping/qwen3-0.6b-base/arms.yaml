@@ -1,0 +1,17 @@
+# Replication control, fixed 2026-12-02 before any benchmark result. Do not edit an arm after its results exist.
+# Published target (Burtenshaw; loop-lab; arc-loops): Qwen3-0.6B-Base, layers 12-15, K=2, x <- x + 0.5(L(x) - x),
+# layer mode: ARC-Easy acc_norm 57.9-58.0 -> 61.15-61.2 (0-shot, lm-eval ARC prompt).
+# Indices 0-based inclusive. Qwen3-0.6B: 28 dense full-attention layers.
+chat_model: false
+base_model:
+  name: Qwen/Qwen3-0.6B-Base
+  revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+
+arms:
+  R0: {start: 12, end: 15, passes: 1, damping: 1.0, mode: branch, order: block, note: "original model"}
+  R1: {start: 12, end: 15, passes: 2, damping: 0.5, mode: window, order: layer, note: "published recipe (layer-mode)"}
+  R2: {start: 12, end: 15, passes: 2, damping: 0.5, mode: window, order: block, note: "paper block-mode"}
+  R3: {start: 12, end: 15, passes: 2, damping: 0.5, mode: branch, order: block, note: "exportable form used for Qwen3.5 E2"}
+  R4: {start: 12, end: 15, passes: 2, damping: 0.5, mode: branch, order: layer, note: "exportable layer-mode"}
+  R5: {start: 12, end: 15, passes: 1, damping: 0.75, mode: branch, order: block, note: "shrinkage control, no extra depth"}
+  R6: {start: 12, end: 15, passes: 2, damping: 1.0, mode: branch, order: block, note: "naive loop, no damping"}

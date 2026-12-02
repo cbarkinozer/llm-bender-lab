@@ -1,0 +1,36 @@
+experiment:
+  id: exp-001-replication
+  parent: exp-000-baseline
+  status: planned
+  arms: [R1, R2, R3, R4, R5, R6]  # arms.yaml
+
+model:
+  name: Qwen/Qwen3-0.6B-Base
+  revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+  tokenizer_revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+  class: AutoModelForCausalLM
+
+modification:
+  method: training-free layer looping
+  window: [12, 15]
+  arms_detail: experiments/depth-looping/qwen3-0.6b-base/arms.yaml
+  builder: experiments/depth-looping/code/build_looped.py
+  validator: experiments/depth-looping/code/validate_looped.py
+  checkpoint_policy: build in memory per arm via run_eval.py, delete after
+
+training: false
+seed: 1234
+
+evaluation:
+  config: configs/evaluation/depth-looping-v1.yaml
+  exclude: [instruction_following, repetition]
+  primary: arc_easy acc_norm, 0-shot, paired vs R0
+
+environment:
+  python: 3.12.10
+  torch: 2.14.1+cu126
+  transformers: 5.25.0
+  lm_eval: 0.4.11
+
+code:
+  git_commit: null

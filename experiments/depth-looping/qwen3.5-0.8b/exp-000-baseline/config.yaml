@@ -1,0 +1,29 @@
+experiment:
+  id: exp-000-baseline
+  parent: null
+  status: planned
+  arm: E0
+
+model:
+  name: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+  tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+  class: AutoModelForCausalLM
+
+modification: null  # identity; validated bit-exact via runtime_loop(LoopSpec(8, 11, 1, 1.0))
+
+training: false
+seed: 1234
+
+evaluation:
+  config: configs/evaluation/depth-looping-v1.yaml
+
+environment:
+  python: 3.12.10
+  torch: 2.14.1+cu126
+  transformers: 5.25.0
+  safetensors: 0.8.0
+  hardware: "CPU 12 threads; GPU GTX 1650 4 GB"
+
+code:
+  git_commit: null  # fill at run time (working tree must be clean)

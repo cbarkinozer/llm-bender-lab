@@ -1,0 +1,23 @@
+experiment:
+  id: exp-000-baseline
+  parent: null
+  status: planned
+  arm: R0
+
+model:
+  name: Qwen/Qwen3-0.6B-Base
+  revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+  tokenizer_revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+  class: AutoModelForCausalLM
+
+modification: null
+training: false
+seed: 1234
+
+evaluation:
+  config: configs/evaluation/depth-looping-v1.yaml
+  exclude: [instruction_following, repetition]  # base model
+  replication_check: "ARC-Easy acc_norm within 1 pp of 57.95"
+
+code:
+  git_commit: null

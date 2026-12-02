@@ -1,0 +1,20 @@
+# Fixed before any benchmark result. E0-E5 + E2w fixed 2026-12-02 (initial); E2L + E2s added 2026-12-02 after
+# reading the Qwen3-0.6B replications (layer-mode result, shrinkage control), still before any benchmark ran.
+# Do not edit an arm after its results exist; add a new arm instead.
+# Indices 0-based inclusive. damping applies to every execution of the window, originals included.
+# Qwen3.5-0.8B layer kinds: every 4th layer (3, 7, 11, ...) is full attention, the rest Gated DeltaNet.
+chat_model: true
+base_model:
+  name: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+
+arms:
+  E0: {start: 8, end: 11, passes: 1, damping: 1.0, mode: branch, order: block, note: "original model (identity spec)"}
+  E1: {start: 8, end: 11, passes: 2, damping: 1.0, mode: branch, order: block, note: "naive loop, no damping"}
+  E2: {start: 8, end: 11, passes: 2, damping: 0.5, mode: branch, order: block, note: "damped loop, headline arm"}
+  E3: {start: 4, end: 7, passes: 2, damping: 0.5, mode: branch, order: block, note: "earlier window"}
+  E4: {start: 12, end: 15, passes: 2, damping: 0.5, mode: branch, order: block, note: "later window"}
+  E5: {start: 16, end: 19, passes: 2, damping: 0.5, mode: branch, order: block, note: "late window"}
+  E2w: {start: 8, end: 11, passes: 2, damping: 0.5, mode: window, order: block, note: "paper Eq. 10 block-mode"}
+  E2L: {start: 8, end: 11, passes: 2, damping: 0.5, mode: window, order: layer, note: "paper layer-mode (replicated recipe)"}
+  E2s: {start: 8, end: 11, passes: 1, damping: 0.75, mode: branch, order: block, note: "shrinkage control, no extra depth"}

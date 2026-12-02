@@ -1,0 +1,41 @@
+experiment:
+  id: exp-001-damped-loop
+  parent: exp-000-baseline
+  status: running  # prototype validated + smoke done; full evaluation pending
+  arms: [E1, E2]  # arms.yaml; supplementary: E2w (block window), E2L (layer window), E2s (shrink control)
+
+model:
+  name: Qwen/Qwen3.5-0.8B
+  revision: 2fc06364715b967f1860aea9cf38778875588b17
+  tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+  class: AutoModelForCausalLM
+
+modification:
+  method: training-free layer looping
+  window: [8, 11]  # 0-based inclusive: DeltaNet, DeltaNet, DeltaNet, full attention
+  passes: 2
+  damping: {E1: 1.0, E2: 0.5, E2w: 0.5}
+  mode: {E1: branch, E2: branch, E2w: window}
+  damped_tensors: "linear_attn.out_proj / self_attn.o_proj and mlp.down_proj of every window layer, both passes"
+  resulting_layers: 28
+  builder: experiments/depth-looping/qwen3.5-0.8b/build_looped.py
+  validator: experiments/depth-looping/qwen3.5-0.8b/validate_looped.py
+  checkpoint_location: outside repo (C:/Users/cbark/llm-artifacts/depth-looping/), manifest looping.json
+  checkpoint_policy: build, validate, evaluate, then delete one arm at a time
+
+training: false
+seed: 1234
+
+evaluation:
+  config: configs/evaluation/depth-looping-v1.yaml
+  smoke: experiments/depth-looping/qwen3.5-0.8b/smoke.py (WikiText-2 validation, 8192 tokens; not a benchmark)
+
+environment:
+  python: 3.12.10
+  torch: 2.14.1+cu126
+  transformers: 5.25.0
+  safetensors: 0.8.0
+  hardware: "CPU 12 threads (validation, smoke); GPU GTX 1650 4 GB"
+
+code:
+  git_commit: null  # prototype is uncommitted; fill at full-eval time

@@ -1,0 +1,59 @@
+evaluation:
+  id: depth-looping-v1
+  status: draft  # becomes frozen once the harness revision and precision parity check are recorded
+  role: target+regression
+  applies_to: experiments/depth-looping/qwen3.5-0.8b (all arms, identical settings)
+
+harness:
+  repository: https://github.com/EleutherAI/lm-evaluation-harness.git
+  revision: lm-eval==0.4.11 (PyPI)  # TODO record wheel hash; loads Qwen3.5 under transformers 5.25.0 (needs accelerate)
+  backend: hf (in-memory HFLM via experiments/depth-looping/code/run_eval.py, max_length 2048, seed 1234)
+  log_samples: true  # required for paired per-item tests
+
+model_loading:
+  class: AutoModelForCausalLM
+  dtype: null  # decided by parity check below, then fixed for all arms
+  parity_check: "E0 on 200 fixed items per task: candidate device/dtype vs CPU fp32; adopt only if per-item predictions agree >= 99.5% and accuracy within 0.5 pp"
+  hardware_note: "GTX 1650 4 GB (no native bf16); fp32 28-layer model does not fit; CPU fp32 is the reference path"
+
+prompting:
+  chat_template: false  # loglikelihood tasks use raw completion format, as in the paper and the LFM3 reference
+  thinking_mode: disabled
+
+tasks:
+  loglikelihood_0shot: [arc_easy, arc_challenge, hellaswag, winogrande, piqa, boolq]
+  loglikelihood_5shot: [arc_easy, arc_challenge]  # reference reports strong shot dependence
+  fewshot_seed: 1234
+  metric: acc and acc_norm (report both; acc_norm primary for arc/hellaswag/piqa, acc for winogrande/boolq)
+  perplexity: {task: wikitext, split: test, metric: word_perplexity, also: token_perplexity}
+
+instruction_following:
+  benchmark: google/IFEval
+  revision: null  # TODO pin
+  chat_template: true
+  thinking_mode: disabled
+  decoding: {do_sample: false, max_new_tokens: 1024}
+  metrics: [prompt_level_strict, inst_level_strict, prompt_level_loose]
+
+repetition:
+  prompts: fixed list in the experiment (to be written before E0 runs), chat template, thinking disabled
+  decoding: {do_sample: false, max_new_tokens: 256}
+  metrics: [rep4_rate, loop_fraction (any 4-gram repeated >= 4 times consecutively), mean_distinct2]
+
+efficiency:
+  prefill: {prompt_tokens: 512, batch: 1, warmup: 2, repeats: 5, report: median tokens/s}
+  decode: {new_tokens: 128, batch: 1, cache: true, warmup: 2, repeats: 5, report: median tokens/s}
+  memory: peak torch.cuda.max_memory_allocated (GPU) or peak RSS (CPU)
+  size: [safetensors bytes, text parameter count]
+
+statistics:
+  paired_binary: McNemar exact test per task, arm vs E0, same items
+  interval: paired bootstrap 95% CI of delta accuracy, 10000 resamples, seed 1234
+  multiplicity: Holm across tasks within each arm-vs-E0 comparison
+  perplexity: bootstrap over documents, 10000 resamples, seed 1234
+  report: absolute, delta pp, relative %, p, CI
+
+held_out_policy: >
+  Arms E0-E5/E2w are fixed in arms.yaml before any evaluation. No arm, window, passes or damping value may be
+  chosen from these results. Several of these tasks evaluate on their validation split (test labels hidden),
+  so any later window search must use a disjoint dev slice drawn from train splits, never these items.
