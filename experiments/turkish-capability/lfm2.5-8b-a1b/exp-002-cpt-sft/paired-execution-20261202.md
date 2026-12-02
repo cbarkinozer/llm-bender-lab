@@ -130,3 +130,19 @@ are now backed up locally in ignored `.cache/lfm25-trained-adapters-20261202/`.
 Every file matches its completed training receipt's SHA256. Resume optimizer
 checkpoints remain on the pod; do not destroy it before separately preserving
 anything required for continuation.
+
+
+Native export v3 passed both strict FP32 algebra and exact BF16 native reload.
+Its conversion probe RMS is 0.45481, 1.07232, 0.32980 (all three top-1 unchanged):
+this is explicitly a measured deployment conversion, not BF16 adapter equivalence.
+The vLLM profile loaded the architecture and weights successfully on RTX 4090;
+first-run kernel preparation and generation timing are still underway.
+
+The four-arm queue runs completed direct SFT, CPT SFT, untouched original, and
+LFM3 comparator sequentially. Each receives profile, actual-artifact likelihood,
+full frozen generations, and scoring; failures halt the queue. Completed derived
+merged weight directories may be reclaimed only after completed scoring and
+preserving their merge receipt in the result directory. This fits the 80 GiB pod
+budget. Authoritative adapters, hashes, results and source data stay intact;
+merged weights remain reproducible from the backed-up adapters and pinned parent.
+The queue records invoked script hashes, arguments, stage timestamps and logs.
