@@ -26,6 +26,14 @@ def main():
     files += [f'{EXP}/data-local/{name}' for name in ['manifest.json','native-train.jsonl','tokenized-train.jsonl','rendered-review.json']]
     files += [v['path'] for v in cfg['evaluation']['packets'].values()]
     files += ['experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/requirements-gpu.txt']
+    paired=ROOT/EXP/'paired-card-v01.json'
+    if paired.exists():
+        protocol=json.loads(paired.read_text(encoding='utf-8'))
+        files += [f'{EXP}/paired-card-v01.json','scripts/datasets/prepare_lfm25_card_protocol.py']
+        files += ['scripts/evaluation/'+n for n in ['lfm25_card_suite.py','lfm3_belebele_eval.py',
+            'lfm3_guard_eval.py','lfm3_eval_v2_scoring.py']]
+        files += [v['path'] for v in protocol['packets'].values()]
+        files += list(protocol['vendor_files'])
     data=json.loads((ROOT/EXP/'data-local/manifest.json').read_text(encoding='utf-8'))
     for name,expected in data['files'].items():
         if hashlib.sha256((ROOT/EXP/'data-local'/name).read_bytes()).hexdigest()!=expected:

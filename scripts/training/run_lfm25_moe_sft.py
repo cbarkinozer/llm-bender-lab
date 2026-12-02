@@ -32,6 +32,8 @@ def main():
     p.add_argument('--run-id', default='run-01')
     p.add_argument('--adapter', type=Path)
     p.add_argument('--resume-from-checkpoint', type=Path)
+    p.add_argument('--protocol', choices=['legacy','paired-card-v01'], default='legacy')
+    p.add_argument('--arm', choices=['base','cpt'], default='cpt')
     a = p.parse_args()
     if Path(a.run_id).name != a.run_id or a.run_id in ('.','..'):
         p.error('run-id must be a directory name')
@@ -55,15 +57,25 @@ def main():
     for name, expected in manifest['files'].items():
         if digest(data/name) != expected:
             raise ValueError('Data modified: ' + name)
+    if a.protocol == 'legacy' and a.arm != 'cpt':
+        p.error('The base arm requires paired-card-v01')
+    if a.protocol == 'paired-card-v01':
+        cfg['paired_protocol'] = read(EXP/'paired-card-v01.json')
+        cfg['initialization_arm'] = a.arm
+        cfg['tracking'] = dict(cfg['tracking'],run_name=cfg['tracking']['run_name']+'-'+a.arm)
     environment = {n:metadata.version(n) for n in ['torch','transformers','peft','trl','unsloth','unsloth_zoo','bitsandbytes','datasets']}
     environment['gpu_driver'] = subprocess.check_output(['nvidia-smi','--query-gpu=name,driver_version,memory.total',
         '--format=csv,noheader'],text=True).strip()
     sources = {str(f.relative_to(ROOT)):digest(f) for f in [Path(__file__), ROOT/'scripts/training/run_lfm25_moe_cpt.py',
         ROOT/'scripts/datasets/prepare_lfm25_moe_sft.py', ROOT/'scripts/evaluation/lfm25_moe_quality.py',
         ROOT/'scripts/evaluation/score_cetvel_generation.py', ROOT/'scripts/evaluation/score_lfm3_writing_probe.py']}
+    if a.protocol != 'legacy':
+        for name in ['lfm25_card_suite.py','lfm3_belebele_eval.py','lfm3_guard_eval.py','lfm3_eval_v2_scoring.py']:
+            f = ROOT/'scripts/evaluation'/name
+            sources[str(f.relative_to(ROOT))] = digest(f)
     identity = hashlib.sha256(json.dumps(dict(config=cfg, data=manifest, review=review, environment=environment, sources=sources,
         precision=a.precision),sort_keys=True).encode()).hexdigest()
-    runs = EXP/'results-local'/a.precision
+    runs = EXP/'results-local'/a.precision if a.protocol == 'legacy' else EXP/'results-local'/a.protocol/a.arm/a.precision
     if a.mode == 'train':
         for mode in ['smoke','tiny-overfit','benchmark','baseline']:
             receipts = [read(f) for f in (runs/mode).glob('*/receipt.json')]
@@ -127,10 +139,18 @@ def main():
                 write(out/'quantization-audit.json',audit)
                 if not audit['passed']:
                     raise ValueError('Not all 44 expert tensors are NF4 on CUDA')
-            model = PeftModel.from_pretrained(base,str(adapter),is_trainable=trainable)
+            if adapter is not None:
+                model = PeftModel.from_pretrained(base,str(adapter),is_trainable=trainable)
+            elif trainable:
+                recipe = cfg['paired_protocol']['fresh_adapter']
+                model = FastLanguageModel.get_peft_model(base,r=32,lora_alpha=16,use_rslora=True,
+                    target_modules=recipe['target_modules'],target_parameters=recipe['target_parameters'],
+                    lora_dropout=0,bias='none',random_state=t['seed'],use_gradient_checkpointing='unsloth')
+            else:
+                model = base
             return model, tok
         trainable = a.mode in ('smoke','tiny-overfit','benchmark','train')
-        model, tok = load_model(a.adapter if a.mode == 'evaluate' else parent, trainable)
+        model, tok = load_model(a.adapter if a.mode == 'evaluate' else (parent if a.arm == 'cpt' else None), trainable)
         if model.config.model_type != 'lfm2_moe':
             raise ValueError('Wrong architecture')
         if hashlib.sha256(tok.chat_template.encode()).hexdigest() != manifest['template_sha256']:
@@ -140,6 +160,8 @@ def main():
             write(out/'adapter-audit.json',audit)
             if not audit['passed']:
                 raise ValueError('Adapter coverage/freeze checks failed')
+            if a.protocol != 'legacy' and sum(p.numel() for p in model.parameters() if p.requires_grad) != 217710592:
+                raise ValueError('Paired arms must have exactly the same 217710592 trainable parameters')
             pc = model.peft_config['default']
             if (pc.r,pc.lora_alpha,pc.use_rslora) != (32,16,True):
                 raise ValueError('CPT adapter recipe changed')
@@ -155,9 +177,13 @@ def main():
         generation_model.generate = types.MethodType(GenerationMixin.generate,generation_model)
         model.eval()
         model.generation_config.cache_implementation = 'dynamic'
-        from lfm25_moe_quality import run_quality_suite
         started = time.monotonic()
-        result = run_quality_suite(model,tok,cfg,out/'quality')
+        if a.protocol == 'legacy':
+            from lfm25_moe_quality import run_quality_suite
+            result = run_quality_suite(model,tok,cfg,out/'quality')
+        else:
+            from lfm25_card_suite import run_card_suite
+            result = run_card_suite(model,tok,cfg,out/'quality',baseline=a.mode=='baseline',lfm3=a.mode=='lfm3')
         write(out/'receipt.json',dict(identity=identity,passed=result['completed'],seconds=time.monotonic()-started,
             result=result,adapter_files={f.name:digest(f) for f in a.adapter.glob('*') if f.is_file()} if a.adapter else None))
         return
