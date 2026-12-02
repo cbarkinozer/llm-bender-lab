@@ -77,7 +77,7 @@ def likelihood(model,tok,protocol,out,lfm3):
             groups[item['phenomenon']].append(item['win']);stream.write(json.dumps(item)+'\n')
             if (i+1)%200==0: print('TurBLiMP',i+1,flush=True)
     grammar=sum(sum(v)/len(v) for v in groups.values())/len(groups)
-    metrics={'turblimp_macro_accuracy':dict(value=grammar,n=1600)}
+    metrics={'turblimp_macro_accuracy':dict(value=grammar,n=sum(map(len,groups.values())))}
     letter_ids=[]
     for letter in LETTERS:
         encoded=tok(letter,add_special_tokens=False)['input_ids']
@@ -97,7 +97,7 @@ def likelihood(model,tok,protocol,out,lfm3):
                 win=prediction==LETTERS[int(row['correct_answer_num'])-1];correct+=win
                 stream.write(json.dumps(dict(id=f'{row["link"]}#{row["question_number"]}',logits=values,prediction=prediction,correct=win))+'\n')
                 if (i+1)%100==0: print('Belebele',lang,i+1,flush=True)
-        metrics['belebele_'+lang]=dict(value=correct/900,n=900)
+        metrics['belebele_'+lang]=dict(value=correct/(i+1),n=i+1)
     write(out/'likelihood-scores.json',metrics)
     return metrics
 

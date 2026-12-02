@@ -18,11 +18,14 @@ def main():
     p.add_argument('--work-dir',type=Path,required=True)
     p.add_argument('--base-export',type=Path,required=True)
     p.add_argument('--base-output',type=Path,required=True)
+    p.add_argument('--protocol',type=Path,default=EXP/'paired-card-v01.json')
+    p.add_argument('--skip-profile',action='store_true')
+    p.add_argument('--log-name',default='four-card-logs')
     a=p.parse_args()
     work=a.work_dir.resolve();exports=(work/'exports').resolve()
     outputs=a.base_output.parent
     cfg=read(EXP/'config.json')
-    logs=work/'four-card-logs';logs.mkdir(exist_ok=True)
+    logs=work/a.log_name;logs.mkdir(exist_ok=True)
     state=logs/'stages.jsonl'
     def run(label,script,*args):
         with state.open('a') as f:
@@ -32,12 +35,13 @@ def main():
             subprocess.run([sys.executable,str(ROOT/script),*map(str,args)],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,check=True)
         with state.open('a') as f:f.write(json.dumps(dict(stage=label,status='passed',utc=datetime.now(timezone.utc).isoformat()))+'\n')
     def evaluate(arm,model,out,revision=None):
-        args=['--arm',arm,'--model',str(model),'--output',str(out)]
+        args=['--protocol',str(a.protocol),'--arm',arm,'--model',str(model),'--output',str(out)]
         if revision:args+=['--revision',revision]
-        profile=out/'profile/manifest.json'
-        if not profile.exists():run(arm+'-profile','scripts/evaluation/run_lfm25_card_vllm.py','--phase','profile',*args)
-        m=read(profile)
-        if m['status']!='generated' or m['count']!=m['expected_count']:raise ValueError('Incomplete profile: '+arm)
+        if not a.skip_profile:
+            profile=out/'profile/manifest.json'
+            if not profile.exists():run(arm+'-profile','scripts/evaluation/run_lfm25_card_vllm.py','--phase','profile',*args)
+            m=read(profile)
+            if m['status']!='generated' or m['count']!=m['expected_count']:raise ValueError('Incomplete profile: '+arm)
         likelihood=out/'likelihood/receipt.json'
         if not likelihood.exists():run(arm+'-likelihood','scripts/evaluation/run_lfm25_card_vllm.py','--phase','likelihood',*args)
         if not read(likelihood)['passed']:raise ValueError('Failed likelihood: '+arm)

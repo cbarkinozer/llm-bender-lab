@@ -1,7 +1,9 @@
 # exp-002-cpt-sft
 
-Status: both paired BF16 SFT arms completed (328 updates each). Deployment
-export validation is underway; full benchmark scores are pending. See
+Status: both paired BF16 SFT arms completed (328 updates each). Native base export passed validation. Four-arm screening uses the derived
+`paired-card-screen-100-v01.json` protocol; benchmark scores are pending.
+The older preparation sections below describe the initial plan; current paired
+execution and amendments take precedence. See
 `paired-execution-20261202.md` for current execution and export decisions.
 
 Question: does one epoch on the final LFM3 SFT pack restore instruction responses

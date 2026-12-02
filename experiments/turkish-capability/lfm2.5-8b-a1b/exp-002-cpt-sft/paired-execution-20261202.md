@@ -146,3 +146,35 @@ preserving their merge receipt in the result directory. This fits the 80 GiB pod
 budget. Authoritative adapters, hashes, results and source data stay intact;
 merged weights remain reproducible from the backed-up adapters and pinned parent.
 The queue records invoked script hashes, arguments, stage timestamps and logs.
+
+## User-authorized budget amendment: 100-item screening
+
+The user stopped the four full-suite comparisons after the observed base math
+throughput implied roughly 30 hours for all arms (uncertain extrapolation).
+The interrupted full queue and all partial outputs are preserved separately.
+No comparison scores were used to select items. Frozen training and parent
+`paired-card-v01.json` remain unchanged.
+
+`build_lfm25_card_screen.py` derives `paired-card-screen-100-v01.json` with
+sampling seed 20261202. Each generation family has at most 100 distinct IDs;
+round-robin random sampling balances language/mode cells. Only seed 3407 and
+sample 0 are retained. Total: 540 generation requests/model (writing has 40).
+HumanEval and IFEval use 50 distinct items per mode, not paired on/off items;
+math_final and toolcall use 50 per language. TurBLiMP uses 100 items balanced
+over phenomena; Belebele uses 50 random items per language (100 total).
+Selected packet hashes and all settings are recorded in the derived protocol.
+
+All four actual artifacts use exactly these selected requests, original token
+budgets, scoring, native templates, BF16 and vLLM batch 16. Skip redundant
+profile calls because architecture loading and timing were already checked;
+actual likelihood/generation failures still halt the queue. Outputs and stage
+logs use new screen-100 directories; earlier full partials are not resumed or
+mixed. This is single-sample screening accuracy, not historical math pass@4.
+Small differences are inconclusive (50-item cells can vary widely). Writing
+still requires blind review. No overall average across unrelated metrics.
+
+Only a subsequently selected finalist receives the full suite, after reviewing
+this screening. That full suite overlaps selection items and is not an
+independent confirmation holdout. Self-distillation is a later CPT-only SFT
+after teacher responses to training questions are edited locally; benchmark
+responses never enter training. Its expected gain remains an untested hypothesis.

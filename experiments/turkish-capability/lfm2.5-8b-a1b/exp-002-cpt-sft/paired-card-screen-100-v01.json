@@ -1,0 +1,134 @@
+{
+  "version": "paired-card-screen-100-v01",
+  "source_model_card": "cbarkinozer/LFM3-1.7B-Turkish-SFT@97ca99c8215320058bd46d02e0d62f21fd54988f",
+  "hypothesis": "Effect of existing CPT initialization on the same subsequent SFT recipe",
+  "packets": {
+    "turblimp": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-screen-100-v01/turblimp.jsonl",
+      "rows": 100,
+      "sha256": "92c92f5ce74bb71e2393956dba89adccd27cc671f4f2b62508da380dd84f07a8"
+    },
+    "belebele_eng_Latn": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-screen-100-v01/belebele_eng_Latn.jsonl",
+      "rows": 50,
+      "sha256": "384e03a0e702a8ba4757c5a8faca40c35e7542402a7f0bf31cbe7fe6b35ad37b"
+    },
+    "belebele_tur_Latn": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-screen-100-v01/belebele_tur_Latn.jsonl",
+      "rows": 50,
+      "sha256": "20ad1a3ad7bf6f088edfd4d10ad8fa2c1aa1a09ef13c49c729b2e30ad823568e"
+    },
+    "math152": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/data-local/math-pairs.jsonl",
+      "sha256": "f2cfae2ca34873f9ac8e26d4eb4f9a34e2e5af519c5e01e2a5af2bdb857d900f",
+      "rows": 304
+    },
+    "math_final": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/exp-021-sft-core-pack-v2/results-local/x-extras/sft-core/prompts-render-final.jsonl",
+      "sha256": "cde74b8fbc163c0864b655b61a112bc5bdc693bb726a5fda9bcc9cede97987b7",
+      "rows": 200
+    },
+    "tools": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/data-local/toolcall-pairs.jsonl",
+      "sha256": "3ef139926fae612a26071a9aaeb3944e260a00a0e3b3abadba72369c4450ce80",
+      "rows": 160
+    },
+    "writing": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/writing-prompts-tr.jsonl",
+      "sha256": "5bbe6f58c38f018fc3b779a572de844289e41de27474452acd1c02beb4a425e4",
+      "rows": 40
+    },
+    "ifeval_subset": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-guard/ifeval.jsonl",
+      "sha256": "dc23b0db1f3ca7e179beabb9108a13197a7e44294aa006c9b17d474ff4fec2b2",
+      "rows": 270
+    },
+    "ifeval_rest": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-guard/ifeval-rest.jsonl",
+      "sha256": "0639582c501b4f05ae2f24f9e75da05f7f0e2219691034d85431db6763f7df3b",
+      "rows": 271
+    },
+    "humaneval": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-guard/humaneval.jsonl",
+      "sha256": "7a8492f441d4f653776bb38173b47b7bfc6698ba99eb0e0790e36d4b0cc1641e",
+      "rows": 164
+    },
+    "generation_jobs": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-screen-100-v01/generation_jobs.jsonl",
+      "rows": 540,
+      "sha256": "8ac50e56d0e97716696bc153297cd93c399a4ee731f9b00a90a57b1197d476c2"
+    }
+  },
+  "vendor_files": {
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/requirements.txt": "1b1716c9ac21b9cc2bd0d7354ed8f7b6982ccf35598529601a7c08508acec94a"
+  },
+  "vendor_revision": "e6890f85757dd84e27ca6df2dd30651dafad28e0",
+  "fresh_adapter": {
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "out_proj",
+      "in_proj",
+      "w1",
+      "w2",
+      "w3"
+    ],
+    "target_parameters": [
+      "feed_forward.experts.gate_up_proj",
+      "feed_forward.experts.down_proj"
+    ]
+  },
+  "baseline": "Matched reduced screening for all four actual artifacts; no full-suite score claims",
+  "mode_policy": "LFM3 native enable_thinking; MoE on=native prompt, off=explicit empty-think prefill, recorded as a separate intervention, not a native toggle",
+  "sampling": {
+    "general": {
+      "temperature": 0.1,
+      "top_k": 50,
+      "top_p": 1.0,
+      "repetition_penalty": 1.1
+    },
+    "math": {
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "repetition_penalty": 1.0
+    }
+  },
+  "limitations": [
+    "Freshly sampled HF generations are not numerically identical to historical vLLM generations",
+    "Four final-test samples use four explicit seeds, not historical vLLM n=4 RNG streams",
+    "Belebele uses all A-D first-token logits, instead of historical top-20 token extraction",
+    "Writing needs blinded AI/manual ratings; constraint checks are not naturalness",
+    "No causal model-size/MoE claim; single training seed",
+    "Exact-prompt leakage screen plus inherited source splits; no semantic contamination guarantee",
+    "Small screening sample: noisy rankings and selection bias; full finalist evaluation overlaps screening items and is not a fresh holdout.",
+    "Screening is single-sample accuracy, not the historical four-sample math metric. Mode cells use distinct randomly selected IDs."
+  ],
+  "exact_prompt_overlap": [],
+  "generation_count": 540,
+  "screening": {
+    "seed": 20261202,
+    "parent_sha256": "a6e34e5539ec9bb564e9badc58e9c3a8bf138f54865d397ca92464818156dfe4",
+    "reason": "User-requested compute budget amendment before viewing comparison scores",
+    "policy": "Max 100 unique IDs per generation family, balanced language/mode cells; one seed/sample. TurBLiMP 100 phenomenon-stratified; Belebele 50 per language. Same items for all four arms.",
+    "generation_cells": {
+      "humaneval||off": 50,
+      "humaneval||on": 50,
+      "ifeval||off": 50,
+      "ifeval||on": 50,
+      "math152|tr|on": 100,
+      "math_final|en|on": 50,
+      "math_final|tr|on": 50,
+      "toolcall|en|on": 50,
+      "toolcall|tr|on": 50,
+      "writing||off": 40
+    },
+    "selection_inputs": "Frozen packets only; no generated answers or correctness scores",
+    "full_evaluation": "Only a subsequently selected finalist; not automatically queued"
+  }
+}
