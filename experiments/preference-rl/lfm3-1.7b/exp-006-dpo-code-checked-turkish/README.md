@@ -153,6 +153,9 @@ of catastrophic forgetting, but the registered test could not show non-inferiori
 - Training prompts vs held-out: the DPO gain over the control on 300 training prompts is +26.4 (seed 101) and +27.5 (seed 102), against +26.2 and
   +23.1 held-out. Training prompts that had pairs (149) and those that had none (151) show the same gain (+26.0 / +26.8 and +26.5 / +28.5). Seed 102 is
   about 4 points higher on training prompts, which is within what we expect at this size. No sign of memorising the training prompts.
+- Keyword stuffing (exploratory, not registered): on the 624 held-out answers per arm that must contain a given word, the answers that use that word 4 or more times
+  are 33.7% (dpo s101) and 34.8% (dpo s102) against 43.6% and 47.0% for the SFT controls and 47.0% for the parent; the word's share of the tokens is 5.0% against 5.1-5.5%;
+  answers dominated by one word (over 15% of the tokens) are 0.2-0.3% in every arm. So no keyword-stuffing trend, although the model-card example 1 shows an isolated case.
 - Memorization: 8-gram overlap with the training chosen answers is 0.02 to 0.03% of answer 8-grams (parent 0.02%).
 - Held-out prompts never entered training or sweep selection (they were frozen and untouched until the confirmatory run; the sweep used 300 separate dev prompts).
 

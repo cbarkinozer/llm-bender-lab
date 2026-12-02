@@ -178,6 +178,11 @@ depends on measured results, but running the experiment is part of the roadmap.
 
 ## 7. DPO after a stable SFT checkpoint
 
+Status 2026-11-28: a narrower variant was run as `exp-006-dpo-code-checked-turkish`: pairs from the SFT model's own samples, chosen and rejected decided by code
+checks on explicit constraints (no human review, no judge model), tested against an SFT control on the same answers. It gave a large gain on constrained
+Turkish prompts and no general Turkish or instruction-following gain; it is published as `cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following`. The
+human-reviewed route below is still open and untried.
+
 - [ ] Generate multiple outputs from the selected SFT checkpoint on fresh training
   prompts; collect judged and human-reviewed preferences in Argilla.
 - [ ] Store shared prompt, chosen and rejected completions, source/group IDs,

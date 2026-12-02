@@ -78,3 +78,22 @@ source and of the generating model before reuse; this card does not grant any li
 
 Prompt builder, checkers, pair builder, training and evaluation scripts and the full results:
 `cbarkinozer/llm-bender-lab`, `experiments/preference-rl/lfm3-1.7b/exp-006-dpo-code-checked-turkish`.
+
+## Attribution
+
+The question prompts come from `AlicanKiraz0/Turkish-CoT-Instruct-Dataset` by **Alican Kiraz**, [Apache 2.0](https://huggingface.co/datasets/AlicanKiraz0/Turkish-CoT-Instruct-Dataset),
+revision `3473e6c6350564d5a7000faf3ff140e9c4b9d1f2` (questions only, with constraints added by us). Thanks to the author.
+
+## Citation
+
+If you use this dataset, please cite it as:
+
+```bibtex
+@misc{cbarkinozer2026constraintfollowingdata,
+  author       = {cbarkinozer},
+  title        = {LFM3-1.7B-Turkish-DPO-Constraint-Following-Dataset: Turkish preference pairs with machine-checkable constraints},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following-Dataset}}
+}
+```

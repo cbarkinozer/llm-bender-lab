@@ -26,6 +26,8 @@ tags:
 (which is [`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B) after Turkish continued pre-training and self-distillation SFT) and adds
 one more LoRA training round whose loss is **DPO plus an SFT term** on the chosen answers. So it is an SFT model and a DPO model.
 
+**Status: experimental.** One configuration, two seeds, a narrow test, and two of our own pre-registered rules not met (see below). Use it as a research artifact, not as a drop-in upgrade.
+
 **What it is good at, in one line:** following explicit, checkable constraints in Turkish prompts (word and sentence limits, bullet lists, required and
 forbidden words, no greeting, no closing question). It passes all constraints in **77.0%** of answers on our held-out test, against **43.9%** for the SFT
 model it is based on.
@@ -140,6 +142,8 @@ Bir dergi köşesinde haftanın sonunda temizliğe değinmek için kısa bir not
 
 A case where DPO is worse: the SFT answer fits the 40-word limit (30 words), this model writes 49 words and fails. This happens in a minority of prompts.
 
+**Why this can happen (our hypothesis).** This is mostly sampling noise on a hard prompt, not a systematic regression. Over all four samples of this prompt, the SFT model passed 2 of 4 (30, 49, 30, 51 words), this model 1 of 4 (49, 39, 56, 52) and the SFT control 0 of 4; the card shows the first sample of each. The model does not count words: DPO taught it a tendency to write shorter, not a hard limit, so at temperature 0.7 it still goes over sometimes, and a magazine column with a 40-word limit invites long text. Over all prompts with a word limit, answers over the limit fall from 34.3% (SFT model) to 18.5% (this model), and the typical overshoot from 1.38x to 1.24x, but about 1 in 5 word limits is still broken.
+
 ## Our plan and what happened
 
 We wrote the plan and the pass/fail rules down **before** any training run (frozen 2026-11-28) so that the result could not be read in our favour afterwards.
@@ -189,7 +193,7 @@ checkers that built the training pairs, so part of the gain is learning those ch
 ## Overfit and leak checks
 
 The gain over the control is the same on 300 training prompts (+26.4) as on held-out prompts (+26.2), and the same on training prompts that had pairs and
-those that had none. Overlap with the training answers is 0.03% of 8-grams.
+those that had none. Overlap with the training answers is 0.03% of 8-grams. We also checked for keyword stuffing (repeating a required word to pass a "must include" check): this model repeats such words less than the SFT model, not more (answers using the required word 4 or more times: 33.7% against 47.0%).
 
 ## Limitations
 
@@ -218,3 +222,17 @@ print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True
 ```
 
 No GGUF files are provided.
+
+## Citation
+
+If you use this model, please cite it as:
+
+```bibtex
+@misc{cbarkinozer2026constraintfollowing,
+  author       = {cbarkinozer},
+  title        = {LFM3-1.7B-Turkish-DPO-Constraint-Following: DPO on code-checked Turkish constraint prompts, on top of an SFT model},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following}}
+}
+```
