@@ -82,6 +82,10 @@ def main():
     if a.mode in ('baseline','evaluate','lfm3'):
         os.environ['UNSLOTH_DISABLE_STATIC_GENERATION'] = '1'
         os.environ['UNSLOTH_COMPILE_DISABLE'] = '1'
+    else:
+        # CPT's likelihood helper requests full logits on import. Training uses
+        # Unsloth's fused CE; returning 8K x vocab logits wastes several GiB.
+        os.environ['UNSLOTH_RETURN_LOGITS'] = '0'
     # Import Unsloth first, including its fused-expert load and backward patches.
     from unsloth import FastLanguageModel
     import torch
