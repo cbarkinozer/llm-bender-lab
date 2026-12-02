@@ -54,7 +54,12 @@ def main():
     if any(d['rms']>1e-4 or d['max_abs']>1e-3 or not d['top1_same'] for d in drift):
         raise ValueError('FP32 adapter algebra failed: '+str(drift))
     print('FP32 merge algebra passed: '+str(drift),flush=True)
+    fp32_buffers={name:buf.clone() for name,buf in merged.named_buffers() if buf.dtype==torch.float32}
     merged=merged.to(dtype=torch.bfloat16,device='cuda')
+    # Native loading retains FP32 RoPE frequencies and routing buffers.
+    for name,buf in fp32_buffers.items():
+        parent,_,leaf=name.rpartition('.')
+        setattr(merged.get_submodule(parent),leaf,buf.to('cuda'))
     merged.set_attn_implementation('sdpa')
     after=logits(merged)
     conversion_drift=differences(fp32_after,after)
@@ -66,7 +71,7 @@ def main():
     del model,base,merged;gc.collect();torch.cuda.empty_cache()
     reloaded=AutoModelForCausalLM.from_pretrained(a.output,dtype=torch.bfloat16,device_map={'':0},attn_implementation='sdpa').eval()
     reload_values=logits(reloaded)
-    if not all(torch.equal(x,y) for x,y in zip(after,reload_values)): raise ValueError('Merged reload is not exact')
+    if not all(torch.equal(x,y) for x,y in zip(after,reload_values)): raise ValueError('Merged reload is not exact: '+str(differences(after,reload_values)))
     report=dict(passed=True,adapter_sha256=sha(a.adapter/'adapter_model.safetensors'),training_identity=receipt['identity'],
         source=cfg['model'],arm=cfg['initialization_arm'],precision='bfloat16',merge_drift=drift,reload_exact=True,
         merge_backend='native HF/PEFT CPU FP32',conversion_drift=conversion_drift,
