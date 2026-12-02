@@ -59,6 +59,8 @@ def main():
     after=logits(merged)
     conversion_drift=differences(fp32_after,after)
     merged.config.use_cache=True
+    # Serialization can allocate contiguous expert shards; use abundant host RAM.
+    merged=merged.to('cpu');gc.collect();torch.cuda.empty_cache()
     merged.save_pretrained(a.output,safe_serialization=True,max_shard_size='4GB');tok.save_pretrained(a.output)
     # Drop every owner of the old weights before reloading the native model.
     del model,base,merged;gc.collect();torch.cuda.empty_cache()
