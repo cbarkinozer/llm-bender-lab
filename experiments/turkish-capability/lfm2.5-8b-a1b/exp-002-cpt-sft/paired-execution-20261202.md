@@ -93,3 +93,23 @@ production export. A native HF/PEFT CPU FP32 reference diagnostic is running to
 separate merge arithmetic/layout from BF16 and patched-forward differences.
 Its log is `/workspace/lfm25-sft/diagnose-native-merge.log`. Do not loosen the
 gate or publish scores until the discrepancy is understood and documented.
+
+
+## Export amendment: validate FP32 algebra, measure BF16 conversion separately
+
+Native HF/PEFT CPU FP32 before/after merge passed all three probes: RMS
+4.27e-6, 1.03e-5, 4.99e-6; maximum absolute difference <=4.20e-5; all top-1
+unchanged. Native HF SDPA CUDA BF16 also showed large merge drift (RMS
+1.254, 1.980, 1.196), so the observed problem is not exclusive to Unsloth.
+These short probes do not establish broad behavioral equivalence.
+
+The old BF16 merge gate remains a failed experiment, not a waived success.
+Use a separate native HF/PEFT FP32 merge path, with stricter algebra gates
+RMS <=1e-4, max absolute <=1e-3, and unchanged top-1. Convert that verified
+merged model to BF16 as a distinct deployment transformation; record its
+probe drift without claiming equivalence to the unmerged BF16 adapter.
+Require exact native BF16 save/reload logits, and evaluate the resulting
+actual artifact across the entire frozen suite. This changes export arithmetic,
+not training, protected tasks, scoring, or sampling. Preserve both original
+adapters as the authoritative training outputs. Apply the same export method
+to both arms. No final quality decision is based on these three probes.

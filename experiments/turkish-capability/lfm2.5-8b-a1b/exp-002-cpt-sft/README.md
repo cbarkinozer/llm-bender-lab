@@ -1,7 +1,8 @@
 # exp-002-cpt-sft
 
-Status: CPU preparation passed, awaiting the owner's GPU address. No GPU run or
-quality result exists for this SFT experiment yet.
+Status: both paired BF16 SFT arms completed (328 updates each). Deployment
+export validation is underway; full benchmark scores are pending. See
+`paired-execution-20261202.md` for current execution and export decisions.
 
 Question: does one epoch on the final LFM3 SFT pack restore instruction responses
 after MoE CPT while retaining its Turkish grammar gain? Compare the CPT parent,
