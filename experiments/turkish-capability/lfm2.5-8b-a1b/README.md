@@ -6,6 +6,8 @@ Measure Turkish adaptation, but this is primarily a method-learning experiment.
 
 - `exp-000-baseline`: untouched checkpoint under the matched NF4 load.
 - `exp-001-qlora-cpt`: nominal 100M new-tokenizer raw tokens, fresh QLoRA adapter.
+- `exp-002-cpt-sft`: prepared SFT on the final 2,624-row LFM3 pack, continuing
+  the CPT adapter; BF16 LoRA memory probe then NF4 fallback, awaiting GPU address.
 
 The corpus is rebuilt and reviewed. CPU controls, CUDA smoke, tiny-overfit,
 throughput and full baseline checks passed. Full CPT completed successfully on

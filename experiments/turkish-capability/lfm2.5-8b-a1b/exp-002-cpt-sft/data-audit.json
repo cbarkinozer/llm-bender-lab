@@ -1,0 +1,52 @@
+{
+  "status": "cpu-audited",
+  "rows": 2624,
+  "source_sha256": "30d0c7852025b7a9d610bbfc5265436b9c8a2db3b026b1bd4efa41164ecad9a4",
+  "builder_sha256": "ca9415d6db323da37d11044c67b26e1762fda20a254c371240f473462440ac60",
+  "config_sha256": "5d05a3376bde2ad2c1edfd288075e2917eed9ee4c0ca998a2e1172c8b4dc2f7d",
+  "files": {
+    "native-train.jsonl": "95282d9afe73a499df0d6f389c32cbf5d821c4e10bab87a97b067d0aea69ff6e",
+    "tokenized-train.jsonl": "edac51911909b2170e167ec3fb9aacac2d5dff4a5abb4b26d5aa4e9e058473e8",
+    "rendered-review.json": "6ed0b3294030e3b944a93d6436124a371624d1c61ef2735c94a5e13881c1c776"
+  },
+  "tokenizer_files": {
+    "adapter_config.json": "969d7d163808432d777809542a0ae8de6c819999cd83f06d1a41c836a4b14cd0",
+    "adapter_model.safetensors": "df3d79b5232b8ee8bf62d1754e0c22256297d2aac4c1e12325d86d91ffd734fe",
+    "chat_template.jinja": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+    "README.md": "5afbb2a9100e31edc81ba9472100c15c90b9db2e12479b75036fcdc302c01a0e",
+    "tokenizer.json": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41",
+    "tokenizer_config.json": "c88ee540fdf37ce2493b5ae276214c0fb81eda7084a9805b1c66d6fc7a156792",
+    "training_args.bin": "acfa3905a3269191b6609b79bf07ec9bb1288d3f31b2541c966456da1dbc8dae"
+  },
+  "template_sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+  "eos_id": 124900,
+  "pad_id": 124893,
+  "categories": {
+    "math": 1648,
+    "en_general": 299,
+    "code": 248,
+    "tool": 292,
+    "tr_general": 57,
+    "tr_email": 80
+  },
+  "tool_rows": 292,
+  "lengths": {
+    "0": 78,
+    "50": 627,
+    "90": 2783,
+    "95": 4052,
+    "99": 6592,
+    "100": 7935
+  },
+  "input_tokens": 2979765,
+  "supervised_tokens": 2714920,
+  "truncation": 0,
+  "packing": false,
+  "protected_packets": {
+    "cetvel": "2ccd068e8f95259083f0f5c30853d414801b9e06e9790bcf936b471467c46b93",
+    "turblimp": "59b083e817ddafafe15b42bb3a31fc99d2abff3876f41370c44f47d390b918d0",
+    "writing": "5bbe6f58c38f018fc3b779a572de844289e41de27474452acd1c02beb4a425e4"
+  },
+  "overlap_hits": [],
+  "limitations": "13-word/exact prompt overlap checks miss semantic paraphrases and short overlaps. LFM3-generated targets are cross-model distillation, not MoE self-distillation."
+}

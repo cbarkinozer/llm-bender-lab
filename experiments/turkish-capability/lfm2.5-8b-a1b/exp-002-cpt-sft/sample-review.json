@@ -1,0 +1,14 @@
+{
+  "status": "inspected",
+  "reviewer": "coding assistant; not human review",
+  "scope": "Rendered examples from all six categories plus first/last rows; full-row automated template/mask/EOS and typed tool conversion checks",
+  "rendered_review_sha256": "6ed0b3294030e3b944a93d6436124a371624d1c61ef2735c94a5e13881c1c776",
+  "observations": [
+    "Native ChatML/BOS and supervised im_end present",
+    "Reasoning kept in think blocks on reasoning examples",
+    "Direct Turkish summary/email examples have no injected reasoning",
+    "Tool schema present in prompt; native typed call in completion",
+    "No LFM3 XML remains in converted tool targets"
+  ],
+  "limitations": "Did not rereview factual correctness of all 2624 inherited answers; retain exp-021 provenance and synthetic labels"
+}
