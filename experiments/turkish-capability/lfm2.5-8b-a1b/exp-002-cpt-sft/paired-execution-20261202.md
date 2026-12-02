@@ -60,3 +60,16 @@ agent. Wait for that edited dataset before training. The next SFT will have only
 the CPT initialization arm. Pin the exact answer-generating checkpoint and
 record the owner's edits separately when preparing that experiment; the present
 instruction does not yet select a precise teacher checkpoint for that stage.
+
+The owner additionally requested the untouched LiquidAI checkpoint's complete
+benchmark results. Add a fourth evaluation arm `original` at the same pinned
+model revision and the same protected tasks/settings. Existing `base` means
+direct SFT, not untouched weights. Report original-to-SFT deltas separately.
+This extends evaluation coverage without changing either training arm.
+
+Benchmark generations remain evaluation-only and must never become SFT targets.
+Reuse the inference tooling, not held-out examples, for the later data work:
+generate separate responses to the original training questions for local editing.
+Answers produced by original LiquidAI for CPT-initialized training are teacher
+distillation; call it self-distillation only when the teacher lineage warrants
+that label, and always record the exact teacher checkpoint and subsequent edits.

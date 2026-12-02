@@ -10,8 +10,10 @@ def write(path,obj): Path(path).write_text(json.dumps(obj,ensure_ascii=False,ind
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arm in ['base','cpt','lfm3']: p.add_argument('--'+arm,type=Path,required=True)
+    p.add_argument('--original',type=Path,help='Optional untouched LiquidAI checkpoint, same complete protocol')
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     runs={arm:getattr(a,arm) for arm in ['base','cpt','lfm3']}
+    if a.original: runs['original']=a.original
     manifests={arm:read(path/'manifest.json') for arm,path in runs.items()}
     ref=manifests['base']
     for arm,m in manifests.items():
@@ -31,7 +33,9 @@ def main():
     scores={arm:read(path/'scores.json') for arm,path in runs.items()}
     if any(set(v)!=set(scores['base']) for v in scores.values()): raise ValueError('Metric cells differ')
     comparisons={}
-    for left,right in [('base','cpt'),('lfm3','base'),('lfm3','cpt')]:
+    pairs=[('base','cpt'),('lfm3','base'),('lfm3','cpt')]
+    if a.original: pairs += [('original','base'),('original','cpt'),('original','lfm3')]
+    for left,right in pairs:
         result={}
         for metric in scores[left]:
             x,y=scores[left][metric],scores[right][metric]
@@ -44,10 +48,10 @@ def main():
     rng=random.Random(3407);sheet=[];keys={}
     for k in sorted(indexed['base']):
         if k[0]!='writing': continue
-        names=list(runs);rng.shuffle(names);ident=indexed['base'][k]['id'];keys[ident]=dict(zip('ABC',names))
+        names=list(runs);rng.shuffle(names);letters='ABCD'[:len(names)];ident=indexed['base'][k]['id'];keys[ident]=dict(zip(letters,names))
         sheet.append(dict(id=ident,prompt=indexed['base'][k]['prompt'],
             **{letter:dict(answer=indexed[arm][k]['answer'],naturalness_1_to_5=None,wrong_words=None,task_correctness=None)
-               for letter,arm in zip('ABC',names)}))
+               for letter,arm in zip(letters,names)}))
     write(a.output/'blind-writing.json',sheet);write(a.output/'review-key.json',keys)
     print('Compared',len(indexed['base']),'matched generation jobs per model')
 

@@ -19,9 +19,9 @@ def sha(path):
     return h.hexdigest()
 
 def identity(args,protocol):
-    if args.arm=='lfm3':
-        cfg=json.loads((EXP/'config.json').read_text())['comparator']
-        if args.model!=cfg['repo'] or args.revision!=cfg['revision']: raise ValueError('Pin the LFM3 comparator')
+    if args.arm in ['lfm3','original']:
+        cfg=json.loads((EXP/'config.json').read_text())['comparator' if args.arm=='lfm3' else 'model']
+        if args.model!=cfg['repo'] or args.revision!=cfg['revision']: raise ValueError('Pin the original/comparator revision')
         model=dict(repo=args.model,revision=args.revision)
     else:
         path=Path(args.model);receipt=json.loads((path/'merge-receipt.json').read_text())
@@ -39,7 +39,7 @@ def key(row): return (row['family'],row['id'],row['mode'],row['seed'],row['sampl
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model',required=True);p.add_argument('--revision')
-    p.add_argument('--arm',choices=['base','cpt','lfm3'],required=True)
+    p.add_argument('--arm',choices=['base','cpt','lfm3','original'],required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--phase',choices=['likelihood','profile','generate','score'],required=True)
     p.add_argument('--batch-size',type=int,default=16)
