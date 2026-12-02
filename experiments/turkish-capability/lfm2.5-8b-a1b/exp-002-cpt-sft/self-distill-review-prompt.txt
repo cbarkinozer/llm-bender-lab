@@ -1,0 +1,29 @@
+Repo: C:\Repos\llm-bender-lab
+Paket: C:\Repos\llm-bender-lab\experiments\turkish-capability\lfm2.5-8b-a1b\exp-002-cpt-sft\self-distill-local\original-v01\review-parts
+Paket yalnızca manifest.json, pilot-10.jsonl ve dört parça tamamlandığında hazırdır. Henüz yoksa DUR; model inference başlatma.
+
+Önce AGENTS.md ve docs/dataset-guide.md dosyalarını oku. Bu bir veri düzenleme işi; eğitim, model inference, commit veya push yapma. Kod parçalarını doğrulamak için yerelde çalıştırmak serbest.
+Hedef: eğitim sorularına verilmiş model cevaplarını mümkün olan en az müdahaleyle SFT için kullanılabilir hale getirmek.
+
+ÇALIŞMA SIRASI
+Önce yalnızca pilot-10.jsonl içindeki 10 kaydı incele; pilot-10-reviewed.jsonl ve pilot-10-summary.md üret. Sonra DUR. Kullanıcı çıktıyı bağımsız incelemeye götürecek. Açık onay almadan diğer kayıtlara geçme.
+Onaydan sonra sırayla part-01.jsonl, part-02.jsonl, part-03.jsonl, part-04.jsonl dosyalarını işle; her parça 656 kayıttır. Her parçadan sonra DUR ve geri bildirim bekle.
+Pilot, part-01 içindeki ilk 10 kayıttır. Onaylı pilot düzenlemelerini aynen kullan; tekrar veya çift kayıt üretme. part-01-reviewed.jsonl dosyasının ilk 10 satırı onaylanmış pilot-10-reviewed.jsonl ile birebir aynı olmalı. Dört parça toplam 2624 benzersiz ID içermeli.
+
+DÜZENLEME
+Soruyu, ID'yi, tool şemalarını ve özgün metadata alanlarını değiştirme. Doğru ve anlaşılır cevabı aynen koru. Yalnızca doğruluk, Türkçe, tutarlılık ve açık soru koşulları için gerekli en küçük düzeltmeleri yap. Üslubu ve çözüm yaklaşımını koru; yeniden yazma veya gereksiz açıklama ekleme. Yanlış matematik, kod, tool çağrısı veya uydurma bilgiyi koruma.
+Her cevabın karakter düzeyindeki Levenshtein mesafesi / max(1, özgün cevabın karakter sayısı) <= 0.25 olmalı. Ekleme, silme ve değiştirme dahildir. Hedef %25'e ulaşmak değil, mümkün olan en az değişikliktir.
+Oranı paket klasörüne koyacağın review_ratio.py ile hesapla: saf Levenshtein, Python str (Unicode code point) üzerinde. NFC, strip, boşluk, satır sonu veya başka normalizasyon yapma. edit_distance ve edit_ratio scriptin çıktısı olsun; elle yazma.
+original_answer alanını değiştirme; edited_answer ayrı alanda olsun. Özel model tokenlarını ve düşünce/tool sınırlarını koru. Görünür cevabı düzeltmek için gerekçelendirmeye gereksiz dokunma. Oranı tam original_answer ve edited_answer üzerinde hesapla. Metni kısaltarak veya normalize ederek oranı düşürmeye çalışma.
+Cevap bütçe içinde doğru hale gelmiyorsa needs_rewrite olarak işaretle, edited_answer=null yap ve gerekçeyi belirt. Boş, yarım, token sınırında kesilmiş veya kapanmamış düşünce içeren cevapları uydurarak tamamlama; needs_rewrite olarak ayır. Emin değilsen needs_rewrite seç; tahminle doğru kabul etme.
+Tool çağrılarını şemaya karşı, kodu ve hesapları doğruluk açısından kontrol et. Yapılamayan doğrulamayı açıkça yaz. Yapmadığın kontrolü yapılmış gibi gösterme.
+
+ÇIKTI VE DOĞRULAMA
+Girdi dosyalarını değiştirme. Özgün alanları birebir koru. Girdide zaten status=unreviewed bulunduğundan onu da koru; karar için yeni review_status (keep/edit/needs_rewrite) alanını kullan. Diğer ek alanlar: edited_answer, edit_distance, edit_ratio, reason, checks.
+keep için edited_answer=original_answer, edit_distance=0, edit_ratio=0 olmalı. needs_rewrite için edited_answer=null, edit_distance=null, edit_ratio=null olmalı. review_status=edit için edit_distance > 0 ve edit_ratio <= 0.25 olmalı. Mesafesi 0 olan satır keep olarak etiketlenmeli.
+reason kısa ve Türkçe olsun: ne değişti ve neden. keep için "doğru, değişiklik gerekmedi" yeterlidir. checks yapılan ve yapılamayan kontrolleri göstersin; örneğin "aritmetik elle kontrol edildi", "kod çalıştırıldı: geçti", "tool çağrısı şemaya karşı doğrulandı", "olgusal iddia doğrulanamadı".
+UTF-8 (BOM yok), LF ve json.dumps(ensure_ascii=False) kullan. Sonraki dosyalar part-01-reviewed.jsonl ve part-01-summary.md biçiminde adlandırılmalı.
+Çıktıyı yazdıktan sonra dosyayı baştan okuyan doğrulama çalıştır: satır sayısı ve sırası girişle aynı mı, özgün alanlar birebir korunmuş mu, oranlar yeniden hesaplandığında aynı mı, edit mesafeleri > 0 ve oranları <= 0.25 mi, mesafesi 0 olan satırlar keep olarak etiketlenmiş mi, keep mesafeleri 0 mı, needs_rewrite edited_answer alanları null mı? İhlal varsa açık hata ver; sessizce düzeltme veya atlama yapma.
+Özette toplamları, sorunları ve yapılmış/yapılamamış kontrolleri belirt. Benchmark/test verisi ekleme. Eğitim veya otomatik birleştirme başlatma.
+Yeni yazdığın açıklama ve dosya adlarında belirli bir AI aracı veya model adı kullanma; "AI incelemesi" yaz. Bu kural özgün teacher_model gibi provenance alanlarını silme veya değiştirme izni değildir. İnsan incelemesi diye etiketleme.
+Pilot bitince DUR: review_status dağılımını, her satırın ID / review_status / edit_ratio değerlerini, edit ve needs_rewrite gerekçelerini ve oluşturulan dosyaların tam yollarını raporla. Kullanıcı oranları bağımsız scriptle yeniden hesaplayacak ve düzenlemeleri tek tek inceletecek.
