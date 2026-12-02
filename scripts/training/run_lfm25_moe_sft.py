@@ -151,7 +151,8 @@ def main():
         # Use the proven eager generation path; no Unsloth static-cache wrapper.
         import types
         from transformers.generation import GenerationMixin
-        model.generate = types.MethodType(GenerationMixin.generate,model)
+        generation_model = model.get_base_model() if isinstance(model,PeftModel) else model
+        generation_model.generate = types.MethodType(GenerationMixin.generate,generation_model)
         model.eval()
         model.generation_config.cache_implementation = 'dynamic'
         from lfm25_moe_quality import run_quality_suite
@@ -243,7 +244,8 @@ def main():
     if a.mode == 'smoke':
         import types
         from transformers.generation import GenerationMixin
-        model.generate = types.MethodType(GenerationMixin.generate,model)
+        generation_model = model.get_base_model()
+        generation_model.generate = types.MethodType(GenerationMixin.generate,generation_model)
         model.generation_config.cache_implementation = 'dynamic'
         generated = model.generate(**probe,max_new_tokens=16,do_sample=False,use_cache=True)
         if generated.shape[1] <= probe['input_ids'].shape[1]:
