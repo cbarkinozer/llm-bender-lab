@@ -73,3 +73,23 @@ generate separate responses to the original training questions for local editing
 Answers produced by original LiquidAI for CPT-initialized training are teacher
 distillation; call it self-distillation only when the teacher lineage warrants
 that label, and always record the exact teacher checkpoint and subsequent edits.
+
+## Training finished; export gate failed
+
+Direct SFT completed at 09:13:36 UTC after starting at 09:02:22; CPT SFT
+completed at 09:25:35 after starting at 09:13:36. Both passed their completed
+training receipts and exact adapter save/reload checks. Receipts are also copied
+to local ignored results directories.
+
+The subsequent direct-arm BF16 merge failed its predeclared probe gate, so no
+merged export was accepted and the vLLM profile/full benchmarks never started.
+Probe RMS differences were 1.57746, 0.20825 and 0.21878, with a changed top-1 on
+the second probe. The failure log remains `/workspace/lfm25-sft/merge-base.log`.
+Adapter metadata explicitly declares rank-major expert B layout.
+
+A separate diagnostic with `UNSLOTH_MOE_LORA_MERGED=1` also failed the unchanged
+gate (RMS 0.49552, 0.21380, 0.08375). This is not a validated solution or a
+production export. A native HF/PEFT CPU FP32 reference diagnostic is running to
+separate merge arithmetic/layout from BF16 and patched-forward differences.
+Its log is `/workspace/lfm25-sft/diagnose-native-merge.log`. Do not loosen the
+gate or publish scores until the discrepancy is understood and documented.
