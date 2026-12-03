@@ -34,6 +34,7 @@ def main():
     p.add_argument('--resume-from-checkpoint', type=Path)
     p.add_argument('--protocol', choices=['legacy','paired-card-v01'], default='legacy')
     p.add_argument('--arm', choices=['base','cpt'], default='cpt')
+    p.add_argument('--exp', type=Path, default=EXP, help='Experiment directory (config, data-local, results-local)')
     a = p.parse_args()
     if Path(a.run_id).name != a.run_id or a.run_id in ('.','..'):
         p.error('run-id must be a directory name')
@@ -41,18 +42,19 @@ def main():
         p.error('evaluate requires --adapter')
     if a.resume_from_checkpoint and a.mode != 'train':
         p.error('Only train can resume')
-    cfg = read(EXP/'config.json')
+    exp = (a.exp if a.exp.is_absolute() else ROOT/a.exp).resolve()
+    cfg = read(exp/'config.json')
     if not (ROOT/'.git').exists():
         for name, expected in read(ROOT/'SOURCE-BUNDLE.json')['files'].items():
             if digest(ROOT/name) != expected:
                 raise ValueError('Launch bundle modified: '+name)
     t = cfg['training']
-    data = EXP/'data-local'
+    data = exp/'data-local'
     manifest = read(data/'manifest.json')
-    review = read(EXP/'sample-review.json')
+    review = read(exp/'sample-review.json')
     if review['status'] != 'inspected' or review['rendered_review_sha256'] != manifest['files']['rendered-review.json']:
         raise ValueError('Need the matching rendered sample review')
-    if manifest['config_sha256'] != digest(EXP/'config.json'):
+    if manifest['config_sha256'] != digest(exp/'config.json'):
         raise ValueError('Rebuild data audit after config changes')
     for name, expected in manifest['files'].items():
         if digest(data/name) != expected:
@@ -60,14 +62,15 @@ def main():
     if a.protocol == 'legacy' and a.arm != 'cpt':
         p.error('The base arm requires paired-card-v01')
     if a.protocol == 'paired-card-v01':
-        cfg['paired_protocol'] = read(EXP/'paired-card-v01.json')
+        cfg['paired_protocol'] = read(exp/'paired-card-v01.json')
         cfg['initialization_arm'] = a.arm
         cfg['tracking'] = dict(cfg['tracking'],run_name=cfg['tracking']['run_name']+'-'+a.arm)
     environment = {n:metadata.version(n) for n in ['torch','transformers','peft','trl','unsloth','unsloth_zoo','bitsandbytes','datasets']}
     environment['gpu_driver'] = subprocess.check_output(['nvidia-smi','--query-gpu=name,driver_version,memory.total',
         '--format=csv,noheader'],text=True).strip()
     sources = {str(f.relative_to(ROOT)):digest(f) for f in [Path(__file__), ROOT/'scripts/training/run_lfm25_moe_cpt.py',
-        ROOT/'scripts/datasets/prepare_lfm25_moe_sft.py', ROOT/'scripts/evaluation/lfm25_moe_quality.py',
+        ROOT/'scripts/datasets/prepare_lfm25_moe_sft.py', ROOT/'scripts/datasets/prepare_lfm25_selfdistill_sft.py',
+        ROOT/'scripts/evaluation/lfm25_moe_quality.py',
         ROOT/'scripts/evaluation/score_cetvel_generation.py', ROOT/'scripts/evaluation/score_lfm3_writing_probe.py']}
     if a.protocol != 'legacy':
         for name in ['lfm25_card_suite.py','lfm3_belebele_eval.py','lfm3_guard_eval.py','lfm3_eval_v2_scoring.py']:
@@ -75,7 +78,7 @@ def main():
             sources[str(f.relative_to(ROOT))] = digest(f)
     identity = hashlib.sha256(json.dumps(dict(config=cfg, data=manifest, review=review, environment=environment, sources=sources,
         precision=a.precision),sort_keys=True).encode()).hexdigest()
-    runs = EXP/'results-local'/a.precision if a.protocol == 'legacy' else EXP/'results-local'/a.protocol/a.arm/a.precision
+    runs = exp/'results-local'/a.precision if a.protocol == 'legacy' else exp/'results-local'/a.protocol/a.arm/a.precision
     if a.mode == 'train':
         for mode in ['smoke','tiny-overfit','benchmark','baseline']:
             receipts = [read(f) for f in (runs/mode).glob('*/receipt.json')]

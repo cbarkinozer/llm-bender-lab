@@ -5,6 +5,8 @@ Status: both paired BF16 SFT arms completed (328 updates each). Native base expo
 The older preparation sections below describe the initial plan; current paired
 execution and amendments take precedence. See
 `paired-execution-20261202.md` for current execution and export decisions.
+The CPT-only self-distillation follow-up is `../exp-003-selfdistill-sft`; it reuses this
+experiment's recipe, protocol and screen results as its reference.
 
 Question: does one epoch on the final LFM3 SFT pack restore instruction responses
 after MoE CPT while retaining its Turkish grammar gain? Compare the CPT parent,

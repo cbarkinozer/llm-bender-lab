@@ -1,0 +1,112 @@
+{
+  "version": "paired-card-v01",
+  "source_model_card": "cbarkinozer/LFM3-1.7B-Turkish-SFT@97ca99c8215320058bd46d02e0d62f21fd54988f",
+  "hypothesis": "Effect of existing CPT initialization on the same subsequent SFT recipe",
+  "packets": {
+    "turblimp": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/exp-000-baseline/data-local/turblimp-1600.jsonl",
+      "sha256": "59b083e817ddafafe15b42bb3a31fc99d2abff3876f41370c44f47d390b918d0",
+      "rows": 1600
+    },
+    "belebele_eng_Latn": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/source-cache/belebele-eng_Latn.jsonl",
+      "sha256": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+      "rows": 900
+    },
+    "belebele_tur_Latn": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/source-cache/belebele-tur_Latn.jsonl",
+      "sha256": "0a592307498d7999eb7be60b7ac3a037545b6ce400f85c61bdb1b88b790e4567",
+      "rows": 900
+    },
+    "math152": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/data-local/math-pairs.jsonl",
+      "sha256": "f2cfae2ca34873f9ac8e26d4eb4f9a34e2e5af519c5e01e2a5af2bdb857d900f",
+      "rows": 304
+    },
+    "math_final": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/exp-021-sft-core-pack-v2/results-local/x-extras/sft-core/prompts-render-final.jsonl",
+      "sha256": "cde74b8fbc163c0864b655b61a112bc5bdc693bb726a5fda9bcc9cede97987b7",
+      "rows": 200
+    },
+    "tools": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/data-local/toolcall-pairs.jsonl",
+      "sha256": "3ef139926fae612a26071a9aaeb3944e260a00a0e3b3abadba72369c4450ce80",
+      "rows": 160
+    },
+    "writing": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/writing-prompts-tr.jsonl",
+      "sha256": "5bbe6f58c38f018fc3b779a572de844289e41de27474452acd1c02beb4a425e4",
+      "rows": 40
+    },
+    "ifeval_subset": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-guard/ifeval.jsonl",
+      "sha256": "dc23b0db1f3ca7e179beabb9108a13197a7e44294aa006c9b17d474ff4fec2b2",
+      "rows": 270
+    },
+    "ifeval_rest": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-guard/ifeval-rest.jsonl",
+      "sha256": "0639582c501b4f05ae2f24f9e75da05f7f0e2219691034d85431db6763f7df3b",
+      "rows": 271
+    },
+    "humaneval": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-guard/humaneval.jsonl",
+      "sha256": "7a8492f441d4f653776bb38173b47b7bfc6698ba99eb0e0790e36d4b0cc1641e",
+      "rows": 164
+    },
+    "generation_jobs": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-jobs.jsonl",
+      "sha256": "3d79c63b0ad463d9dd94570eba17552424d2f21a34a26b062b6ee71b974a9810",
+      "rows": 2747
+    }
+  },
+  "vendor_files": {
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+    "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/data-local/card-vendor/instruction_following_eval/requirements.txt": "1b1716c9ac21b9cc2bd0d7354ed8f7b6982ccf35598529601a7c08508acec94a"
+  },
+  "vendor_revision": "e6890f85757dd84e27ca6df2dd30651dafad28e0",
+  "fresh_adapter": {
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "out_proj",
+      "in_proj",
+      "w1",
+      "w2",
+      "w3"
+    ],
+    "target_parameters": [
+      "feed_forward.experts.gate_up_proj",
+      "feed_forward.experts.down_proj"
+    ]
+  },
+  "baseline": "Full TurBLiMP and Belebele likelihood before training; generation suite after training for both final arms and LFM3",
+  "mode_policy": "LFM3 native enable_thinking; MoE on=native prompt, off=explicit empty-think prefill, recorded as a separate intervention, not a native toggle",
+  "sampling": {
+    "general": {
+      "temperature": 0.1,
+      "top_k": 50,
+      "top_p": 1.0,
+      "repetition_penalty": 1.1
+    },
+    "math": {
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "repetition_penalty": 1.0
+    }
+  },
+  "limitations": [
+    "Freshly sampled HF generations are not numerically identical to historical vLLM generations",
+    "Four final-test samples use four explicit seeds, not historical vLLM n=4 RNG streams",
+    "Belebele uses all A-D first-token logits, instead of historical top-20 token extraction",
+    "Writing needs blinded AI/manual ratings; constraint checks are not naturalness",
+    "No causal model-size/MoE claim; single training seed",
+    "Exact-prompt leakage screen plus inherited source splits; no semantic contamination guarantee"
+  ],
+  "exact_prompt_overlap": [],
+  "generation_count": 2747
+}

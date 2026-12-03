@@ -1,0 +1,114 @@
+{
+  "experiment": "exp-003-selfdistill-sft",
+  "parent_experiment": "exp-002-cpt-sft (CPT arm)",
+  "status": "ready",
+  "what_changed": "Training data only: reviewed LFM2.5 self-distill targets replace the LFM3 exp-021 targets. Recipe, parent adapter, protocol and evaluation are unchanged.",
+  "model": {
+    "repo": "LiquidAI/LFM2.5-8B-A1B",
+    "revision": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3",
+    "architecture": "Lfm2MoeForCausalLM",
+    "expected_expert_tensors": 44,
+    "quantization": "bitsandbytes NF4 including fused experts",
+    "compute_dtype": "bfloat16"
+  },
+  "upstream_commits": {
+    "unsloth": "119d89cdacdde2d515b5dbad19a309c38e624f1c",
+    "unsloth_zoo": "fc41a2466be324eb86b866dd4d04b2f8960a5024"
+  },
+  "parent": {
+    "repo": "cbarkinozer/LFM2.5-8B-A1B-Turkish-CPT",
+    "revision": "7ee70224d16c7921075cb4d8300b9afd4a0b63ed",
+    "adapter_sha256": "df3d79b5232b8ee8bf62d1754e0c22256297d2aac4c1e12325d86d91ffd734fe"
+  },
+  "training": {
+    "initialization": "Continue the CPT adapter with a fresh optimizer, never resume CPT optimizer state",
+    "epochs": 1,
+    "learning_rate": 0.0002,
+    "scheduler": "linear",
+    "warmup_steps": 5,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "max_length": 8192,
+    "optimizer": "adamw_8bit",
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "seed": 3407,
+    "packing": false,
+    "loss": "completion-only including thinking, native tool call and EOS",
+    "lora_rank": 32,
+    "lora_alpha": 16,
+    "use_rslora": true,
+    "save_steps": 100
+  },
+  "evaluation": {
+    "primary": "Matched NF4 before/after CETVEL500 task metrics, cleaned TurBLiMP1600 and blind Turkish writing review; separate held-out source NLL",
+    "baseline": "--mode baseline records pretraining held-out NLL and frozen chat probes",
+    "supporting": "Same five Turkish/English chat probes; no model-card benchmark suite",
+    "regression": "Frozen Turkish/English instruction, arithmetic and structured-output probes; qualitative only",
+    "max_new_tokens": 4096,
+    "do_sample": true,
+    "limitations": [
+      "Exploratory single-seed self-distillation from the original LFM2.5 instruct checkpoint into the CPT adapter",
+      "Data change also changes row count (1831 vs 2624) and category mix; not a target-source-only ablation"
+    ],
+    "generation": {
+      "do_sample": true,
+      "temperature": 0.2,
+      "top_k": 80,
+      "top_p": 1.0,
+      "repetition_penalty": 1.05,
+      "max_new_tokens": 4096,
+      "seed": 3407
+    },
+    "context_length": 12288,
+    "packets": {
+      "cetvel": {
+        "path": "experiments/turkish-capability/lfm3-1.7b/exp-000-baseline/data-local/questions-500.jsonl",
+        "sha256": "2ccd068e8f95259083f0f5c30853d414801b9e06e9790bcf936b471467c46b93",
+        "rows": 500
+      },
+      "turblimp": {
+        "path": "experiments/turkish-capability/lfm3-1.7b/exp-000-baseline/data-local/turblimp-1600.jsonl",
+        "sha256": "59b083e817ddafafe15b42bb3a31fc99d2abff3876f41370c44f47d390b918d0",
+        "rows": 1600
+      },
+      "writing": {
+        "path": "experiments/turkish-capability/lfm3-1.7b/eval-v2/writing-prompts-tr.jsonl",
+        "sha256": "5bbe6f58c38f018fc3b779a572de844289e41de27474452acd1c02beb4a425e4",
+        "rows": 40
+      }
+    },
+    "execution": "Eager dynamic-cache generation; Unsloth static generation and compilation disabled for evaluation only"
+  },
+  "tracking": {
+    "project": "lfm25-moe-turkish-sft",
+    "run_name": "lfm25-8b-a1b-sft-cpt-r32-rs-lr2e4-seq8192-selfdistill1831-s3407"
+  },
+  "comparator": {
+    "repo": "cbarkinozer/LFM3-1.7B-Turkish-SFT",
+    "revision": "97ca99c8215320058bd46d02e0d62f21fd54988f"
+  },
+  "data": {
+    "source": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/self-distill-local/original-v01/merged-v01/train.jsonl",
+    "source_sha256": "472595c5692fee49b60abce78173f45327c00fdd353861bd85be1b6cfabcdab5",
+    "rows": 1831,
+    "languages": {
+      "en": 1595,
+      "tr": 236
+    },
+    "teacher": {
+      "repo": "LiquidAI/LFM2.5-8B-A1B",
+      "revision": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3"
+    },
+    "prompts": "Same exp-021 training prompts (subset whose answers passed review)",
+    "builder": "scripts/datasets/prepare_lfm25_selfdistill_sft.py"
+  },
+  "screen_protocol": {
+    "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/paired-card-screen-100-v01.json",
+    "reference_results": {
+      "original": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/results-local/paired-card-v01/card-screen-100-v01/original",
+      "exp002-cpt": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/results-local/paired-card-v01/card-screen-100-v01/cpt-native"
+    },
+    "note": "Same 540 screening requests, vLLM backend and settings as the exp-002 four-arm screen; references are completed exp-002 results"
+  }
+}

@@ -20,7 +20,9 @@ def main():
     a=p.parse_args()
     receipt=json.loads((a.adapter.parent/'receipt.json').read_text())
     manifest=json.loads((a.adapter.parent/'run-manifest.json').read_text())
-    if not receipt['passed'] or manifest['precision']!='bf16' or receipt['gradients']['steps']!=328:
+    # Planned one-epoch updates come from the receipt (exp-002: 328), not a fixed constant.
+    if (not receipt['passed'] or manifest['precision']!='bf16' or '--mode' not in manifest['argv']
+            or manifest['argv'][manifest['argv'].index('--mode')+1]!='train' or receipt['gradients']['steps']!=receipt['optimizer_steps']):
         raise ValueError('Need completed one-epoch BF16 training, not a diagnostic adapter')
     for name,expected in receipt['adapter_files'].items():
         if sha(a.adapter/name)!=expected: raise ValueError('Adapter changed: '+name)

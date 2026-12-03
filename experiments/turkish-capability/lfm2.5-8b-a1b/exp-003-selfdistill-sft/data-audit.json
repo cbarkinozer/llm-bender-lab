@@ -1,0 +1,70 @@
+{
+  "status": "cpu-audited",
+  "rows": 1831,
+  "source": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/self-distill-local/original-v01/merged-v01/train.jsonl",
+  "source_sha256": "472595c5692fee49b60abce78173f45327c00fdd353861bd85be1b6cfabcdab5",
+  "source_provenance_sha256": "b0690c033b03d669b488b378e2369ae212702fe274b56adb88b8f39ac049e812",
+  "source_manifest_sha256": "59fd95f73793a499fd1e58f69cefad87539584d5f6b0d01b9b7f7e301b1890aa",
+  "source_passes": {
+    "review-v01": 1659,
+    "think-fix-v03": 106,
+    "repair-v02": 66
+  },
+  "builder_sha256": "8707502faf46159509fb429e66c22a9465e4dae9149b0b33c324ef139924edbb",
+  "helper_builder_sha256": "ca9415d6db323da37d11044c67b26e1762fda20a254c371240f473462440ac60",
+  "config_sha256": "8c8bad8cc27a1dfcc32ce6163acce481f5c6ccfe6289a5d6fbdad737b91621e5",
+  "transformers_version": "5.25.0",
+  "files": {
+    "native-train.jsonl": "28e86c0b1b98e25b32ee247724e9193423446a1ce0faeceba15a5d6de684055b",
+    "tokenized-train.jsonl": "cf5f3e3f8b24df748591b673b63f992d688d7ddc64863d044e4042ab30b36ba1",
+    "rendered-review.json": "4f437b7748f514a590f406c28781e5d85b03ab74786d79dbe332aa5381819326"
+  },
+  "tokenizer_files": {
+    "adapter_config.json": "02cab5e551def5329acda706c1e79c30417410637f5b7ac017be929fdbad4014",
+    "adapter_model.safetensors": "df3d79b5232b8ee8bf62d1754e0c22256297d2aac4c1e12325d86d91ffd734fe",
+    "chat_template.jinja": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+    "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+    "NOTICE": "9730fb317429c2ecb69f0069b9c2b5add687bcd5cdfe9ae66d734ccc64a65d41",
+    "README.md": "f972ee51ecbc43eae5f2971568fde09634f81196cfe3057d3f966fdff69f629c",
+    "SHA256SUMS": "78364b6e163301135c37dc9a6e106acc1c6213bc60c6689a9177397be84ab6a3",
+    "tokenizer.json": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41",
+    "tokenizer_config.json": "c88ee540fdf37ce2493b5ae276214c0fb81eda7084a9805b1c66d6fc7a156792"
+  },
+  "template_sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+  "eos_id": 124900,
+  "pad_id": 124893,
+  "categories": {
+    "code": 211,
+    "en_general": 196,
+    "math": 1107,
+    "tool": 290,
+    "tr_general": 21,
+    "tr_email": 6
+  },
+  "languages": {
+    "en": 1595,
+    "tr": 236
+  },
+  "tool_rows": 290,
+  "tool_calls": 290,
+  "rows_without_thinking": 59,
+  "lengths": {
+    "0": 57,
+    "50": 485,
+    "90": 1112,
+    "95": 1392,
+    "99": 2375,
+    "100": 4471
+  },
+  "input_tokens": 1123811,
+  "supervised_tokens": 935843,
+  "truncation": 0,
+  "packing": false,
+  "protected_packets": {
+    "cetvel": "2ccd068e8f95259083f0f5c30853d414801b9e06e9790bcf936b471467c46b93",
+    "turblimp": "59b083e817ddafafe15b42bb3a31fc99d2abff3876f41370c44f47d390b918d0",
+    "writing": "5bbe6f58c38f018fc3b779a572de844289e41de27474452acd1c02beb4a425e4"
+  },
+  "overlap_hits": [],
+  "limitations": "Targets are the original LFM2.5-8B-A1B instruct answers, minimally edited in an AI-assisted review; rows the review could not repair are excluded, so Turkish prose is thin (most Turkish rows are math). 13-word/exact prompt overlap checks miss semantic paraphrases and short overlaps."
+}

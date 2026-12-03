@@ -1,0 +1,14 @@
+{
+  "status": "inspected",
+  "reviewer": "AI assistant; not human review",
+  "scope": "All 8 rendered examples (first/last row plus the first row of each category/language group); full-row automated template, mask, EOS, native tool and verbatim-target checks",
+  "rendered_review_sha256": "4f437b7748f514a590f406c28781e5d85b03ab74786d79dbe332aa5381819326",
+  "observations": [
+    "Native BOS/ChatML prompt; supervised target ends with im_end and the template newline",
+    "Every rendered target equals the reviewed approved answer plus the template newline (checked on all 1831 rows, not only these 8)",
+    "Tool schema rendered in the system turn; tool target is the model's own native pythonic call, no LFM3 XML",
+    "Reasoning stays in think blocks; on Turkish prompts the model's native reasoning is mostly English while the visible answer is Turkish",
+    "mail-022 is a valid but minimal one-sentence petition; its reasoning misreads 'dilekce' as 'sentence' (kept after review as acceptable)"
+  ],
+  "limitations": "Did not rereview factual correctness of all 1831 targets here; correctness relies on the earlier AI-assisted review passes recorded in the self-distill manifests"
+}
