@@ -32,6 +32,11 @@ def compact(task: str, s: dict) -> dict:
     if "target" in s:
         row["target"] = s["target"] if isinstance(s["target"], (int, str)) else str(s["target"])
     fr = s.get("filtered_resps") or s.get("resps")
+    if task == "ifeval":
+        row["response"] = fr[0] if isinstance(fr[0], str) else str(fr[0])
+        for k in ("prompt_level_strict_acc", "inst_level_strict_acc", "prompt_level_loose_acc", "inst_level_loose_acc"):
+            row[k] = s.get(k)
+        return row
     if task == "wikitext":
         row["word_perplexity"] = s.get("word_perplexity")  # (loglik, n_words)
         row["byte_perplexity"] = s.get("byte_perplexity")
@@ -69,14 +74,15 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--tag", default=None, help="results subfolder; default eval-v1-<n>shot[-limitN]-<dtype>-<device>")
+    ap.add_argument("--chat", action="store_true", help="apply chat template, thinking disabled (IFEval)")
     args = ap.parse_args()
 
     from lm_eval import simple_evaluate
     from lm_eval.models.huggingface import HFLM
 
     arms = load_arms(args.model_dir)
-    tag = args.tag or (f"eval-v1-{args.num_fewshot}shot" + (f"-limit{args.limit}" if args.limit else "")
-                       + f"-{args.dtype}-{args.device.split(':')[0]}")
+    tag = args.tag or (f"eval-v1-{args.num_fewshot}shot" + ("-chat" if args.chat else "")
+                       + (f"-limit{args.limit}" if args.limit else "") + f"-{args.dtype}-{args.device.split(':')[0]}")
     out = args.model_dir / "results" / "eval" / tag / args.arm
     out.mkdir(parents=True, exist_ok=True)
 
@@ -85,12 +91,13 @@ def main() -> None:
     model, manifest = load_arm_model(arms, args.arm, args.workdir, DTYPES[args.dtype], args.device)
     t_load = time.perf_counter() - t_load
     tok = AutoTokenizer.from_pretrained(source_snapshot(arms))
-    lm = HFLM(pretrained=model, tokenizer=tok, batch_size=args.batch_size, max_length=MAX_LENGTH, device=args.device)
+    lm = HFLM(pretrained=model, tokenizer=tok, batch_size=args.batch_size, max_length=MAX_LENGTH, device=args.device,
+              **({"enable_thinking": False} if args.chat else {}))
     if args.device.startswith("cuda"):
         torch.cuda.reset_peak_memory_stats()
 
     metrics: dict = {"arm": args.arm, "spec": arms["arms"][args.arm], "base_model": arms["base_model"], "tag": tag,
-                     "num_fewshot": args.num_fewshot, "limit": args.limit, "dtype": args.dtype,
+                     "num_fewshot": args.num_fewshot, "limit": args.limit, "dtype": args.dtype, "chat": args.chat,
                      "device": args.device, "batch_size": args.batch_size, "max_length": MAX_LENGTH, "seed": SEED,
                      "load_seconds": round(t_load, 1), "tasks": {}, "task_hashes": {},
                      "checkpoint_manifest": None if manifest is None else
@@ -99,7 +106,7 @@ def main() -> None:
     for task in args.tasks:
         t0 = time.perf_counter()
         res = simple_evaluate(model=lm, tasks=[task], num_fewshot=args.num_fewshot, limit=args.limit,
-                              log_samples=True, random_seed=SEED, numpy_random_seed=SEED, torch_random_seed=SEED,
+                              log_samples=True, apply_chat_template=args.chat, random_seed=SEED, numpy_random_seed=SEED, torch_random_seed=SEED,
                               fewshot_random_seed=SEED, bootstrap_iters=0)
         dt = time.perf_counter() - t0
         r = {k.split(",")[0]: v for k, v in res["results"][task].items() if "," in k and "stderr" not in k}

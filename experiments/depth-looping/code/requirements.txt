@@ -1,0 +1,18 @@
+# depth-looping environment (local validation venv 2026-12-02). torch is installed separately from the cu126 index:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+transformers==5.25.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.5.0
+accelerate==1.16.0
+lm_eval==0.4.11
+datasets==5.2.0
+evaluate==0.4.6
+pyarrow==26.0.1
+PyYAML==6.0.4
+numpy==2.5.5
+scipy==1.18.1
+nltk==3.10.4
+# IFEval scorer deps (not in the local venv; versions recorded by the pod's pip freeze)
+langdetect
+immutabledict

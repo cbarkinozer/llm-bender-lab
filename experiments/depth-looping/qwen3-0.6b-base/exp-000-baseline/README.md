@@ -14,4 +14,7 @@ None (baseline). If R0 misses the published baseline by more than 1 pp, stop and
 Qwen/Qwen3-0.6B-Base @ `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`.
 
 ## Results
-Not run. A partial probe (200 ARC-E items, GPU fp32, interrupted) is not a result and was not committed.
+Replication gate passed (Vast RTX 4090, fp32, lm-eval 0.4.11, batch 16, 2026-12-02): R0 ARC-Easy 0-shot
+acc **65.32**, acc_norm **57.95** (n = 2376). These match loop-lab's fp32 baseline exactly and are within 0.2 pp
+of the original post. The full 0-shot suite was interrupted when the pod was released; raw logs and partial
+outputs are archived outside the repo (`llm-artifacts/depth-looping/pod-run-20261202/`).

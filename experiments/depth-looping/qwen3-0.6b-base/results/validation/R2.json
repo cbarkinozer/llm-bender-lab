@@ -1,0 +1,47 @@
+{
+  "arm": "R2",
+  "spec": {
+    "start": 12,
+    "end": 15,
+    "passes": 2,
+    "damping": 0.5,
+    "mode": "window",
+    "order": "block",
+    "note": "paper block-mode"
+  },
+  "checks": {
+    "identity_build_bitexact": true,
+    "built_keys_match_expected": true,
+    "built_tensors_bitexact": true,
+    "scaled_tensor_count": true,
+    "no_shared_storage": true,
+    "config_num_layers": true,
+    "loaded_layer_count": true,
+    "loaded_layer_idx_unique": true,
+    "window_wrappers_installed": true,
+    "disabled_reproduces_baseline": true,
+    "loaded_matches_runtime_reference": true,
+    "window_equals_branch_when_undamped": true,
+    "cache_tokens_match": true,
+    "cache_logit_gap_within_tol": true,
+    "source_snapshot_unchanged": true
+  },
+  "observations": {
+    "interval_pattern_consistent": null,
+    "max_abs_disable": 0.0,
+    "max_abs_loaded_vs_runtime": 0.0,
+    "max_abs_window_vs_branch_naive": 0.0,
+    "max_abs_vs_branch_same_alpha": 6.299396514892578,
+    "max_abs_vs_base": 8.12582778930664,
+    "next_token_argmax_agreement_vs_base": 0.9749999940395355,
+    "cache_base": {
+      "token_match": true,
+      "max_abs_logit_gap": 0.00014019012451171875
+    },
+    "cache_arm": {
+      "token_match": true,
+      "max_abs_logit_gap": 0.00012493133544921875
+    }
+  },
+  "passed": true
+}
