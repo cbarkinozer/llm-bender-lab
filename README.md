@@ -4,27 +4,30 @@ A reproducible lab for fine-tuning and specializing language models for targeted
 
 Repository-specific agent instructions live in [AGENTS.md](./AGENTS.md). Operational fine-tuning, dataset, evaluation, experiment, and reproducibility guidance is available under [`docs/`](./docs/).
 
-Turkish response-style SFT phase closed2026-10-04: exp016/F is the selected
-experimental LoRA candidate. [Release guide/model/data cards](docs/publication/README.md)
-and [Turkish journey blog draft](docs/publication/BLOG-TR.md) document the result
-and limitations. [Occam release/verification notes](docs/publication/PRIVATE-UPLOAD-20261005.md)
-record the subsequent adapter/dataset uploads; historical provenance review remains
-distinct from public visibility.
+## Status (2026-12-05)
 
-Current phase (2026-10-31): [task-to-tests thinking SFT on Qwen3.5-4B](experiments/unit-test-generation/qwen3.5-4b/exp-002-task-test-sft/README.md).
-An eight-task format pilot separates explicit application plans from the trained
-task-to-pytest capability. Data expansion toward 100 training tasks and a new
-untouched-model baseline precede training. The owner chose AI-assisted review for
-this utility demo. Prior whole-app candidates and Occam2/Turkish work are preserved;
-no task-level SFT or before/after improvement is claimed.
-The [learning roadmap](docs/post-training-learning-roadmap.md) records the next demos.
+**Active:** [depth-looping](experiments/depth-looping/qwen3.5-0.8b/README.md), training-free
+damped layer looping on Qwen3.5-0.8B with a Qwen3-0.6B-Base replication
+([qwen3-0.6b-base](experiments/depth-looping/qwen3-0.6b-base/README.md)).
 
-Earlier phase (2026-10-05): [Python unit-test generation](experiments/unit-test-generation/qwen3.5-4b/README.md)
-with a local Pi/llama.cpp Q4 baseline on Mac mini M4/24 GB. The current
-[requirements-first protocol](experiments/unit-test-generation/qwen3.5-4b/REQUIREMENTS-FIRST-PROTOCOL.md)
-compares direct-code and test-first generation before separate SFT/GRPO studies.
-Tests are validated and frozen before implementation. Occam improvements
-are deferred; start the next session with [Mac handoff](docs/MAC-MINI-HANDOFF.md).
+**Published:** finished lines are released on the Hugging Face profile
+[cbarkinozer](https://huggingface.co/cbarkinozer) (10 models, 5 datasets). The Hub copies of weights,
+datasets and cards are canonical. This repo keeps the code and experiment write-ups.
+
+| Line | Folder | Hub release |
+|---|---|---|
+| LFM3-1.7B Turkish CPT / SFT | `experiments/turkish-capability/lfm3-1.7b` | LFM3-1.7B-Turkish-CPT, -SFT, -SFT-Dataset |
+| LFM3-1.7B preference/RL | `experiments/preference-rl/lfm3-1.7b` | LFM3-1.7B-Turkish-DPO-Constraint-Following (+Dataset), LFM3-1.7B-GRPO-PhoneTools |
+| LFM2.5-8B-A1B MoE CPT / SFT | `experiments/turkish-capability/lfm2.5-8b-a1b` | LFM2.5-8B-A1B-Turkish-CPT, -SFT, -SFT-Dataset |
+| Reflex decision routing | `experiments/decision-routing` | Reflex-1, MOBILE_ROUTING9 |
+| Qwen3.5-4B response style (Occam) | `experiments/response-style-control/qwen3.5-4b` | Qwen3.5-4B-Turkish-Concise-Lora, Occam-Turkish-Response-SFT |
+
+Reflex-1-GRPO-PhoneRouting and Qwen3.5-0.8B-GRPO-PhoneRouting are on the Hub but have no
+experiment folder in this repo.
+
+**Paused/closed without release:** unit-test generation (`experiments/unit-test-generation`),
+thinking SFT, Adyghe, SWE agent. The [learning roadmap](docs/post-training-learning-roadmap.md)
+lists the remaining method pilots.
 
 ![LLM Bender Lab](./llm-bender-lab.png)
 

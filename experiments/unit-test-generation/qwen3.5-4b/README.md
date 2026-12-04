@@ -185,8 +185,8 @@ memory still need checking. MLX quantization is not interchangeable with GGUF.
 
 ## First deliverables on the Mac
 
-See [TODO](TODO.md), [planned baseline](exp-000-baseline/README.md), and
-[Mac handoff](../../../docs/MAC-MINI-HANDOFF.md). No dataset-size commitment,
+See the [planned baseline](exp-000-baseline/README.md).
+No dataset-size commitment,
 hyperparameters, RL package pin or benchmark score is established yet.
 
 ## References checked 2026-10-05

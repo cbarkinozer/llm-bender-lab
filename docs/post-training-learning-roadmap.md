@@ -255,7 +255,7 @@ noisy or invalid task more efficiently does not create a useful result.
 
 Updated 2026-10-05: the owner explicitly chose **Python unit-test generation**
 as the next task and prefers verifiable-reward RL over another SFT project.
-See `experiments/unit-test-generation/qwen3.5-4b/` and `docs/MAC-MINI-HANDOFF.md`.
+See `experiments/unit-test-generation/qwen3.5-4b/`.
 This changes the next pilot's order; the preference-optimization pilots remain
 planned, not secretly completed or prerequisites for this selected RL pilot.
 
