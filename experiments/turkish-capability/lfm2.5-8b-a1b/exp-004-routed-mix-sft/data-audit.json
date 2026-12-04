@@ -1,0 +1,82 @@
+{
+  "status": "cpu-audited",
+  "rows": 2418,
+  "routing": {
+    "en_selfdistill": 1595,
+    "tr_lfm3": 823,
+    "tr_selfdistill_unused": 236,
+    "en_dropped": 206
+  },
+  "sources": {
+    "lfm3-exp021": {
+      "path": "experiments/turkish-capability/lfm3-1.7b/sft-core-v01/pack-local/lfm3-exp021/train.jsonl",
+      "sha256": "30d0c7852025b7a9d610bbfc5265436b9c8a2db3b026b1bd4efa41164ecad9a4"
+    },
+    "lfm25-selfdistill-merged-v01": {
+      "path": "experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft/self-distill-local/original-v01/merged-v01/train.jsonl",
+      "sha256": "472595c5692fee49b60abce78173f45327c00fdd353861bd85be1b6cfabcdab5",
+      "provenance_sha256": "b0690c033b03d669b488b378e2369ae212702fe274b56adb88b8f39ac049e812",
+      "manifest_sha256": "59fd95f73793a499fd1e58f69cefad87539584d5f6b0d01b9b7f7e301b1890aa"
+    }
+  },
+  "builder_sha256": "214f6d7a4e78399e92d9dda02b9ae9bdedf3c33276f7d6e1d49e4b610fe34de4",
+  "helper_builder_sha256": {
+    "prepare_lfm25_moe_sft.py": "ca9415d6db323da37d11044c67b26e1762fda20a254c371240f473462440ac60",
+    "prepare_lfm25_selfdistill_sft.py": "8707502faf46159509fb429e66c22a9465e4dae9149b0b33c324ef139924edbb"
+  },
+  "config_sha256": "856e58e3fa33c71eddda12db2433cc4b7dbe77738e3694d00b71c1cf5d1ed8d6",
+  "transformers_version": "5.25.0",
+  "files": {
+    "native-train.jsonl": "5f64970adcc9c513488f74a179332cc717b99874c1328b07eb20a3b7925516e7",
+    "tokenized-train.jsonl": "1d66c8663f7fc8a53ef9148bca1a9bdaa766a803047d92dbc9f379193f8ddbf3",
+    "routing.jsonl": "61382138addf88046b91fdb71d49613a69d95522ebce47f3eef8855f2d7f2df7",
+    "rendered-review.json": "25e0249002b401aa88e078092c3f5e819367249fa4393e6d86d3952f30b878da"
+  },
+  "tokenizer_files": {
+    "adapter_config.json": "02cab5e551def5329acda706c1e79c30417410637f5b7ac017be929fdbad4014",
+    "adapter_model.safetensors": "df3d79b5232b8ee8bf62d1754e0c22256297d2aac4c1e12325d86d91ffd734fe",
+    "chat_template.jinja": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+    "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+    "NOTICE": "9730fb317429c2ecb69f0069b9c2b5add687bcd5cdfe9ae66d734ccc64a65d41",
+    "README.md": "f972ee51ecbc43eae5f2971568fde09634f81196cfe3057d3f966fdff69f629c",
+    "SHA256SUMS": "78364b6e163301135c37dc9a6e106acc1c6213bc60c6689a9177397be84ab6a3",
+    "tokenizer.json": "695be7802a0e4b8a81048f0ff5ebb7fc811a0ba5a6be63dbb24deb5a81096f41",
+    "tokenizer_config.json": "c88ee540fdf37ce2493b5ae276214c0fb81eda7084a9805b1c66d6fc7a156792"
+  },
+  "template_sha256": "c5b67247c9f736f6c40eaa91ae1ef27dc67f5b041eedaadb97a1bea5030fb0ff",
+  "eos_id": 124900,
+  "pad_id": 124893,
+  "categories": {
+    "en/math": 898,
+    "en/en_general": 196,
+    "en/code": 211,
+    "tr/math": 686,
+    "en/tool": 290,
+    "tr/tr_general": 57,
+    "tr/tr_email": 80
+  },
+  "tool_rows": 290,
+  "rows_without_thinking": {
+    "lfm3-exp021": 245,
+    "lfm25-selfdistill-merged-v01": 59
+  },
+  "lengths": {
+    "0": 57,
+    "50": 520,
+    "90": 1883,
+    "95": 3036,
+    "99": 5730,
+    "100": 7875
+  },
+  "input_tokens": 2186142,
+  "supervised_tokens": 1940781,
+  "truncation": 0,
+  "packing": false,
+  "protected_packets": {
+    "cetvel": "2ccd068e8f95259083f0f5c30853d414801b9e06e9790bcf936b471467c46b93",
+    "turblimp": "59b083e817ddafafe15b42bb3a31fc99d2abff3876f41370c44f47d390b918d0",
+    "writing": "5bbe6f58c38f018fc3b779a572de844289e41de27474452acd1c02beb4a425e4"
+  },
+  "overlap_hits": [],
+  "limitations": "Targets come from two teachers chosen by prompt language: LFM3-1.7B for all Turkish rows, the original LFM2.5-8B-A1B (reviewed self-distill) for English rows. 206 English prompts without an approved self-distill answer are dropped. 13-word/exact prompt overlap checks miss semantic paraphrases."
+}

@@ -2,7 +2,7 @@
 
 ## Status
 
-`ready`: data built and audited, launch bundle prepared, GPU run not started.
+`completed (not selected)`: trained and screened on 2026-12-04; exp-004 was chosen for the full card and release.
 
 ## Goal
 
@@ -106,15 +106,31 @@ Limits of these results:
 
 ## Results
 
-Pending.
+GPU run on one RTX 4090 (2026-12-04): 229 updates, mean training loss 0.42. Screen (tool rows rescored with the dotted-name fix),
+against `original` and `exp002-cpt`:
+
+| Benchmark | original | exp002-cpt | exp-003 |
+|---|---:|---:|---:|
+| TurBLiMP | 67.6 | 78.4 | 74.6 |
+| Belebele TR / EN | 28 / 58 | 40 / 60 | 24 / 68 |
+| math152 TR | 41 | 54 | 49 |
+| TR GSM / EN GSM | 30 / 90 | 54 / 94 | 40 / 86 |
+| Tool TR / EN | 60 / 86 | 56 / 90 | 76 / 92 |
+| HumanEval on / off | 80 / 74 | 74 / 62 | 78 / 74 |
+| IFEval on / off | 86 / 74 | 80 / 72 | 80 / 70 |
+
+The full-card run was started and stopped at 272/2,747 by the owner's decision in favour of exp-004 (`run-full-card.sh` is kept; the
+run is resumable).
 
 ## Regressions
 
-Pending.
+Belebele TR below the original (24 vs 28, 50 items) and Turkish GSM well below exp002-cpt.
 
 ## Conclusion
 
-Pending.
+Self-distillation kept the original's skills best (HumanEval off 74, Turkish tool calls 76, no unfinished Turkish reasoning) but did
+not add Turkish reading: the original LFM2.5 produced only 236 acceptable Turkish answers. This led to exp-004, which takes the
+Turkish targets from LFM3 and keeps these English targets.
 
 ## Next Step
 

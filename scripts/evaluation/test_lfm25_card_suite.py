@@ -7,6 +7,12 @@ class Controls(unittest.TestCase):
         calls=native_calls("<|tool_call_start|>[f(x=2, y=True), g(items=['a', 3])]<|tool_call_end|>")
         self.assertEqual(calls,[('f',{'x':2,'y':True}),('g',{'items':['a',3]})])
 
+    def test_dotted_tool_names(self):
+        calls=native_calls('<|tool_call_start|>[finance.loan.calc(rate=0.05)]<|tool_call_end|>')
+        self.assertEqual(calls,[('finance.loan.calc',{'rate':0.05})])
+        with self.assertRaises(ValueError):
+            native_calls('<|tool_call_start|>[x[0].calc(rate=1)]<|tool_call_end|>')
+
     def test_code_and_expansion_rejected(self):
         for body in ["[__import__('os').system(command='id')]","[f(x=evil())]","[f(**args)]","[f(x=1,x=2)]"]:
             with self.assertRaises((ValueError,SyntaxError)):

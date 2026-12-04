@@ -1,0 +1,14 @@
+{
+  "status": "inspected",
+  "reviewer": "AI assistant; not human review",
+  "scope": "All 8 rendered examples (first/last row plus the first row of each category/language group); full-row automated check that every one of the 2418 native and tokenized rows (input ids and labels) is identical to the same id in exp-002 (Turkish, LFM3 targets) or exp-003 (English, self-distill targets)",
+  "rendered_review_sha256": "25e0249002b401aa88e078092c3f5e819367249fa4393e6d86d3952f30b878da",
+  "observations": [
+    "Native BOS/ChatML prompt; supervised target ends with im_end and the template newline",
+    "English rows render the reviewed LFM2.5 answers verbatim, including native pythonic tool calls; all 290 tool rows are English self-distill rows, so there is one tool-call style",
+    "Turkish math rows use LFM3 targets whose reasoning is mostly English, written as '<think>We need...' without the newline LFM2.5 puts after <think>",
+    "Turkish general/email rows from LFM3 have no reasoning block (245 Turkish rows without thinking, as in exp-002); 59 English self-distill rows also have none",
+    "Two teacher styles now coexist and are split by prompt language"
+  ],
+  "limitations": "Did not rereview the correctness of targets here; it relies on the exp-021 pack audits (Turkish rows) and the AI-assisted self-distill review passes (English rows)"
+}

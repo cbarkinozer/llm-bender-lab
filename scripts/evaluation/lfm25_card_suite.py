@@ -19,6 +19,13 @@ EXP=ROOT/'experiments/turkish-capability/lfm2.5-8b-a1b/exp-002-cpt-sft'
 def rows(path):
     return [json.loads(s) for s in Path(path).read_text(encoding='utf-8').split('\n') if s.strip()]
 
+def callee_name(func):
+    """Plain or dotted tool name (`calc` or `finance.calc`); about 40% of the tool packet uses dotted names."""
+    parts=[]
+    while isinstance(func,ast.Attribute): parts.append(func.attr);func=func.value
+    if not isinstance(func,ast.Name): raise ValueError('Expected a plain or dotted function name')
+    return '.'.join([func.id]+parts[::-1])
+
 def native_calls(answer):
     """Parse literal Python-style calls only. Never execute model output."""
     blocks=re.findall(r'<\|tool_call_start\|>(.*?)<\|tool_call_end\|>',answer,re.S)
@@ -28,13 +35,13 @@ def native_calls(answer):
         node=ast.parse(block.strip(),mode='eval').body
         if not isinstance(node,ast.List): raise ValueError('Expected a call list')
         for call in node.elts:
-            if not isinstance(call,ast.Call) or not isinstance(call.func,ast.Name) or call.args:
+            if not isinstance(call,ast.Call) or call.args:
                 raise ValueError('Expected a simple keyword-only function call')
             args={}
             for kw in call.keywords:
                 if kw.arg is None or kw.arg in args: raise ValueError('Expanded/duplicate arguments')
                 args[kw.arg]=ast.literal_eval(kw.value)
-            calls.append((call.func.id,args))
+            calls.append((callee_name(call.func),args))
     return calls
 
 def render(tok,messages,tools,mode,lfm3):

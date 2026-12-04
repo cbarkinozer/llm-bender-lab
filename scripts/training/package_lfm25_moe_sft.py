@@ -24,11 +24,12 @@ def main():
         'scripts/datasets/prepare_lfm25_moe_sft.py','scripts/evaluation/lfm25_moe_quality.py',
         'scripts/evaluation/compare_lfm25_sft.py','scripts/evaluation/score_cetvel_generation.py',
         'scripts/evaluation/score_lfm3_writing_probe.py','scripts/evaluation/lfm3_eval_v2_scoring.py',
-        'scripts/datasets/prepare_lfm25_selfdistill_sft.py','scripts/evaluation/merge_lfm25_sft.py',
+        'scripts/datasets/prepare_lfm25_selfdistill_sft.py','scripts/datasets/prepare_lfm25_routed_sft.py','scripts/evaluation/merge_lfm25_sft.py',
         'scripts/evaluation/run_lfm25_card_vllm.py','scripts/evaluation/compare_lfm25_arms.py']
     files += [f'{EXP}/{name}' for name in ['README.md','config.json','data-audit.json','sample-review.json','setup.sh']]
     files += [f'{EXP}/{name}' for name in ['notebook-review.json','setup-eval.sh','run-gpu.sh'] if (ROOT/EXP/name).exists()]
-    files += [f'{EXP}/data-local/{name}' for name in ['manifest.json','native-train.jsonl','tokenized-train.jsonl','rendered-review.json']]
+    data_files=json.loads((ROOT/EXP/'data-local/manifest.json').read_text(encoding='utf-8'))['files']
+    files += [f'{EXP}/data-local/{name}' for name in ['manifest.json',*data_files]]
     files += [v['path'] for v in cfg['evaluation']['packets'].values()]
     files += ['experiments/turkish-capability/lfm2.5-8b-a1b/exp-001-qlora-cpt/requirements-gpu.txt']
     paired=ROOT/EXP/'paired-card-v01.json'
