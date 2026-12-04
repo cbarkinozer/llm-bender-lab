@@ -19,7 +19,7 @@ import numpy as np
 from scipy.stats import binomtest
 
 SEED, N_BOOT = 1234, 10000
-MC_TASKS = ["arc_easy", "arc_challenge", "hellaswag", "winogrande", "piqa", "boolq"]
+MC_TASKS = ["arc_easy", "arc_challenge", "hellaswag"]  # trimmed 2026-12-04, see depth-looping-v1.yaml
 PRIMARY = {"arc_easy": "acc_norm", "arc_challenge": "acc_norm", "hellaswag": "acc_norm", "piqa": "acc_norm",
            "winogrande": "acc", "boolq": "acc"}
 TAGS = {"0shot": "eval-v1-0shot-float32-cuda", "wikitext": "eval-v1-0shot-float32-cuda-wikitext",

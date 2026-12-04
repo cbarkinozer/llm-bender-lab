@@ -21,14 +21,17 @@ prompting:
   thinking_mode: disabled
 
 tasks:
-  loglikelihood_0shot: [arc_easy, arc_challenge, hellaswag, winogrande, piqa, boolq]
-  loglikelihood_5shot: [arc_easy, arc_challenge]  # reference reports strong shot dependence
+  # Trimmed 2026-12-04 by the owner, before any Qwen3.5 benchmark result existed (only the Qwen3 R0 gate had run):
+  # winogrande, piqa, boolq and ARC 5-shot dropped as non-core; IFEval and probes limited to core arms.
+  loglikelihood_0shot: [arc_easy, arc_challenge, hellaswag]
   fewshot_seed: 1234
+  batch_size: {loglikelihood: 32, wikitext: 2, ifeval: 64 (fallback 32 on failure, recorded per arm)}
   metric: acc and acc_norm (report both; acc_norm primary for arc/hellaswag/piqa, acc for winogrande/boolq)
   perplexity: {task: wikitext, split: test, metric: word_perplexity, also: token_perplexity}
 
 instruction_following:
   benchmark: google/IFEval
+  arms: [E0, E2, E2L]
   revision: null  # TODO pin
   chat_template: true
   thinking_mode: disabled
@@ -39,6 +42,7 @@ repetition:
   prompts: fixed list in the experiment (to be written before E0 runs), chat template, thinking disabled
   decoding: {do_sample: false, max_new_tokens: 256}
   metrics: [rep4_rate, loop_fraction (any 4-gram repeated >= 4 times consecutively), mean_distinct2]
+  arms: [R0, R1, R3, E0, E1, E2, E2L]  # also applies to the efficiency probe
 
 efficiency:
   prefill: {prompt_tokens: 512, batch: 1, warmup: 2, repeats: 5, report: median tokens/s}

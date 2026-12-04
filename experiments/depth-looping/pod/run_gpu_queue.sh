@@ -11,7 +11,8 @@ ROOT=/workspace/repos/depth-looping
 cd "$ROOT/code"
 W=/workspace/work-gpu; LOG=/workspace/logs; mkdir -p "$W" "$LOG"
 Q3=../qwen3-0.6b-base; Q35=../qwen3.5-0.8b
-MC0="arc_easy arc_challenge hellaswag winogrande piqa boolq"
+# Trimmed 2026-12-04 before any Qwen3.5 result: winogrande/piqa/boolq, ARC 5-shot dropped; IFEval core arms only.
+MC0="arc_easy arc_challenge hellaswag"
 
 ev() {  # ev <model-dir> <arm> <log-suffix> <args...>
   local m=$1 a=$2 s=$3; shift 3
@@ -20,15 +21,16 @@ ev() {  # ev <model-dir> <arm> <log-suffix> <args...>
       >> "$LOG/$a-$s.log" 2>&1; then
     echo "$(date -Is) DONE  $a $s" | tee -a "$LOG/queue.log"
   else
-    echo "$(date -Is) FAIL  $a $s (see $LOG/$a-$s.log)" | tee -a "$LOG/queue.log"
+    echo "$(date -Is) FAIL  $a $s (see $LOG/$a-$s.log)" | tee -a "$LOG/queue.log"; return 1
   fi
 }
-zero() {  # all 0-shot loglikelihood tasks + wikitext (smaller batch: 2048-token windows x 248k-vocab logits)
-  ev "$1" "$2" mc0 --tasks $MC0 --batch-size 16 --tag eval-v1-0shot-float32-cuda
+zero() {  # 0-shot loglikelihood tasks (batch 32: Qwen3.5 hellaswag peak 10.2 GB) + wikitext (2048-token windows x 248k-vocab logits)
+  ev "$1" "$2" mc0 --tasks $MC0 --batch-size 32 --tag eval-v1-0shot-float32-cuda
   ev "$1" "$2" wiki --tasks wikitext --batch-size 2 --tag eval-v1-0shot-float32-cuda-wikitext
 }
-five() { ev "$1" "$2" arc5 --tasks arc_easy arc_challenge --num-fewshot 5 --batch-size 8; }
-ifev() { ev "$1" "$2" ifeval --tasks ifeval --chat --batch-size 16; }
+ifev() {  # batch 64; on failure (e.g. OOM) retry at 32 -- the batch actually used is recorded in metrics.json
+  ev "$1" "$2" ifeval --tasks ifeval --chat --batch-size 64 || ev "$1" "$2" ifeval-b32 --tasks ifeval --chat --batch-size 32
+}
 probe() {
   echo "$(date -Is) START $2 probe" | tee -a "$LOG/queue.log"
   python gen_probe.py --model-dir "$1" --arm "$2" --workdir "$W" --device cuda >> "$LOG/$2-probe.log" 2>&1 \
@@ -37,7 +39,7 @@ probe() {
 }
 
 # Phase 1: replication gate
-ev "$Q3" R0 gate --tasks arc_easy --batch-size 16 --tag eval-v1-0shot-float32-cuda
+ev "$Q3" R0 gate --tasks arc_easy --batch-size 32 --tag eval-v1-0shot-float32-cuda
 python - <<'EOF' || { echo "$(date -Is) GATE FAILED: R0 does not reproduce the published baseline; stopping" | tee -a "$LOG/queue.log"; exit 1; }
 import json, sys
 m = json.load(open("../qwen3-0.6b-base/results/eval/eval-v1-0shot-float32-cuda/R0/metrics.json"))
@@ -51,12 +53,9 @@ echo "$(date -Is) GATE PASSED" | tee -a "$LOG/queue.log"
 for a in R0 R1 R5 R3 R4 R2 R6; do zero "$Q3" $a; done
 # Phase 3: Qwen3.5 0-shot suite, core arms first
 for a in E0 E2 E1 E2w E2L E2s E3 E4 E5; do zero "$Q35" $a; done
-# Phase 4: ARC 5-shot
-for a in R0 R1 R5 R3 R4 R2 R6; do five "$Q3" $a; done
-for a in E0 E2 E1 E2w E2L E2s E3 E4 E5; do five "$Q35" $a; done
-# Phase 5: IFEval (chat model only)
-for a in E0 E2 E1 E2w E2L E2s E3 E4 E5; do ifev "$Q35" $a; done
-# Phase 6: repetition + efficiency probes
-for a in R0 R1 R5 R3 R4 R2 R6; do probe "$Q3" $a; done
-for a in E0 E2 E1 E2w E2L E2s E3 E4 E5; do probe "$Q35" $a; done
+# Phase 4: IFEval (chat model only, core arms)
+for a in E0 E2 E2L; do ifev "$Q35" $a; done
+# Phase 5: repetition + efficiency probes (core arms)
+for a in R0 R1 R3; do probe "$Q3" $a; done
+for a in E0 E2 E1 E2L; do probe "$Q35" $a; done
 echo "$(date -Is) QUEUE COMPLETE" | tee -a "$LOG/queue.log"

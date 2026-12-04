@@ -8,7 +8,8 @@ Find out whether re-running layers 8–11 a second time, with damped residual st
 Qwen3.5-0.8B over the untouched model, and whether damping is what makes it safe.
 
 ## Hypothesis
-H1: E2 (8–11 ×2, α = 0.5) beats E0 on the 0-shot loglikelihood macro-average, without an IFEval drop greater
+H1: E2 (8–11 ×2, α = 0.5) beats E0 on the 0-shot loglikelihood macro-average (ARC-E, ARC-C, HellaSwag; trimmed
+from six tasks on 2026-12-04, before any result), without an IFEval drop greater
 than 2 pp. H2: E1 (no damping) is worse than E2. Falsified if E2 − E0 <= 0 on the macro-average, or if the
 Holm-corrected per-task tests show no positive task.
 Prior evidence is weak: LFM3-1.7B *base* gained, and the paper's Qwen3 gains are +0.3 to +0.6 pp. This model is a

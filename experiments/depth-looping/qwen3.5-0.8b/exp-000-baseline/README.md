@@ -15,7 +15,7 @@ Qwen/Qwen3.5-0.8B @ `2fc06364715b967f1860aea9cf38778875588b17` (post-trained hyb
 as `Qwen3_5ForCausalLM`).
 
 ## Evaluation
-depth-looping-v1: six loglikelihood tasks 0-shot (plus ARC 5-shot), WikiText-2 test perplexity, IFEval,
+depth-looping-v1: three loglikelihood tasks 0-shot (ARC-E, ARC-C, HellaSwag), WikiText-2 test perplexity, IFEval,
 repetition probe, prefill/decode throughput, peak memory, size. Per-item outputs are logged for paired tests.
 
 ## Results
