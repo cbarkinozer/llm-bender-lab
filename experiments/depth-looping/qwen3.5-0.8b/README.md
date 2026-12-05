@@ -104,6 +104,9 @@ each). Never commit them.
 
 | ID | Status | Main change | Notes |
 |---|---|---|---|
-| exp-000-baseline | planned | E0, untouched model | evaluation-v1 numbers for the original |
-| exp-001-damped-loop | running | E1, E2 (+E2w, E2L, E2s) | prototype validated, smoke done; benchmarks need a GPU |
-| exp-002-loop-position | planned | E3, E4, E5 | after exp-001 |
+| exp-000-baseline | done | E0, untouched model | ARC-E 61.57, ARC-C 37.54, HellaSwag 49.62, PPL 22.40, IFEval 53.60 |
+| exp-001-damped-loop | done | E1, E2 (+E2w, E2L, E2s) | H1 rejected (macro n.s., IFEval −8.9 pp); H2 supported |
+| exp-002-loop-position | done | E3, E4, E5 | predicted order holds, but no window beats E0 |
+
+Overall (2026-12-05): training-free looping does not add capability to Qwen3.5-0.8B. The small ARC-E gains are
+matched by shrinkage alone (E2s), and looping costs 8–9 pp on IFEval.

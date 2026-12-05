@@ -1,0 +1,70 @@
+{
+  "arm": "E2s",
+  "spec": {
+    "start": 8,
+    "end": 11,
+    "passes": 1,
+    "damping": 0.75,
+    "mode": "branch",
+    "order": "block",
+    "note": "shrinkage control, no extra depth"
+  },
+  "base_model": {
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tag": "eval-v1-0shot-float32-cuda",
+  "num_fewshot": 0,
+  "limit": null,
+  "dtype": "float32",
+  "chat": false,
+  "device": "cuda",
+  "batch_size": 32,
+  "max_length": 2048,
+  "seed": 1234,
+  "load_seconds": 6.7,
+  "tasks": {
+    "arc_easy": {
+      "acc": 0.6696127946127947,
+      "acc_norm": 0.6334175084175084,
+      "n": 2376,
+      "seconds": 36.7
+    },
+    "arc_challenge": {
+      "acc": 0.34044368600682595,
+      "acc_norm": 0.37372013651877134,
+      "n": 1172,
+      "seconds": 22.3
+    },
+    "hellaswag": {
+      "acc": 0.38697470623381797,
+      "acc_norm": 0.4898426608245369,
+      "n": 10042,
+      "seconds": 251.8
+    }
+  },
+  "task_hashes": {
+    "arc_easy": null,
+    "arc_challenge": null,
+    "hellaswag": null
+  },
+  "checkpoint_manifest": {
+    "num_hidden_layers": 24,
+    "text_params": 752393024,
+    "output_sha256": {
+      "model.safetensors": "dfce1377a27a73c098b390338c2443264e395d8687b151ef77d9b5a3a57ff3c9",
+      "config.json": "503696822ac5876865982658296e18c3d386a9b088dc81c08c2dbc7406c9ebef"
+    },
+    "load_time_wrappers": false
+  },
+  "peak_cuda_memory_gib": 15.037,
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.25.0",
+    "lm_eval": "0.4.11",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "git_commit": null,
+  "git_dirty": null
+}

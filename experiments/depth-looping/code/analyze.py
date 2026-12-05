@@ -4,7 +4,7 @@
 Reads results/eval/*/<arm>/samples_*.jsonl.gz, results/probe/<arm>.json, results/validation/<arm>.json.
 Writes results/analysis/{comparison.csv, summary.json, report.md}.
 Binary metrics: exact McNemar test on discordant pairs, paired bootstrap 95% CI (10k, seed 1234), Holm across the
-six 0-shot MC tasks per arm. Perplexity: corpus word perplexity, bootstrap over documents.
+the 0-shot MC tasks (MC_TASKS) per arm. Perplexity: corpus word perplexity, bootstrap over documents.
 """
 from __future__ import annotations
 
@@ -156,7 +156,7 @@ def main() -> None:
     probes = {}
     for p in sorted((md / "results" / "probe").glob("*.json")) if (md / "results" / "probe").exists() else []:
         j = json.loads(p.read_text(encoding="utf-8"))
-        probes[j["arm"]] = {**j["repetition"], **{k: v for k, v in j["efficiency"].items() if not k.endswith("_s")},
+        probes[j["arm"]] = {**j["repetition"], **{k: v for k, v in j["efficiency"].items() if not k.endswith("_times_s")},
                             **j["size"]}
     if B in probes:
         for a, v in probes.items():
@@ -183,7 +183,7 @@ def fmt_p(p) -> str:
 
 def render(S: dict, B: str) -> str:
     L = [f"# Paired comparison vs {B}", "", "Δ in percentage points (pp); CI = paired bootstrap 95%; p = exact "
-         "McNemar; p_holm = Holm across the six 0-shot tasks within an arm.", ""]
+         "McNemar; p_holm = Holm across the three 0-shot tasks within an arm.", ""]
     arms = list(S["arms"])
     L += ["## 0-shot macro (primary metric per task) and WikiText-2 word perplexity", "",
           "| Arm | valid | macro base | Δ macro [CI] | wikitext PPL | Δ% [CI] |", "|---|---|---:|---:|---:|---:|"]

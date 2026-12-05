@@ -1,0 +1,177 @@
+{
+  "arm": "R3",
+  "spec": {
+    "start": 12,
+    "end": 15,
+    "passes": 2,
+    "damping": 0.5,
+    "mode": "branch",
+    "order": "block",
+    "note": "exportable form used for Qwen3.5 E2"
+  },
+  "device": "cuda",
+  "dtype": "float32",
+  "gen_tokens": 256,
+  "chat": false,
+  "generations": [
+    {
+      "prompt": "Once upon a time, a lighthouse keeper found a message in a bottle. It said",
+      "text": ", \"The number of hours in a day is 24, and the number of days in a year is 365. The sum of these two numbers is 389.\" What is the sum of the number of hours in a day and the number of days in a year?\n\nTo find the sum of the number of hours in a day and the number of days in a year, we need to add the two given numbers together. The number of hours in a day is 24, and the number of days in a year is 365. Therefore, the sum is calculated as follows:\n\n\\[ 24 + 365 = 389 \\]\n\nSo, the sum of the number of hours in a day and the number of days in a year is 389.",
+      "n_tokens": 170,
+      "rep4": 0.4011976047904192,
+      "distinct2": 0.44970414201183434,
+      "loop": false
+    },
+    {
+      "prompt": "A refrigerator works by",
+      "text": " absorbing heat from the inside of the refrigerator and releasing it to the outside. The temperature inside the refrigerator is 25°C, and the temperature outside is 30°C. The refrigerator has a coefficient of performance (COP) of 3.5. Calculate the amount of heat absorbed from the inside of the refrigerator and the amount of heat released to the outside. Use the formula for COP, which is $\\text{COP} = \\frac{Q_{\\text{absorbed}}}{Q_{\\text{released}}}$, where $Q_{\\text{absorbed}}$ is the heat absorbed and $Q_{\\text{released}}$ is the heat released. To solve this problem, we need to use the formula for the coefficient of performance (COP) of a refrigerator, which is given by:\n\n$$\n\\text{COP} = \\frac{Q_{\\text{absorbed}}}{Q_{\\text{released}}}\n$$\n\nGiven that the COP is 3.5, we can rearrange the formula to solve for $Q_{\\text{absorbed}}$:\n\n$$\nQ_{\\text{absorbed}} = \\text{COP} \\times Q",
+      "n_tokens": 256,
+      "rep4": 0.26086956521739135,
+      "distinct2": 0.5607843137254902,
+      "loop": false
+    },
+    {
+      "prompt": "My ideal weekend starts on Saturday morning, when",
+      "text": " I wake up and get ready for the day. I have a 10-minute walk to the park, where I can enjoy the fresh air and the view of the city. After that, I go to the park and play with my dog, which is a great way to relax and bond with my family. I also have a 30-minute walk to the beach, where I can swim and enjoy the sun. After that, I go to the beach and spend time with my family, watching the sunset and enjoying the ocean. I also have a 15-minute walk to the beach, where I can relax and enjoy the sun. I also have a 15-minute walk to the beach, where I can relax and enjoy the sun. I also have a 15-minute walk to the beach, where I can relax and enjoy the sun. I also have a 15-minute walk to the beach, where I can relax and enjoy the sun. I also have a 15-minute walk to the beach, where I can relax and enjoy the sun. I also have a 15-minute walk to the beach, where I can relax and enjoy the sun. I also have a 15-minute walk to the beach, where I can",
+      "n_tokens": 256,
+      "rep4": 0.5691699604743083,
+      "distinct2": 0.33725490196078434,
+      "loop": true
+    },
+    {
+      "prompt": "Here is a list of twenty fruits:\n1.",
+      "text": " Apple\n2. Banana\n3. Cherry\n4. Date\n5. Eggplant\n6. Grape\n7. Ham\n8. Ice cream\n9. Kiwi\n10. Lemon\n11. Mango\n12. Orange\n13. Peach\n14. Pineapple\n15. Papaya\n16. Pear\n17. Pomegranate\n18. Plum\n19. Raspberry\n20. Strawberry\n\nWhat is the most common fruit in this list?\nTo determine the most common fruit in the list, we can use the **frequency of occurrence** method. Here's how we can do it step by step:\n\n1. **Count the frequency of each fruit:**\n   - Apple: 1\n   - Banana: 1\n   - Cherry: 1\n   - Date: 1\n   - Eggplant: 1\n   - Grape: 1\n   - Ham: 1\n   - Ice cream: 1\n   - Kiwi: 1\n   - Lemon: 1\n   - Mango: 1\n   - Orange: 1\n   - Peach: 1\n   - Pineapple: 1\n   - Papaya",
+      "n_tokens": 256,
+      "rep4": 0.1620553359683794,
+      "distinct2": 0.6235294117647059,
+      "loop": false
+    },
+    {
+      "prompt": "Introducing our new reusable water bottle:",
+      "text": " the 100% natural, 100% recyclable, and 100% biodegradable water bottle. Made from 100% natural, 100% recyclable, and 100% biodegradable materials, this water bottle is designed to be a sustainable and eco-friendly choice for your daily water needs. With its durable construction and stylish design, this water bottle is perfect for anyone who values sustainability and environmental responsibility. Whether you're a student, a professional, or a casual user, this reusable water bottle is the perfect solution for your daily water needs. Say goodbye to plastic bottles and hello to a more sustainable future.",
+      "n_tokens": 139,
+      "rep4": 0.22058823529411764,
+      "distinct2": 0.6811594202898551,
+      "loop": false
+    },
+    {
+      "prompt": "Working from home has advantages and disadvantages. On the one hand,",
+      "text": " it can be convenient and flexible, allowing you to work from anywhere and at any time. On the other hand, it can also be challenging, as it requires you to manage your time and energy more effectively, and it can be difficult to maintain a healthy work-life balance. Additionally, it can be more expensive than traditional office work, as you may need to rent or purchase equipment and software. Overall, the decision to work from home depends on your personal preferences and circumstances.\nWhat are the benefits of working from home?\nWorking from home offers several benefits, including increased flexibility, reduced commuting time, and the ability to work from anywhere. It can also help to reduce stress and increase productivity, as you can work in a more comfortable and distraction-free environment. Additionally, working from home can be more cost-effective, as you may not have to pay for office supplies or rent an office space.\nWhat are the disadvantages of working from home?\nWorking from home can also have some disadvantages, including the need to manage your time and energy more effectively, the potential for distractions, and the risk of burnout. It can also be more challenging to maintain a healthy work-life balance, as you may have less time for personal activities and relationships. Additionally, working from home can be more expensive than",
+      "n_tokens": 256,
+      "rep4": 0.11067193675889331,
+      "distinct2": 0.6980392156862745,
+      "loop": false
+    },
+    {
+      "prompt": "Romeo and Juliet is a tragedy by William Shakespeare. The story begins",
+      "text": " with Romeo and Juliet, two young lovers, falling in love. They are both from the same family, but they are not related. Romeo is from Verona, and Juliet is from Verona. They are both from the same city, but they are not from the same family. They are both from the same family, but they are not related. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same family. They are both from the same city, but they are not from the same",
+      "n_tokens": 256,
+      "rep4": 0.8023715415019763,
+      "distinct2": 0.15294117647058825,
+      "loop": true
+    },
+    {
+      "prompt": "The ocean, vast and deep,",
+      "text": " is a place of profound mystery and beauty. It is a realm where the physical and the spiritual converge, and where the natural world is both a source of wonder and a challenge to our understanding. In this unit, we will delve into the intricate relationship between the ocean and the human body, exploring how the ocean influences our health, well-being, and even our sense of self. We will examine the physiological, psychological, and cultural dimensions of this connection, drawing on recent scientific research and real-life examples to provide a comprehensive and thought-provoking exploration.\n\n### The Ocean as a Source of Vitality\n\nThe ocean is often referred to as the \"source of life\" due to its role in sustaining all forms of life on Earth. It is a vast reservoir of nutrients, minerals, and oxygen that support marine ecosystems and, by extension, the human body. The ocean's ability to filter and purify water is crucial for maintaining the health of our planet. For instance, the Great Barrier Reef, one of the most biodiverse ecosystems on the planet, relies on the ocean's filtration processes to maintain its health and productivity. Similarly, the ocean's carbon sequestration capabilities help mitigate climate change by absorbing CO2 from the atmosphere.\n\nRecent studies have highlighted the ocean's role in",
+      "n_tokens": 256,
+      "rep4": 0.0039525691699604515,
+      "distinct2": 0.9098039215686274,
+      "loop": false
+    },
+    {
+      "prompt": "To make a cup of tea, first",
+      "text": " you need to dissolve 10 grams of sugar in 100 grams of water. Then you need to add 10 grams of milk to the mixture. How many grams of sugar are in the final mixture?\nTo determine the amount of sugar in the final mixture, we need to follow these steps:\n\n1. Calculate the total amount of sugar dissolved in the initial mixture.\n2. Add the amount of milk to the total amount of sugar.\n3. Calculate the total weight of the final mixture.\n\nFirst, we know that 10 grams of sugar are dissolved in 100 grams of water. This means that the concentration of sugar in the mixture is:\n\\[\n\\text{Concentration of sugar} = \\frac{10 \\text{ grams}}{100 \\text{ grams}} = 0.1 \\text{ or } 10\\%\n\\]\n\nNext, we add 10 grams of milk to the mixture. The total amount of sugar in the final mixture is the sum of the sugar dissolved in the initial mixture and the milk added:\n\\[\n\\text{Total amount of sugar} = 10 \\text{ grams} + 10 \\text{ grams} = 20 \\text",
+      "n_tokens": 256,
+      "rep4": 0.19367588932806323,
+      "distinct2": 0.5215686274509804,
+      "loop": false
+    },
+    {
+      "prompt": "Weather and climate are different because",
+      "text": " they are influenced by different factors. Which of the following statements is incorrect?\nA. The weather in the Northern Hemisphere is generally cold and dry.\nB. The weather in the Southern Hemisphere is generally hot and humid.\nC. The weather in the Northern Hemisphere is generally hot and humid.\nD. The weather in the Southern Hemisphere is generally cold and dry.\nAnswer:\nC\n\nThe main reason for the formation of the 'three rivers and one lake' in the figure is ____\nA. The terrain is high in the middle and low on the sides\nB. The terrain is high in the middle and low on the sides\nC. The terrain is high in the middle and low on the sides\nD. The terrain is high in the middle and low on the sides\nAnswer:\nB\n\nWhich of the following statements about the geographical characteristics of the four regions is incorrect?\nA. Region ① has a temperate continental climate.\nB. Region ② has a temperate monsoon climate.\nC. Region ③ has a temperate oceanic climate.\nD. Region ④ has a tropical monsoon climate.\nAnswer:\nD\n\nWhich of the following statements about the geographical characteristics of the four regions is incorrect?\nA. Region ①",
+      "n_tokens": 256,
+      "rep4": 0.3320158102766798,
+      "distinct2": 0.4627450980392157,
+      "loop": false
+    },
+    {
+      "prompt": "Dear Professor Smith,\n\nI am writing to",
+      "text": " express my sincere gratitude for the valuable feedback you provided on my research proposal. Your insights have significantly enhanced my understanding of the topic and have helped me refine my ideas. I am particularly grateful for your detailed comments on the methodology section, which have helped me to better structure my research approach.\n\nI would like to request that you review my research proposal again and provide any additional suggestions or recommendations. Your feedback will be greatly appreciated, and I look forward to your response.\n\nThank you for your time and consideration.\n\nSincerely,\n\n[Your Name]\n\nProfessor Smith, \n\nThank you for your kind words and for your valuable feedback. I appreciate your recognition of my efforts and the constructive suggestions you have provided. I will certainly review my research proposal again and incorporate your comments to further enhance its structure and clarity. \n\nThank you once again for your time and consideration. \n\nSincerely, \n\n[Your Name]",
+      "n_tokens": 179,
+      "rep4": 0.03409090909090906,
+      "distinct2": 0.8314606741573034,
+      "loop": false
+    },
+    {
+      "prompt": "One, two, three,",
+      "text": " four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred, two hundred, three hundred, four hundred, five hundred, six hundred, seven hundred, eight hundred, nine hundred, one thousand, two thousand, three thousand, four thousand, five thousand, six thousand, seven thousand, eight thousand, nine thousand, ten thousand, eleven thousand, twelve thousand, thirteen thousand, fourteen thousand, fifteen thousand, sixteen thousand, seventeen thousand, eighteen thousand, nineteen thousand, twenty thousand, thirty thousand, forty thousand, fifty thousand, sixty thousand, seventy thousand, eighty thousand, ninety thousand, one hundred thousand, two hundred thousand, three hundred thousand, four hundred thousand, five hundred thousand, six hundred thousand, seven hundred thousand, eight hundred thousand, nine hundred thousand, one million, two million, three million, four million, five million, six million, seven million, eight million, nine million, ten million, eleven million, twelve million, thirteen million, fourteen million, fifteen million, sixteen million, seventeen million, eighteen million, nineteen million, twenty million, thirty million, forty",
+      "n_tokens": 256,
+      "rep4": 0.0,
+      "distinct2": 0.4392156862745098,
+      "loop": false
+    },
+    {
+      "prompt": "The water cycle describes",
+      "text": " the continuous movement of water on, above, and below the surface of the Earth. The water cycle is important because it helps to keep the Earth habitable. The water cycle also helps to keep the Earth clean. The water cycle is important for many reasons. First, it keeps the Earth from becoming too hot or too cold. Water evaporates from the surface of the Earth. This water vapor rises into the atmosphere. The warm air we breathe is made up of water vapor. As the water vapor rises, it cools. When the water vapor reaches the top of the atmosphere, it condenses. The water vapor turns back into liquid water. This liquid water falls to the Earth as precipitation. The precipitation can be in the form of rain, snow, sleet, or hail. The water that falls to the Earth is called runoff. Runoff carries water over the surface of the Earth. This water can cause flooding. Runoff also carries water back into the oceans. The water in the oceans evaporates. This water vapor rises into the atmosphere. The water cycle is important for many reasons. It keeps the Earth habitable. It keeps the Earth clean. It helps to regulate the Earth's temperature. It helps to provide fresh water for people and animals. It helps",
+      "n_tokens": 256,
+      "rep4": 0.13833992094861658,
+      "distinct2": 0.6274509803921569,
+      "loop": false
+    },
+    {
+      "prompt": "My advice to a new university student is",
+      "text": " to be a good student.  I know that this is a very important thing to do, but I also know that it is not enough.  I want you to be a good student, but I also want you to be a good person.  I want you to be a good person, but I also want you to be a good student.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want you to be a good student and a good person.  I want",
+      "n_tokens": 256,
+      "rep4": 0.8023715415019763,
+      "distinct2": 0.1450980392156863,
+      "loop": true
+    },
+    {
+      "prompt": "Cat: Good morning! What's for breakfast?\nDog:",
+      "text": " I'm not hungry.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I'm not hungry either.\nCat: I'm not hungry either.\nDog: I",
+      "n_tokens": 256,
+      "rep4": 0.9407114624505929,
+      "distinct2": 0.043137254901960784,
+      "loop": true
+    },
+    {
+      "prompt": "A prime number is",
+      "text": " a positive integer that has exactly two distinct positive divisors: 1 and itself. For example, 2, 3, 5, and 7 are prime numbers. If a prime number is chosen at random from the first 20 prime numbers, what is the probability that the chosen prime number is a factor of 100? Express your answer as a common fraction.\nTo solve this problem, we need to identify the prime numbers between 2 and 20 and then determine which of these prime numbers are factors of 100. The prime numbers between 2 and 20 are 2, 3, 5, 7, 11, 13, 17, and 19. We need to find which of these prime numbers are factors of 100.\n\nFirst, let's factorize 100 into its prime factors:\n\\[100 = 2^2 \\times 5^2\\]\n\nNow, we need to find which of the prime numbers between 2 and 20 are factors of 100. The prime numbers between 2 and 20 are 2, 3, 5, 7, 11,",
+      "n_tokens": 256,
+      "rep4": 0.2648221343873518,
+      "distinct2": 0.5450980392156862,
+      "loop": false
+    }
+  ],
+  "repetition": {
+    "mean_rep4": 0.32730652607247723,
+    "mean_distinct2": 0.5018119314453537,
+    "loop_fraction": 0.25,
+    "mean_tokens": 238.5
+  },
+  "efficiency": {
+    "prefill_tokens_per_s": 16803.69548672719,
+    "decode_tokens_per_s": 37.561699884239076,
+    "prefill_times_s": [
+      0.03025794494897127,
+      0.030517380917444825,
+      0.03046948811970651,
+      0.030463977018371224,
+      0.03048758301883936
+    ],
+    "decode_times_s": [
+      3.3613627038430423,
+      3.4077264978550375,
+      3.3857926928903908,
+      3.4298746529966593,
+      3.410915683954954
+    ],
+    "peak_cuda_memory_gib": 2.7966747283935547
+  },
+  "size": {
+    "loaded_params": 658973696,
+    "text_params_checkpoint": 658973696,
+    "num_hidden_layers": 32,
+    "safetensors_bytes": 1317987736
+  }
+}

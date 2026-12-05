@@ -1,0 +1,49 @@
+{
+  "arm": "E2",
+  "spec": {
+    "start": 8,
+    "end": 11,
+    "passes": 2,
+    "damping": 0.5,
+    "mode": "branch",
+    "order": "block",
+    "note": "damped loop, headline arm"
+  },
+  "checks": {
+    "identity_build_bitexact": true,
+    "built_keys_match_expected": true,
+    "built_tensors_bitexact": true,
+    "scaled_tensor_count": true,
+    "damping_lossless": true,
+    "no_shared_storage": true,
+    "config_num_layers": true,
+    "config_layer_types": true,
+    "loaded_layer_count": true,
+    "loaded_layer_idx_unique": true,
+    "window_wrappers_installed": true,
+    "disabled_reproduces_baseline": true,
+    "loaded_matches_runtime_reference": true,
+    "window_equals_branch_when_undamped": true,
+    "cache_tokens_match": true,
+    "cache_logit_gap_within_tol": true,
+    "source_snapshot_unchanged": true
+  },
+  "observations": {
+    "interval_pattern_consistent": true,
+    "max_abs_disable": 0.0,
+    "max_abs_loaded_vs_runtime": 0.0,
+    "max_abs_window_vs_branch_naive": 0.0,
+    "max_abs_vs_window_same_alpha": 2.86338210105896,
+    "max_abs_vs_base": 3.7946763038635254,
+    "next_token_argmax_agreement_vs_base": 0.9375,
+    "cache_base": {
+      "token_match": true,
+      "max_abs_logit_gap": 2.6702880859375e-05
+    },
+    "cache_arm": {
+      "token_match": true,
+      "max_abs_logit_gap": 3.814697265625e-05
+    }
+  },
+  "passed": true
+}

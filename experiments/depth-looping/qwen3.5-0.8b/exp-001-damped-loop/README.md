@@ -1,7 +1,7 @@
 # exp-001-damped-loop
 
 ## Status
-running: prototype validated, smoke test done, full evaluation (depth-looping-v1) not started.
+done
 
 ## Goal
 Find out whether re-running layers 8–11 a second time, with damped residual steps and no training, improves
@@ -69,14 +69,31 @@ Note that perplexity on a chat-tuned model is a weak proxy for the task accuraci
 depth-looping-v1 (`configs/evaluation/depth-looping-v1.yaml`), paired with E0 on identical items.
 
 ## Results
-Pending.
+Run 2026-12-05 on a Vast RTX 4090: fp32, lm-eval 0.4.11, MC batch 32, wikitext batch 2, IFEval batch 64, seed 1234. Raw logs in `llm-artifacts/depth-looping/pod-run-20261205/` (outside the repo). Full paired tables are in `../results/analysis/report.md`, per-item records in `../results/eval/`. All arms pass validation (`../results/validation/`).
+E2s was built after the fp32 fix for α = 0.75 (see `../../qwen3-0.6b-base/README.md`).
+
+| Arm | ARC-E Δ pp [CI] | ARC-C Δ pp | HellaSwag Δ pp | macro Δ pp [CI] | PPL Δ% | IFEval strict Δ pp [CI] | decode rel |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E1 naive | −3.49* | −3.41* | +0.37 | −2.18 [−2.89, −1.48] | +7.99 | – | 0.87 |
+| **E2 headline** | +1.09 (p_holm 0.077) | −0.09 | −0.11 | +0.30 [−0.22, +0.83] | +1.28 | **−8.87** [−12.75, −4.99] | 0.83 |
+| E2w window | +0.67 | −0.68 | +0.11 | +0.03 [−0.40, +0.45] | −0.30 | – | – |
+| E2L layer, window | +1.52* | +0.09 | −0.06 | +0.51 [+0.09, +0.93] | +0.29 | **−7.76** [−11.83, −3.88] | 0.86 |
+| E2s shrink only | +1.77* | −0.17 | −0.64* | +0.32 [−0.14, +0.77] | +0.61 | – | – |
+
+Base E0: ARC-E 61.57, ARC-C 37.54, HellaSwag 49.62 (acc_norm), PPL 22.396, IFEval strict 53.60. * = Holm p < 0.05.
+Repetition: no degenerate loops in any arm (loop fraction 0.00), rep-4 0.052 → 0.063–0.075.
+
+- **H1: rejected.** The E2 macro CI includes 0, no task is Holm-significant, and IFEval drops 8.87 pp (guard: 2 pp).
+- **H2: supported.** E1 (no damping) is clearly worse than E2: macro −2.18, perplexity +8%.
+- Shrinkage alone (E2s) gives the largest ARC-E gain. Same pattern as Qwen3 R5.
+- The best supplementary arm, E2L, has a small positive macro (+0.51, CI excludes 0) but still loses 7.8 pp on IFEval.
 
 ## Conclusion
-Pending.
+Training-free damped looping does not improve Qwen3.5-0.8B. The 0-shot macro is flat. The only consistent gain
+(ARC-E, about +1 to +1.8 pp) is reproduced by shrinking the branches without looping. The looped chat model also
+follows instructions clearly worse. The Qwen3 replication shows the same mechanism, so on this post-trained hybrid
+the LFM3-style gain does not transfer.
 
 ## Next Step
-1. Pin the lm-eval revision, confirm it loads Qwen3.5 under transformers 5.25.0, and run the precision parity check.
-2. Run E0 (exp-000), then E2, then E1, deleting each checkpoint after evaluation. E2w needs a small lm-eval
-   wrapper around `runtime_loop`, and only for loglikelihood tasks (it is uncached).
-3. GGUF: convert E2 with llama.cpp `convert_hf_to_gguf.py` at a pinned commit, check `block_count` (28 + MTP)
-   and the recurrent-layer pattern, then compare llama.cpp logits and perplexity against HF.
+No further arms planned. The E2 checkpoint can be shared as a documented negative result (exportable, stock
+loaders). GGUF conversion is no longer a priority.

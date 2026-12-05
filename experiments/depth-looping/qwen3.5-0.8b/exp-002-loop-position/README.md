@@ -1,7 +1,7 @@
 # exp-002-loop-position
 
 ## Status
-planned
+done
 
 ## Goal
 Find out whether the effect of damped looping depends on window depth.
@@ -23,7 +23,20 @@ All windows are aligned to the 4-layer DeltaNet/attention period (each ends on a
 depth-looping-v1, paired against E0 (Holm across tasks) and descriptively against E2.
 
 ## Results
-Not run.
+Run 2026-12-05 on a Vast RTX 4090: fp32, lm-eval 0.4.11, MC batch 32, wikitext batch 2, IFEval batch 64, seed 1234. Raw logs in `llm-artifacts/depth-looping/pod-run-20261205/` (outside the repo). Full paired tables are in `../results/analysis/report.md`, per-item records in `../results/eval/`.
 
-## Next Step
-Start after exp-001 completes. Build one arm at a time.
+| Arm | Window | macro Δ pp [CI] | ARC-E Δ pp | ARC-C Δ pp | HellaSwag Δ pp | PPL Δ% |
+|---|---|---:|---:|---:|---:|---:|
+| E3 | 4–7 | −0.40 [−1.03, +0.23] | +0.93 | −1.37 | −0.75* | +4.77 |
+| E2 | 8–11 | +0.30 [−0.22, +0.83] | +1.09 | −0.09 | −0.11 | +1.28 |
+| E4 | 12–15 | −0.24 [−0.82, +0.35] | +1.35* | −1.71* | −0.36 | +4.35 |
+| E5 | 16–19 | −0.85 [−1.43, −0.27] | −0.84 | −1.19 | −0.52* | +4.75 |
+
+\* = Holm p < 0.05 vs E0.
+
+Not falsified: E5 (−0.85) < E2 (+0.30), and the predicted order E2 ≥ E3 and E4 > E5 holds. But no window beats
+E0 on the macro. Outside 8–11, perplexity worsens 4–5%, and the late window hurts most.
+
+## Conclusion
+Position matters, but only in how much looping hurts. The paper's depth band (8–11) is the least harmful window,
+not a helpful one.

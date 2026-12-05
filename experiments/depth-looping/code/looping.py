@@ -154,6 +154,8 @@ def build_state_dict(tensors: dict[str, torch.Tensor], spec: LoopSpec, arch: Arc
         for new_i in by_src[src_i]:
             scale = spec.damping if (new_i in damped and suffix in branch_suffixes) else 1.0
             nt = t.clone() if scale == 1.0 else (t.float() * scale).to(t.dtype)
+            if scale != 1.0 and not torch.equal(nt.float(), t.float() * scale):
+                nt = t.float() * scale  # scale not exact in source dtype (e.g. 0.75 in bf16): store fp32
             out[f"{prefix}{new_i}.{suffix}"] = nt
             prov.append({"key": f"{prefix}{new_i}.{suffix}", "source": key, "scale": scale})
     return out, prov

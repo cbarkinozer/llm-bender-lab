@@ -50,9 +50,10 @@ All arms use window 12–15. Questions answered by the comparisons:
 
 | Arm | Result |
 |---|---|
-| R1 | pass, loaded-with-wrappers vs runtime reference max abs Δ = 0.0 (`results/validation/R1.json`) |
-| R3 | pass, Δ = 0.0 (`results/validation/R3.json`) |
-| R2, R4, R5, R6 | not run (validation stopped 2026-12-02; inference to move to a GPU) |
+All six arms pass (`results/validation/`). R1–R4 and R6 match the runtime reference exactly (Δ = 0.0).
+R5 first failed (Δ = 0.041): α = 0.75 is not exact in bf16, so the stored scaled weights were rounded.
+`looping.py` now stores such tensors in fp32. After that R5 passes (Δ = 6e-5) and its GPU results were re-run.
+The rounded-weight R5 results are kept outside the repo (`pod-run-20261205/superseded/`).
 
 ## Evaluation
 
@@ -63,5 +64,5 @@ The primary replication metric is ARC-Easy acc_norm, 0-shot, all 2376 test items
 
 | ID | Status | Main change | Notes |
 |---|---|---|---|
-| exp-000-baseline | planned | R0 | must land near 57.9–58.0 ARC-E acc_norm before any arm is read |
-| exp-001-replication | planned | R1–R6 | needs GPU; 2 of 6 arms validated |
+| exp-000-baseline | done | R0 | ARC-E acc_norm 57.95, matches published fp32 |
+| exp-001-replication | done | R1–R6 | replication holds; the gain is mostly shrinkage, not depth |

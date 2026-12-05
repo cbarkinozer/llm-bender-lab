@@ -1,0 +1,57 @@
+{
+  "arm": "E1",
+  "spec": {
+    "start": 8,
+    "end": 11,
+    "passes": 2,
+    "damping": 1.0,
+    "mode": "branch",
+    "order": "block",
+    "note": "naive loop, no damping"
+  },
+  "base_model": {
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tag": "eval-v1-0shot-float32-cuda-wikitext",
+  "num_fewshot": 0,
+  "limit": null,
+  "dtype": "float32",
+  "chat": false,
+  "device": "cuda",
+  "batch_size": 2,
+  "max_length": 2048,
+  "seed": 1234,
+  "load_seconds": 6.7,
+  "tasks": {
+    "wikitext": {
+      "word_perplexity": 24.184726425376898,
+      "byte_perplexity": 1.8143836198226075,
+      "bits_per_byte": 0.859479520862706,
+      "n": 62,
+      "seconds": 40.6
+    }
+  },
+  "task_hashes": {
+    "wikitext": null
+  },
+  "checkpoint_manifest": {
+    "num_hidden_layers": 28,
+    "text_params": 835411744,
+    "output_sha256": {
+      "model.safetensors": "586afd856ea3ecabe7f814d8f17e97db1d0f6007867267e18c6f35e270983d27",
+      "config.json": "f006f91357b8efd87f0b3c92bdd78c0494f586b2f566ad1086c48c20b1fb0d3b"
+    },
+    "load_time_wrappers": false
+  },
+  "peak_cuda_memory_gib": 10.698,
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.25.0",
+    "lm_eval": "0.4.11",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "git_commit": null,
+  "git_dirty": null
+}
